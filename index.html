@@ -186,22 +186,30 @@ body.cbt-active .app{max-width:1220px;padding:8px 8px calc(80px + env(safe-area-
 
 /* Marquee Ticker */
 .ticker-wrap{
-  background:#fff;border:1px solid var(--line);border-radius:12px;
-  padding:7px 10px;margin-top:8px;display:flex;align-items:center;gap:8px;box-shadow:var(--sh);
+  background:linear-gradient(90deg,#fff5f5 0%,#ffffff 18%,#eff6ff 100%);
+  border:2px solid #93c5fd;border-radius:14px;
+  padding:9px 12px;margin-top:10px;display:flex;align-items:center;gap:10px;
+  box-shadow:0 4px 16px rgba(37,99,235,.15);
 }
 .ticker-label{
-  background:var(--pri);color:#fff;font-size:10.5px;font-weight:800;
-  padding:3px 9px;border-radius:6px;flex-shrink:0;
+  background:linear-gradient(135deg,#dc2626 0%,#ef4444 100%);
+  color:#fff;font-size:13px;font-weight:800;letter-spacing:.4px;
+  padding:5px 12px;border-radius:8px;flex-shrink:0;
+  box-shadow:0 0 12px rgba(220,38,38,.45);
+  animation:liveGlow 1.6s ease-in-out infinite;
+}
+@keyframes liveGlow{
+  0%,100%{box-shadow:0 0 8px rgba(220,38,38,.45);transform:scale(1)}
+  50%{box-shadow:0 0 18px rgba(220,38,38,.85);transform:scale(1.03)}
 }
 .ticker-track{flex:1;overflow:hidden;white-space:nowrap;position:relative}
 .ticker-content{
   display:inline-block;padding-left:100%;
-  animation:marquee 28s linear infinite;
-  font-size:12.5px;font-weight:700;color:var(--ink);
+  animation:marquee 32s linear infinite;
+  font-size:15.5px;font-weight:800;color:#1e3a8a;
 }
 .ticker-wrap:hover .ticker-content{animation-play-state:paused}
 @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
-
 /* Modern Hero Section */
 .hero-brand{
   background:radial-gradient(circle at top center,#dbeafe 0%,#ffffff 55%,#f8fafc 100%);
