@@ -822,6 +822,30 @@ tr.me{background:var(--pri-l);font-weight:700}
   .fld-grid{grid-template-columns:1fr}
   .fld input{font-size:16px}
   .footer-grid{grid-template-columns:1fr 1fr;gap:14px}
+}/* चुनिंदा छोटे अक्षरों का आकार बढ़ाने व ओवरलैप रोकने के लिए */
+.hero-pill, .qtile span, .trail-card p, .prog-card span, .hi-card span {
+  font-size: 13.5px !important;
+  line-height: 1.5 !important;
+}
+.promo-chip, .badge, .feat-strip, .feat-strip span {
+  font-size: 13px !important;
+  line-height: 1.45 !important;
+}
+.ticker-label, .feat-strip-badge {
+  font-size: 13.5px !important;
+}
+@media (max-width: 640px) {
+  .app {
+    padding-bottom: 84px !important;
+  }
+  .fab-top {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+    bottom: 14px;
+    right: 10px;
+    opacity: 0.9;
+  }
 }
 </style>
 </head>
