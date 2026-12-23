@@ -1,0 +1,2263 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="theme-color" content="#0b132b">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;700;800&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;700;800&display=swap"></noscript>
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycby-iOZZwM8FreMPfhk0-Y_gye6fKhYqC-YH6Tf9eTFGvEJJIPgtxOTt_-RGt3KI3KuU/exec";
+const TELEGRAM_URL = "https://t.me/HindiExamSathi";
+const SUPPORT_URL = "https://t.me/HindiExamSathi";
+const WHATSAPP_URL = "https://wa.me/917081993306";
+const YOUTUBE_URL = ""; // भविष्य में YouTube लिंक जोड़ने के लिए यहाँ "https://..." डालें
+
+// ===== लॉगिन नियम (कभी भी सिर्फ़ यहाँ बदलें) =====
+const REQUIRE_LOGIN_TO_OPEN_EXAM = false; // false = बाहर से सेट सूची खुलेगी; true = कार्ड क्लिक करते ही लॉगिन माँगेगा
+const GUEST_FREE_TESTS = 2;               // 2 = कोई भी 2 पूरे (सबमिट किया गया) टेस्ट बिना लॉगिन के; तीसरा लॉगिन से
+const REQUIRE_LOGIN_FOR_FREE = true;      // बाकी सभी फ़्री टेस्ट व वीडियो/PDF के लिए लॉगिन अनिवार्य
+</script>
+<title>Hindi Exam Sathi — ऑनलाइन CBT अभ्यास पोर्टल</title>
+<style>
+:root{
+  --bg:#f1f5f9;--card:#ffffff;--ink:#0f172a;--muted:#475569;--line:#cbd5e1;
+  --pri:#1d4ed8;--pri-d:#1e3a8a;--pri-l:#eff6ff;--acc:#d97706;
+  --pri-g:linear-gradient(135deg,#0b132b 0%,#1e3a8a 55%,#1d4ed8 100%);
+  --gold-g:linear-gradient(135deg,#fde047 0%,#f59e0b 50%,#d97706 100%);
+  --ok:#059669;--ok-l:#ecfdf5;--bad:#dc2626;--bad-l:#fef2f2;
+  --rev:#6d28d9;--rev-l:#f5f3ff;--rad:14px;
+  --sh:0 6px 18px rgba(15,23,42,.07);
+  --sh-lg:0 14px 30px rgba(11,19,43,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{width:100%;margin:0;padding:0;background:var(--bg);overscroll-behavior-y:contain;scroll-behavior:smooth}
+body{
+  width:100%;max-width:100%;min-height:100%;margin:0;padding:0;
+  overflow-x:clip;overscroll-behavior-y:contain;
+  font-family:'Noto Sans Devanagari','Nirmala UI','Kohinoor Devanagari','Mangal',system-ui,-apple-system,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+button,input{font-family:inherit}
+button,.opt,.pbtn,.tab,.exam-card,.btn-exit-x,.pw-toggle,.link-muted{touch-action:manipulation}
+a{color:inherit;text-decoration:none}
+
+.app{
+  width:100%;max-width:1080px;margin:0 auto;
+  padding:10px 12px calc(36px + env(safe-area-inset-bottom, 0px));
+  overflow-x:clip;
+}
+
+/* View Visibility Rules */
+body:not(.view-home) .home-only{display:none !important}
+body.cbt-active .topbar,
+body.cbt-active #offerBar,
+body.cbt-active .footer,
+body.hide-offer #offerBar{display:none !important}
+body.cbt-active .app{padding:6px 8px calc(86px + env(safe-area-inset-bottom, 0px))}
+body.cbt-active .page-back-bar{margin-top:10px;padding:8px 10px}
+
+.view-fade{animation:fadeIn .12s ease-out}
+@keyframes fadeIn{from{opacity:0;transform:translateY(2px)}to{opacity:1;transform:translateY(0)}}
+
+/* Header */
+.topbar{
+  background:var(--pri-g);color:#fff;border-radius:16px;padding:11px 15px;
+  box-shadow:var(--sh-lg);border-bottom:3px solid #f59e0b;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer;min-width:0}
+.logo{
+  width:40px;height:40px;border-radius:11px;
+  background:rgba(255,255,255,.14);border:1.5px solid #fbbf24;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:15.5px;color:#fde68a;flex-shrink:0;letter-spacing:.5px;
+}
+.brand h1{font-size:17.5px;font-weight:800;line-height:1.2}
+.brand p{font-size:11.5px;color:#e2e8f0;margin-top:1px;font-weight:500}
+.top-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+
+/* Buttons */
+.btn{
+  border:none;border-radius:10px;padding:9px 14px;font-size:13.5px;font-weight:800;
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  transition:background .12s,transform .08s,filter .12s;white-space:nowrap;text-align:center;
+}
+.btn:hover:not(:disabled){filter:brightness(1.05)}
+.btn:active:not(:disabled){transform:scale(.97)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-pri{background:var(--pri-g);color:#fff;box-shadow:0 3px 0 #0b132b}
+.btn-gold{background:var(--gold-g);color:#111827;box-shadow:0 3px 0 #92400e}
+.btn-ok{background:var(--ok);color:#fff;box-shadow:0 3px 0 #065f46}
+.btn-rev{background:var(--rev);color:#fff}
+.btn-bad{background:var(--bad);color:#fff}
+.btn-soft{background:#f1f5f9;color:var(--ink);border:1px solid #cbd5e1}
+.btn-pdf{background:#ecfdf5;color:#065f46;border:1.5px solid #6ee7b7}
+.btn-pdf:hover:not(:disabled){background:#d1fae5}
+.btn-vid{background:#eff6ff;color:#1e3a8a;border:1.5px solid #93c5fd}
+.btn-vid:hover:not(:disabled){background:#dbeafe}
+.btn-outline-bad{background:#fff;color:var(--bad);border:1.5px solid #fca5a5}
+.btn-glass{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.btn-user{background:#ecfdf5;color:#065f46;border:1px solid #6ee7b7}
+.btn-sm{padding:7px 11px;font-size:12.5px;border-radius:8px}
+.btn-lg{padding:11px 18px;font-size:14px;border-radius:11px}
+
+/* Dual Scrolling Tickers */
+.ticker-wrap{
+  background:#fef3c7;border:1.5px solid #fcd34d;border-radius:10px;
+  padding:5px 10px;margin-top:10px;display:flex;align-items:center;gap:8px;
+}
+.ticker-label{
+  background:#dc2626;color:#fff;font-size:10.5px;font-weight:800;
+  padding:2px 7px;border-radius:5px;flex-shrink:0;
+}
+.ticker-track{flex:1;overflow:hidden;white-space:nowrap;position:relative}
+.ticker-content{
+  display:inline-block;padding-left:100%;
+  animation:marquee 28s linear infinite;
+  font-size:12.5px;font-weight:700;color:#78350f;
+}
+.ticker-wrap:hover .ticker-content{animation-play-state:paused}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+.ticker-ok{background:#ecfdf5;border-color:#a7f3d0;margin-top:14px}
+.ticker-ok .ticker-label{background:#059669}
+.ticker-ok .ticker-content{color:#065f46}
+
+/* 3D Auto-Sliding Hero Banner */
+.hero-slider{
+  background:radial-gradient(circle at top,#1e3a8a 0%,#0b132b 78%);
+  border-radius:16px;padding:20px 0 14px;text-align:center;color:#fff;
+  box-shadow:var(--sh-lg);border:1.5px solid rgba(251,191,36,.5);
+  border-bottom:4px solid #d97706;position:relative;overflow:hidden;margin-top:10px;
+}
+.hero-slides{
+  display:flex;width:100%;align-items:stretch;
+  transition:transform .7s cubic-bezier(.25,.8,.25,1);
+  will-change:transform;
+}
+.hero-slide{
+  min-width:100%;width:100%;flex-shrink:0;padding:0 14px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.hero-3d-box{
+  width:100%;max-width:460px;margin:0 auto 10px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(253,230,138,.45);
+  border-radius:12px;padding:10px 12px;
+}
+.hero-ribbon{
+  background:var(--gold-g);color:#111827;padding:6px 10px;border-radius:7px;
+  font-size:13px;font-weight:800;margin-bottom:6px;box-shadow:0 2px 0 #92400e;
+}
+.hero-tagline{font-size:12px;color:#fde68a;font-weight:700}
+.hero-title{font-size:23px;font-weight:800;color:#fde68a;text-shadow:0 2px 8px rgba(0,0,0,.5);line-height:1.2}
+.hero-subtitle{font-size:13px;color:#e2e8f0;margin-top:4px;font-weight:600}
+.hero-pill{
+  display:inline-block;margin-top:10px;
+  background:rgba(251,191,36,.16);border:1px solid rgba(251,191,36,.45);
+  color:#fef3c7;padding:3px 11px;border-radius:20px;font-size:11.5px;font-weight:700;
+}
+.hero-dots{display:flex;justify-content:center;gap:7px;margin-top:10px}
+.hero-dot{width:8px;height:8px;border-radius:50%;border:none;background:rgba(255,255,255,.35);cursor:pointer;transition:.2s}
+.hero-dot.active{background:#fbbf24;width:22px;border-radius:5px}
+
+/* 4-Card Feature Strip (Home Only) */
+.feat-strip{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px;
+}
+.feat-item{
+  background:#fff;border:1px solid var(--line);border-bottom:3px solid #1e3a8a;
+  border-radius:11px;padding:9px 10px;display:flex;align-items:center;gap:8px;
+  box-shadow:var(--sh);
+}
+.feat-icon{
+  width:32px;height:32px;border-radius:8px;background:var(--pri-l);
+  display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;
+}
+.feat-item strong{display:block;font-size:12.5px;font-weight:800;color:#0f172a;line-height:1.25}
+.feat-item span{display:block;font-size:10.5px;color:var(--muted);line-height:1.2}
+
+/* Notice Bar */
+.notice-bar{
+  margin-top:10px;min-height:44px;background:#eff6ff;border:1.5px solid #bfdbfe;border-left:4px solid var(--pri);
+  color:#1e3a8a;border-radius:10px;padding:8px 12px;font-size:12.5px;font-weight:600;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;line-height:1.45;
+}
+.notice-bar #offerTxt{flex:1;min-width:200px}
+.notice-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex-shrink:0}
+.free-pill{
+  display:inline-block;background:#059669;color:#fff;
+  font-size:11px;font-weight:800;padding:2px 9px;border-radius:999px;white-space:nowrap;
+}
+.pyq-hint{
+  background:#fffbeb;border:1px solid #fde68a;color:#92400e;
+  border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600;
+  margin-bottom:10px;line-height:1.4;
+}
+
+/* Cards & Exam Grid */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--rad);
+  padding:14px;box-shadow:var(--sh);margin-top:12px;width:100%;
+}
+.sec-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.sec-head h2{font-size:18px;font-weight:800;color:#0f172a}
+.sec-head p{font-size:12px;color:var(--muted);margin-top:2px}
+
+.exam-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.exam-card{
+  background:#fff;border:1.5px solid var(--line);border-top:4px solid #1e3a8a;
+  border-radius:14px;padding:14px;cursor:pointer;transition:.15s;
+  display:flex;flex-direction:column;justify-content:space-between;gap:12px;box-shadow:var(--sh);
+}
+.exam-card:hover{border-color:var(--pri);border-top-color:#f59e0b;transform:translateY(-2px);box-shadow:0 10px 22px rgba(15,23,42,.12)}
+.exam-tag{
+  display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.3px;
+  padding:2px 8px;border-radius:6px;background:var(--pri-l);color:var(--pri-d);
+  margin-bottom:6px;border:1px solid #bfdbfe;
+}
+.exam-card h3{font-size:15.5px;font-weight:800;line-height:1.35;color:#0f172a}
+.meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;line-height:1.35}
+.b-blue{background:var(--pri-l);color:var(--pri-d);border:1px solid #bfdbfe}
+.b-ok{background:var(--ok-l);color:#065f46;border:1px solid #a7f3d0}
+.b-gold{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
+.b-lock{background:#f1f5f9;color:#334155;border:1px solid #cbd5e1}
+.b-bad{background:var(--bad-l);color:#991b1b}
+
+/* Mentor Section */
+.mentor-card{
+  background:#fff;border:1.5px solid var(--line);border-top:4px solid #d97706;
+  border-radius:var(--rad);padding:18px;box-shadow:var(--sh);
+  margin-top:16px;display:flex;flex-direction:column;gap:12px;
+}
+.mentor-header{border-bottom:1px solid #e2e8f0;padding-bottom:10px}
+.mentor-info h3{font-size:18px;font-weight:800;color:#0f172a;line-height:1.3}
+.mentor-info .sub{font-size:12.5px;color:#1e3a8a;font-weight:700;margin-top:2px}
+.mentor-info .role{font-size:12px;color:var(--muted);margin-top:2px}
+.mentor-info .role a{color:#059669;font-weight:800}
+.mentor-quote{
+  background:#eff6ff;border-left:4px solid #1e3a8a;padding:9px 12px;
+  border-radius:8px;font-size:12.5px;font-weight:700;color:#1e293b;
+}
+.mentor-bullets{display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:#1e293b}
+.m-item{display:flex;gap:8px;align-items:flex-start}
+.m-icon{font-size:14px;flex-shrink:0;line-height:1.4}
+.mentor-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+
+/* Highlight Free Mock Section */
+.highlight-box{
+  background:var(--pri-g);color:#fff;border-radius:var(--rad);padding:18px;
+  box-shadow:var(--sh-lg);border:1.5px solid rgba(251,191,36,.45);margin-top:14px;
+}
+.highlight-box h3{font-size:16.5px;font-weight:800;color:#fde68a;margin-bottom:6px;line-height:1.35}
+.highlight-box p{font-size:12.5px;color:#e2e8f0;margin-bottom:12px;line-height:1.58}
+
+/* Footer */
+.footer{
+  background:#0b132b;color:#cbd5e1;border-radius:var(--rad);
+  padding:16px 14px;text-align:center;font-size:12px;
+  border-top:3px solid #d97706;margin-top:14px;
+}
+.footer-links{display:flex;justify-content:center;gap:16px;margin-bottom:8px;flex-wrap:wrap}
+.footer-links a,.footer-links button{
+  background:none;border:none;color:#38bdf8;font-weight:700;font-size:12.5px;cursor:pointer;
+}
+.footer-links a:hover,.footer-links button:hover{text-decoration:underline}
+
+/* Bottom Page Bar & Banners */
+.page-back-bar{
+  margin-top:14px;padding:10px 12px;background:#fff;
+  border:1px solid #cbd5e1;border-radius:12px;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;
+}
+.page-back-bar .btn-back-main{flex:1;min-width:190px}
+.demo-banner{
+  margin-bottom:12px;padding:9px 12px;border-radius:10px;
+  background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;
+  font-size:12.5px;font-weight:600;display:flex;flex-wrap:wrap;
+  align-items:center;justify-content:space-between;gap:8px;
+}
+.demo-banner span{flex:1;min-width:200px;line-height:1.5}
+.demo-banner.used{background:#eff6ff;border-color:#bfdbfe;color:#1e3a8a}
+.demo-banner.resume-bar{background:#fffbeb;border-color:#fcd34d;color:#78350f;margin-top:10px;margin-bottom:0}
+
+/* Tabs & Groups */
+.tabs{display:inline-flex;background:#e2e8f0;padding:4px;border-radius:10px;gap:4px;flex-wrap:wrap;margin-bottom:10px;max-width:100%}
+.tab{border:none;background:transparent;padding:7px 12px;border-radius:7px;font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer}
+.tab.active{background:#fff;color:var(--pri-d);box-shadow:0 2px 5px rgba(15,23,42,.08)}
+.tabs-full{display:grid;grid-template-columns:1fr 1fr;width:100%}
+.group-box{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:12px;overflow:hidden}
+.group-head{background:#f8fafc;padding:10px 13px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.group-head h3{font-size:14.5px;font-weight:800}
+.group-body{padding:11px 12px}
+.group-box.full-mock-box{border:1.5px solid #f59e0b;border-top:4px solid #d97706;box-shadow:0 6px 18px rgba(217,119,6,.12);background:#fffdf5;margin-bottom:14px}
+.group-box.full-mock-box .group-head{background:var(--pri-g);color:#fff;border-bottom:2px solid #f59e0b}
+.group-box.full-mock-box .group-head h3{color:#fde68a;font-size:15px}
+.group-box.full-mock-box .group-head .badge{background:rgba(251,191,36,.2);color:#fef3c7;border-color:rgba(251,191,36,.55)}
+.group-box.full-mock-box .group-body{background:#fffdf5}
+.unit-sec-label{font-size:12.5px;font-weight:800;color:var(--pri-d);margin:14px 0 8px;display:flex;align-items:center;gap:8px}
+.unit-sec-label::after{content:'';flex:1;height:1px;background:#cbd5e1}
+.mega-card{
+  background:linear-gradient(135deg,#eff6ff,#f8fafc);border:1.5px solid #bfdbfe;
+  border-radius:11px;padding:10px 12px;margin-bottom:10px;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
+}
+.sub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:10px}
+.sub-card{border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.sub-card h4{font-size:14px;font-weight:700;line-height:1.4}
+.sub-info{font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:3px}
+.sub-btns{display:flex;flex-wrap:wrap;gap:6px}
+.crumb{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:10px;font-size:13px;color:var(--muted)}
+.crumb button{
+  background:var(--pri-l);border:1px solid #bfdbfe;color:var(--pri-d);
+  font-weight:800;cursor:pointer;font-size:12.5px;padding:6px 11px;border-radius:8px;
+}
+.res-top-back{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:2px}
+
+/* CBT Interface */
+.cbt-top{
+  position:sticky;top:0;z-index:200;
+  background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:8px 10px;
+  box-shadow:0 4px 12px rgba(15,23,42,.08);
+}
+.cbt-top-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cbt-title-wrap{min-width:0;flex:1}
+.cbt-title{display:block;font-size:13.5px;font-weight:800;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
+.cbt-sub{font-size:11px;color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbt-controls{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.btn-exit-x{
+  width:32px;height:32px;border-radius:8px;border:1px solid #fca5a5;
+  background:#fef2f2;color:#b91c1c;font-size:15px;font-weight:800;
+  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
+}
+.prog-wrap{width:100%;height:4px;background:#e2e8f0;border-radius:999px;margin-top:6px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--pri),var(--ok));border-radius:999px;transition:width .2s ease}
+.timer{
+  background:#0f172a;color:#fde68a;font-weight:800;font-size:13.5px;
+  padding:5px 8px;border-radius:8px;font-variant-numeric:tabular-nums;min-width:60px;text-align:center;
+}
+.timer.warn{background:#b45309;color:#fff}
+.timer.crit{background:#dc2626;color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.72}}
+
+.cbt-layout{display:grid;grid-template-columns:1fr 270px;gap:10px;margin-top:8px;align-items:start}
+.q-card,.pal-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 14px;box-shadow:var(--sh);width:100%;min-width:0}
+.pal-card{position:sticky;top:68px}
+.q-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:9px}
+.q-head-r{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.q-num{font-size:13.5px;font-weight:800;color:var(--pri-d)}
+.autosave-dot{font-size:10.5px;font-weight:700;color:#059669}
+.jump-pal-btn{display:none;background:#f1f5f9;border:1px solid #cbd5e1;color:#1e3a8a;font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;cursor:pointer}
+.passage{background:#f8fafc;border-left:4px solid var(--pri);padding:8px 11px;border-radius:8px;font-size:13px;margin-bottom:10px;white-space:pre-line;color:#1e293b;word-break:break-word;line-height:1.55}
+.q-text{font-size:15px;font-weight:700;line-height:1.58;margin-bottom:10px;word-break:break-word}
+.q-main-line{margin-bottom:4px}.q-main-line:last-child{margin-bottom:0}
+.q-match-head{font-size:12.5px;font-weight:800;color:var(--pri-d);margin:6px 0 3px}
+.q-match-box{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:6px 9px;margin:4px 0 6px;display:flex;flex-direction:column;gap:4px}
+.q-match-item,.q-stmt-line{display:flex;align-items:flex-start;gap:6px;font-size:13.5px;font-weight:600;line-height:1.45}
+.q-stmt-line{margin-top:4px;padding:3px 6px;background:#f8fafc;border-radius:6px}
+.q-mk{color:var(--pri-d);font-weight:800;flex-shrink:0;min-width:24px}
+.q-ar-line{margin-top:5px;padding:5px 8px;background:#f8fafc;border-left:3px solid #64748b;border-radius:4px;font-size:13.5px;font-weight:600;line-height:1.45}
+.q-ar-line strong{color:var(--pri-d)}
+
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{
+  display:flex;align-items:flex-start;gap:9px;padding:9px 11px;
+  border:1.5px solid var(--line);border-radius:9px;cursor:pointer;background:#fff;
+  text-align:left;width:100%;font-size:13.5px;line-height:1.42;word-break:break-word;
+}
+.opt:hover{border-color:#93c5fd;background:#f8fafc}
+.opt.sel{border-color:var(--pri);background:var(--pri-l);box-shadow:0 0 0 2px rgba(29,78,216,.14)}
+.opt-k{
+  width:24px;height:24px;border-radius:50%;background:#e2e8f0;color:#0f172a;
+  font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;
+}
+.opt.sel .opt-k{background:var(--pri);color:#fff}
+
+.q-nav{
+  display:grid;grid-template-columns:repeat(4,auto);gap:8px;justify-content:space-between;align-items:center;
+  margin-top:12px;padding-top:10px;border-top:1px solid var(--line);
+}
+.q-nav .btn{min-height:38px;padding:8px 12px;font-size:12.5px}
+
+@media(max-width:820px){
+  .cbt-layout{grid-template-columns:1fr}
+  .pal-card{position:static}
+  .jump-pal-btn{display:inline-flex}
+}
+@media(max-width:600px){
+  .app{padding:8px 8px 36px}
+  .brand h1{font-size:16px}
+  .hero-title{font-size:20px}
+  .feat-strip{grid-template-columns:1fr 1fr;gap:6px}
+  .feat-item{padding:8px}
+  .exam-grid{grid-template-columns:1fr}
+  .q-card{padding:11px}
+  .q-text{font-size:14.2px;line-height:1.5}
+  .opt{padding:8px 9px;font-size:13.2px;gap:8px}
+  .opt-k{width:22px;height:22px;font-size:11.5px}
+  .q-nav{grid-template-columns:1fr 1fr;gap:7px}
+  .q-nav .btn{width:100%;min-height:40px;font-size:12.5px;padding:8px 6px}
+  .timer{font-size:12.5px;padding:4px 7px;min-width:54px}
+  #btnTopSubmit{padding:5px 8px;font-size:11.5px}
+  .btn-exit-x{width:29px;height:29px;font-size:14px}
+}
+
+.pal-grid{
+  position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:9px 0;
+  max-height:245px;overflow-y:auto;padding:4px 2px;
+}
+.pbtn{
+  height:35px;border-radius:8px;border:1.5px solid #cbd5e1;background:#f8fafc;
+  font-weight:800;font-size:13px;cursor:pointer;position:relative;color:#334155;
+}
+.pbtn.cur{outline:2.5px solid #0f172a;outline-offset:1px}
+.pbtn.na{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
+.pbtn.ans{background:#059669;color:#fff;border-color:#047857}
+.pbtn.rev,.pbtn.arev{background:#6d28d9;color:#fff;border-color:#5b21b6}
+.pbtn.arev::after{content:'';position:absolute;bottom:2px;right:2px;width:9px;height:9px;border-radius:50%;background:#10b981;border:1.5px solid #fff}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:5px;font-size:11.5px;color:var(--muted);margin-bottom:9px}
+.leg-i{display:flex;align-items:center;gap:5px}.dot{width:11px;height:11px;border-radius:3px;display:inline-block;flex-shrink:0}
+
+/* Results & Review */
+.res-hero{
+  background:var(--pri-g);color:#fff;border-radius:16px;
+  padding:14px;margin-top:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;text-align:center;
+}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:11px;padding:9px 6px}
+.stat strong{display:block;font-size:19px;font-weight:800;line-height:1.2}
+.stat span{font-size:11.5px;opacity:.92}
+.stat.hi{background:rgba(245,158,11,.22);border-color:rgba(252,211,77,.55)}
+.tbl-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{background:#f8fafc;font-weight:800;font-size:12px;color:#334155}
+tr.me{background:#eff6ff;font-weight:700}
+.rev-item{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:9px;background:#fff}
+.rev-item.correct{border-left:5px solid var(--ok)}
+.rev-item.wrong{border-left:5px solid var(--bad)}
+.rev-item.skipped{border-left:5px solid #94a3b8}
+.rev-opt{padding:7px 10px;border-radius:8px;margin-top:5px;font-size:13px;border:1px solid var(--line);background:#f8fafc;word-break:break-word}
+.rev-opt.is-ans{background:var(--ok-l);border-color:#6ee7b7;color:#065f46;font-weight:700}
+.rev-opt.is-bad{background:var(--bad-l);border-color:#fca5a5;color:#991b1b;font-weight:700}
+.exp-box{margin-top:8px;background:#f8fafc;border:1px solid #cbd5e1;border-left:3px solid var(--pri);border-radius:8px;padding:9px 11px;font-size:13px;color:#1e293b;line-height:1.58}
+.rank-wait{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;font-size:13px;color:#1e3a8a;font-weight:600}
+.spin-sm{width:18px;height:18px;border:3px solid #bfdbfe;border-top-color:#1d4ed8;border-radius:50%;animation:sp .8s linear infinite;flex-shrink:0}
+.sub-warn{margin-top:8px;padding:8px 10px;border-radius:8px;background:#fffbeb;border:1px solid #fcd34d;color:#92400e;font-size:12px;font-weight:700;line-height:1.45}
+.nav-tip{font-size:11.5px;color:#475569;margin-top:9px;padding:6px 9px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:7px;line-height:1.45}
+
+/* Modals */
+.overlay{
+  position:fixed;inset:0;width:100%;height:100%;background:rgba(15,23,42,.62);
+  display:none;pointer-events:none;align-items:center;justify-content:center;
+  padding:14px 10px 84px;z-index:9999;overflow-y:auto;overscroll-behavior:contain;
+}
+.overlay.show{display:flex;pointer-events:auto}
+.modal{
+  background:#fff;border-radius:14px;padding:16px;width:calc(100% - 8px);max-width:410px;
+  margin:auto;box-shadow:0 20px 50px rgba(15,23,42,.35);max-height:100%;overflow-y:auto;
+}
+.modal h3{font-size:16px;font-weight:800;margin-bottom:4px}
+.modal p{font-size:12.5px;color:var(--muted);margin-bottom:10px;line-height:1.45}
+.fld{margin-bottom:9px}.fld label{display:block;font-size:12px;font-weight:700;margin-bottom:3px;line-height:1.3}
+.fld input{width:100%;padding:9px 11px;border:1.5px solid #cbd5e1;border-radius:9px;font-size:15px;outline:none;background:#fff;color:var(--ink)}
+.fld input:focus{border-color:var(--pri);box-shadow:0 0 0 3px rgba(29,78,216,.14)}
+.pw-wrap{position:relative;display:flex;align-items:center}
+.pw-wrap input{padding-right:40px !important}
+.pw-toggle{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:none;background:transparent;border-radius:6px;color:#475569;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.pw-match{font-size:11.5px;font-weight:700;margin-top:4px;min-height:16px}.pw-match:empty{display:none}
+.modal-btns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
+.modal-auth{max-width:490px;padding:14px 16px}
+.auth-note{display:none;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:8px;padding:5px 10px;font-size:11.5px;font-weight:700;margin-bottom:8px}
+.fld-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+.form-msg{font-size:12px;font-weight:700;margin-top:6px;line-height:1.35}.form-msg:empty{display:none;margin:0}
+@media(max-width:520px){
+  .overlay{align-items:flex-start}
+  .fld-grid{grid-template-columns:1fr}
+  .fld input{font-size:16px}
+}
+.pkg-row{border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-bottom:8px;background:#f8fafc;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.acc-box{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px;font-size:13px}
+.link-muted{font-size:12px;color:var(--pri);font-weight:700;display:inline-block;margin-top:6px;cursor:pointer}
+.divider{height:1px;background:var(--line);margin:12px 0}
+
+/* Loaders, Toast, ScrollTop */
+.center-box{text-align:center;padding:24px 14px}
+.spin{width:32px;height:32px;border:4px solid #e2e8f0;border-top-color:var(--pri);border-radius:50%;animation:sp .8s linear infinite;margin:0 auto 10px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.skel{background:linear-gradient(90deg,#f1f5f9 25%,#e2e8f0 50%,#f1f5f9 75%);background-size:200% 100%;animation:sh 1.2s infinite;border-radius:8px}
+@keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.toast{
+  position:fixed;bottom:76px;left:50%;transform:translateX(-50%);
+  background:#0f172a;color:#fff;padding:10px 16px;border-radius:999px;
+  font-size:13px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.28);
+  z-index:12000;display:none;max-width:90vw;text-align:center;
+}
+.toast.show{display:block}
+.fab-top{
+  position:fixed;right:14px;bottom:22px;width:40px;height:40px;border-radius:50%;
+  background:var(--pri);color:#fff;border:none;font-size:18px;font-weight:800;
+  box-shadow:var(--sh-lg);cursor:pointer;display:none;align-items:center;justify-content:center;z-index:9000;
+}
+.fab-top.show{display:flex}
+</style>
+</head>
+<body class="view-home">
+<div class="app">
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="brand" id="btnHomeLogo">
+      <div class="logo">HS</div>
+      <div>
+        <h1>Hindi Exam Sathi</h1>
+        <p>ऑनलाइन CBT मॉक टेस्ट एवं अभ्यास पोर्टल</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-glass btn-sm" id="btnAuth" type="button">लॉगिन / रजिस्टर</button>
+      <a class="btn btn-gold btn-sm" id="tgBtn" href="https://t.me/HindiExamSathi" target="_blank" rel="noopener noreferrer">Telegram</a>
+    </div>
+  </header>
+
+  <!-- Live Marquee Ticker (Home Only) -->
+  <div class="ticker-wrap home-only">
+    <span class="ticker-label">LIVE UPDATE</span>
+    <div class="ticker-track">
+      <div class="ticker-content">
+        ★ Hindi Exam Sathi पर उपलब्ध: ऑनलाइन CBT मॉक टेस्ट &nbsp;•&nbsp; पूरा सिलेबस &nbsp;•&nbsp; यूनिट-वार महत्वपूर्ण प्रश्न &nbsp;•&nbsp; विस्तृत व्याख्या &nbsp;•&nbsp; पुराने प्रश्नपत्र (PYQ) &nbsp;•&nbsp; हर यूनिट की निःशुल्क PDF &nbsp;•&nbsp; तुरंत लाइव रैंक ★
+      </div>
+    </div>
+  </div>
+
+  <!-- 3D Auto-Sliding Hero Banner (Home Only) -->
+  <section class="hero-slider home-only" id="heroSlider">
+    <div class="hero-slides">
+      <div class="hero-slide">
+        <div class="hero-3d-box">
+          <div class="hero-ribbon">मेहनत ही सफलता की कुंजी है! लक्ष्य एक ही है — सफलता!</div>
+          <div class="hero-tagline">सफलता हमारी मंजिल है — निरंतर प्रयास, निश्चित विजय —</div>
+        </div>
+        <h2 class="hero-title">Hindi Exam Sathi</h2>
+        <p class="hero-subtitle">ऑनलाइन CBT मॉक टेस्ट एवं अभ्यास पोर्टल</p>
+        <span class="hero-pill">★ सभी प्रतियोगी परीक्षाओं के लिए सर्वश्रेष्ठ CBT अभ्यास ★</span>
+      </div>
+      <div class="hero-slide">
+        <div class="hero-3d-box">
+          <div class="hero-ribbon">UPSSSC PET &amp; UGC NET / JRF (हिंदी साहित्य)</div>
+          <div class="hero-tagline">यूनिट-वार अभ्यास • लाइव रैंक • विस्तृत प्रामाणिक व्याख्या</div>
+        </div>
+        <h2 class="hero-title">असली NTA CBT अनुभव</h2>
+        <p class="hero-subtitle">मोबाइल और लैपटॉप दोनों पर निर्धारित समय-सीमा के साथ अभ्यास</p>
+        <button class="btn btn-gold btn-sm" type="button" style="margin-top:10px" onclick="scrollToExams()">अभी टेस्ट शुरू करें →</button>
+      </div>
+      <div class="hero-slide">
+        <div class="hero-3d-box">
+          <div class="hero-ribbon">B.A. / M.A. सेमेस्टर (NEP) व TGT / PGT</div>
+          <div class="hero-tagline">सटीक नोट्स • मॉडल पेपर • महत्वपूर्ण MCQs</div>
+        </div>
+        <h2 class="hero-title">निःशुल्क PDF व अभ्यास</h2>
+        <p class="hero-subtitle">रोज़ाना अपडेट और क्विज़ के लिए हमारे टेलीग्राम चैनल से जुड़ें</p>
+        <a class="btn btn-ok btn-sm" style="margin-top:10px" href="https://t.me/HindiExamSathi" target="_blank" rel="noopener noreferrer">टेलीग्राम ग्रुप से जुड़ें →</a>
+      </div>
+    </div>
+    <div class="hero-dots" id="heroDots">
+      <button class="hero-dot active" type="button" aria-label="स्लाइड 1"></button>
+      <button class="hero-dot" type="button" aria-label="स्लाइड 2"></button>
+      <button class="hero-dot" type="button" aria-label="स्लाइड 3"></button>
+    </div>
+  </section>
+
+  <!-- 4-Card Feature Strip (Home Only) -->
+  <section class="feat-strip home-only" aria-label="पोर्टल की मुख्य सुविधाएँ">
+    <div class="feat-item">
+      <div class="feat-icon">📝</div>
+      <div><strong>मॉक टेस्ट</strong><span>असली NTA CBT</span></div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon">📚</div>
+      <div><strong>पूरा सिलेबस</strong><span>यूनिट-वार कवरेज</span></div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon">📄</div>
+      <div><strong>यूनिट PDF</strong><span>निःशुल्क नोट्स</span></div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon">💡</div>
+      <div><strong>विस्तृत व्याख्या</strong><span>तुरंत रैंक व हल</span></div>
+    </div>
+  </section>
+
+  <!-- Notice Bar -->
+  <div class="notice-bar" id="offerBar">
+    <span id="offerTxt"><strong>सूचना:</strong> सभी निःशुल्क सेटों में से कोई भी 2 पूरे टेस्ट बिना लॉगिन के दें; तीसरा टेस्ट मुफ़्त लॉगिन से खुलेगा (पेड कोर्स पर निर्धारित शुल्क लागू)।</span>
+    <div class="notice-meta">
+      <span class="free-pill" id="freeUntilPill">चुनिंदा मॉक टेस्ट 1 वर्ष तक निःशुल्क</span>
+      <span id="activeCodeInfo" style="color:#065f46;font-weight:700;font-size:11.5px"></span>
+    </div>
+  </div>
+
+  <!-- Dynamic Main CBT Portal View -->
+  <main id="view"></main>
+
+  <!-- Mentor Profile Section (Home Only) -->
+  <section class="mentor-card home-only">
+    <div class="mentor-header">
+      <div class="mentor-info">
+        <h3>अनुभवी मार्गदर्शन — प्रो. डॉ. प्रवेश कुमार</h3>
+        <p class="sub">संस्थापक — Hindi Exam Sathi | हिन्दी साहित्य के लिए समर्पित मार्गदर्शक एवं शोधार्थी</p>
+        <p class="role">संपर्क एवं शैक्षणिक मार्गदर्शन &nbsp;•&nbsp; व्हाट्सएप हेल्पलाइन: <a href="https://wa.me/917081993306" target="_blank" rel="noopener noreferrer">7081993306</a></p>
+      </div>
+    </div>
+    <div class="mentor-quote">
+      "साहित्य की समझ से सफलता के शिखर तक — हर विद्यार्थी के साथ।"
+    </div>
+    <div class="mentor-bullets">
+      <div class="m-item"><span class="m-icon">🎓</span><span><strong>शोध कार्य :</strong> सी.एस.जे.एम. विश्वविद्यालय (CSJMU), कानपुर के हिंदी विभाग में वरिष्ठ शोध अध्येता (SRF) एवं पीएच.डी. (Ph.D.)</span></div>
+      <div class="m-item"><span class="m-icon">🏆</span><span><strong>राष्ट्रीय पात्रता :</strong> हिंदी विषय से 3 बार UGC NET तथा JRF (Junior Research Fellowship) उत्तीर्ण।</span></div>
+      <div class="m-item"><span class="m-icon">📚</span><span><strong>उच्च शिक्षा एवं प्रकाशन :</strong> हिंदी साहित्य में स्नातकोत्तर (M.A.) तथा राष्ट्रीय-अंतर्राष्ट्रीय शोध पत्रिकाओं एवं संगोष्ठियों में अनेक शोध पत्र प्रकाशित व पठित।</span></div>
+      <div class="m-item"><span class="m-icon">🎯</span><span><strong>'Hindi Exam Sathi' का संकल्प एवं उद्देश्य :</strong> हिंदी साहित्य के विद्यार्थियों को बिना किसी आर्थिक बोझ के सटीक, प्रामाणिक और परीक्षा-केंद्रित अध्ययन सामग्री उपलब्ध कराना ही 'Hindi Exam Sathi' का मूल उद्देश्य है। हमारा प्रयास है कि B.A., M.A., TGT/PGT, UGC NET तथा असिस्टेंट प्रोफेसर जैसी परीक्षाओं की तैयारी कर रहे प्रत्येक विद्यार्थी को सही दिशा, नियमित अभ्यास और गुणवत्तापूर्ण नोट्स एक ही मंच पर निःशुल्क मिल सकें—ताकि आपको महंगे कोर्सों में भटकने की आवश्यकता न पड़े।</span></div>
+      <div class="m-item"><span class="m-icon">📍</span><span><strong>कार्यक्षेत्र :</strong> बाराबंकी • लखनऊ • अयोध्या (उत्तर प्रदेश)</span></div>
+    </div>
+    <div class="mentor-actions">
+      <a class="btn btn-ok btn-sm" href="https://t.me/HindiExamSathi" target="_blank" rel="noopener noreferrer">निःशुल्क PDF प्राप्त करें</a>
+      <a class="btn btn-pri btn-sm" href="https://wa.me/917081993306" target="_blank" rel="noopener noreferrer">व्हाट्सएप हेल्पलाइन: 7081993306</a>
+    </div>
+  </section>
+
+  <!-- Highlight Free Mock Section (Home Only) -->
+  <section class="highlight-box home-only">
+    <h3>UGC NET Hindi Free CBT Mock Test (December 2024 Paper) — Hindi Exam Sathi</h3>
+    <p>
+      पहली बार कंप्यूटर आधारित परीक्षा (NTA CBT) देने वाले छात्रों के लिए निःशुल्क अभ्यास पोर्टल। इस फ्री ऑनलाइन मॉक टेस्ट में UGC NET हिंदी (Paper 2, Code 20) के पेपर पर आधारित 100 प्रश्न, 200 अंक, 2 घंटे का असली NTA टाइमर और बिना निगेटिव मार्किंग के अभ्यास की सुविधा है। पेपर सबमिट करते ही कुल प्रतिभागियों में लाइव रैंक, टॉप 10 लीडरबोर्ड और हर प्रश्न की व्याख्या तुरंत देखें!
+    </p>
+    <button class="btn btn-gold" type="button" onclick="openExamById('net_hindi')">
+      UGC NET हिंदी — 100 प्रश्न फुल मॉक टेस्ट →
+    </button>
+  </section>
+
+  <!-- Bottom Scrolling Features Ticker (Home Only) -->
+  <div class="ticker-wrap ticker-ok home-only">
+    <span class="ticker-label">विशेषताएँ</span>
+    <div class="ticker-track">
+      <div class="ticker-content">
+        ✔ 3 बार NET/JRF मार्गदर्शन &nbsp;•&nbsp; ✔ तुरंत लाइव रैंक व लीडरबोर्ड &nbsp;•&nbsp; ✔ विस्तृत प्रामाणिक व्याख्या &nbsp;•&nbsp; ✔ मोबाइल व डेस्कटॉप CBT इंटरफ़ेस &nbsp;•&nbsp; ✔ निःशुल्क अभ्यास &nbsp;•&nbsp; ✔
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-links">
+      <a id="ytBtn" href="#" target="_blank" rel="noopener noreferrer" style="display:none">YouTube</a>
+      <a href="https://t.me/HindiExamSathi" target="_blank" rel="noopener noreferrer">Telegram</a>
+      <a href="https://wa.me/917081993306" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <button type="button" onclick="scrollToExams()">सभी मॉक टेस्ट</button>
+    </div>
+    <p id="footerCopy">© 2026 Hindi Exam Sathi — आपका अपना साथी | Telegram • WhatsApp</p>
+  </footer>
+</div>
+
+<button class="fab-top" id="fabTop" title="ऊपर जाएँ" aria-label="ऊपर जाएँ" type="button">↑</button>
+
+<!-- Login / Register Modal -->
+<div class="overlay" id="authModal">
+  <div class="modal modal-auth">
+    <div class="tabs tabs-full">
+      <button class="tab active" id="tabLogin" type="button">लॉगिन</button>
+      <button class="tab" id="tabRegister" type="button">नया खाता बनाएँ</button>
+    </div>
+    <div class="auth-note" id="authNote"></div>
+    <div id="loginPane">
+      <h3>छात्र लॉगिन (पूरी तरह मुफ़्त)</h3>
+      <p>मोबाइल नंबर और पासवर्ड से प्रवेश करें।</p>
+      <form id="loginForm" autocomplete="on">
+        <div class="fld-grid">
+          <div class="fld">
+            <label for="lgMobile">मोबाइल नंबर (10 अंक)</label>
+            <input type="tel" id="lgMobile" name="username" inputmode="numeric" maxlength="15" placeholder="9876543210" autocomplete="username">
+          </div>
+          <div class="fld">
+            <label for="lgPass">पासवर्ड</label>
+            <div class="pw-wrap">
+              <input type="password" id="lgPass" name="password" maxlength="50" placeholder="अपना पासवर्ड लिखें" autocomplete="current-password">
+              <button type="button" class="pw-toggle" data-pw-target="lgPass" aria-label="पासवर्ड देखें" tabindex="-1"></button>
+            </div>
+          </div>
+        </div>
+        <div class="form-msg" id="lgMsg"></div>
+        <a class="link-muted" id="forgotLink" href="https://t.me/HindiExamSathi" target="_blank" rel="noopener noreferrer">पासवर्ड भूल गए? सहायता लें →</a>
+        <div class="modal-btns">
+          <button class="btn btn-soft" type="button" onclick="closeModal('authModal')">बंद करें</button>
+          <button class="btn btn-pri" type="submit" id="btnDoLogin">लॉगिन करें →</button>
+        </div>
+      </form>
+    </div>
+    <div id="regPane" style="display:none">
+      <h3>मुफ़्त खाता बनाएँ</h3>
+      <p>अन्य निःशुल्क टेस्ट के लिए पंजीकरण मुफ़्त है (पेड कोर्स पर निर्धारित शुल्क लागू)। मोबाइल नंबर केवल लॉगिन व स्कोर सुरक्षित रखने हेतु है।</p>
+      <form id="regForm" autocomplete="off">
+        <div class="fld-grid">
+          <div class="fld">
+            <label for="rgName">पूरा नाम *</label>
+            <input type="text" id="rgName" name="hes_reg_name" maxlength="50" placeholder="अपना पूरा नाम" autocomplete="name">
+          </div>
+          <div class="fld">
+            <label for="rgMobile">मोबाइल नंबर (10 अंक) *</label>
+            <input type="tel" id="rgMobile" name="hes_reg_mobile" inputmode="numeric" maxlength="15" placeholder="9876543210" autocomplete="off">
+          </div>
+          <div class="fld">
+            <label for="rgPass">पासवर्ड (6+ अक्षर) *</label>
+            <div class="pw-wrap">
+              <input type="password" id="rgPass" name="hes_reg_pw1" maxlength="50" placeholder="नया पासवर्ड" autocomplete="new-password">
+              <button type="button" class="pw-toggle" data-pw-target="rgPass" aria-label="पासवर्ड देखें" tabindex="-1"></button>
+            </div>
+          </div>
+          <div class="fld">
+            <label for="rgPass2">पासवर्ड की पुष्टि *</label>
+            <div class="pw-wrap">
+              <input type="password" id="rgPass2" name="hes_reg_pw2" maxlength="50" placeholder="दोबारा लिखें" autocomplete="new-password">
+              <button type="button" class="pw-toggle" data-pw-target="rgPass2" aria-label="पासवर्ड देखें" tabindex="-1"></button>
+            </div>
+            <div class="pw-match" id="pwMatchHint"></div>
+          </div>
+        </div>
+        <div class="form-msg" id="rgMsg"></div>
+        <div class="modal-btns">
+          <button class="btn btn-soft" type="button" onclick="closeModal('authModal')">बंद करें</button>
+          <button class="btn btn-ok" type="submit" id="btnDoRegister">मुफ़्त खाता बनाएँ ✓</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Account Modal -->
+<div class="overlay" id="accountModal">
+  <div class="modal">
+    <h3>मेरा खाता</h3>
+    <div class="acc-box" id="accDetails"></div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <button class="btn btn-pri" id="btnRefreshProfile" type="button">↻ कोर्स स्टेटस रिफ़्रेश करें</button>
+      <button class="btn btn-soft" id="btnAccCode" type="button">एक्सेस कोड दर्ज करें</button>
+      <button class="btn btn-outline-bad" id="btnDoLogout" type="button">लॉगआउट करें</button>
+    </div>
+    <div class="modal-btns">
+      <button class="btn btn-soft btn-sm" type="button" onclick="closeModal('accountModal')">बंद करें</button>
+    </div>
+  </div>
+</div>
+
+<!-- Start Test Modal -->
+<div class="overlay" id="startModal">
+  <div class="modal">
+    <h3 id="smTitle">अभ्यास प्रारंभ करें</h3>
+    <p id="smDesc">योग्यता-क्रम (रैंक) एवं स्कोरकार्ड हेतु अपना नाम दर्ज करें।</p>
+    <div class="fld"><label for="stName">परीक्षार्थी का नाम *</label><input type="text" id="stName" placeholder="अपना पूरा नाम लिखें" maxlength="50" autocomplete="name"></div>
+    <div class="fld"><label for="stRoll">अनुक्रमांक / पहचान (वैकल्पिक)</label><input type="text" id="stRoll" placeholder="जैसे: C001" maxlength="25"></div>
+    <span class="link-muted" id="smLoginHint">मुफ़्त लॉगिन करें ताकि बार-बार नाम न लिखना पड़े →</span>
+    <div class="nav-tip"><strong>सुझाव:</strong> आप पीछे जाने के लिए फ़ोन का <strong>Back बटन</strong> या स्क्रीन का <strong>✕ / ← बाहर जाएँ</strong> बटन सुरक्षित रूप से उपयोग कर सकते हैं।</div>
+    <div class="modal-btns">
+      <button class="btn btn-soft" type="button" onclick="closeModal('startModal')">रद्द करें</button>
+      <button class="btn btn-pri" type="button" id="btnConfirmStart">परीक्षण प्रारंभ करें →</button>
+    </div>
+  </div>
+</div>
+
+<!-- Resume Draft Modal -->
+<div class="overlay" id="resumeModal">
+  <div class="modal">
+    <h3>अधूरा परीक्षण मिला</h3>
+    <p id="resDesc"></p>
+    <div class="modal-btns">
+      <button class="btn btn-soft" type="button" onclick="closeModal('resumeModal')">रद्द करें</button>
+      <button class="btn btn-soft" type="button" id="btnFreshStart">नए सिरे से शुरू करें</button>
+      <button class="btn btn-pri" type="button" id="btnResumeDraft">वहीं से जारी रखें →</button>
+    </div>
+  </div>
+</div>
+
+<!-- Unlock Code / Paid Modal -->
+<div class="overlay" id="codeModal">
+  <div class="modal">
+    <h3>पेड कोर्स / अभ्यास पैक अनलॉक करें</h3>
+    <p>पेड कोर्स के लिए नीचे दिखाया गया निर्धारित शुल्क लागू है। पेमेंट के बाद स्क्रीनशॉट और अपना पंजीकृत मोबाइल नंबर भेजें—आपके खाते में कोर्स खोल दिया जाएगा।</p>
+    <div id="cmPackages"></div>
+    <div id="cmAuthTip" style="margin-bottom:10px"></div>
+    <a class="btn btn-gold" id="cmSupportBtn" href="https://t.me/HindiExamSathi" target="_blank" rel="noopener noreferrer" style="width:100%">पेमेंट / सहायता के लिए संपर्क करें →</a>
+    <div class="divider"></div>
+    <div class="fld"><label for="codeInput">यदि आपके पास एक्सेस कोड है, तो नीचे लिखें</label><input type="text" id="codeInput" placeholder="कोड दर्ज करें" style="text-transform:uppercase"></div>
+    <div class="form-msg" id="cmMsg"></div>
+    <div class="modal-btns">
+      <button class="btn btn-soft" type="button" onclick="closeModal('codeModal')">बंद करें</button>
+      <button class="btn btn-pri" type="button" id="btnVerifyCode">सत्यापित करें</button>
+    </div>
+  </div>
+</div>
+
+<!-- Submit Confirm Modal -->
+<div class="overlay" id="submitModal">
+  <div class="modal">
+    <h3>क्या आप परीक्षण सबमिट करना चाहते हैं?</h3>
+    <p id="subSummary"></p>
+    <div class="modal-btns">
+      <button class="btn btn-soft" type="button" onclick="closeModal('submitModal')">वापस प्रश्न देखें</button>
+      <button class="btn btn-ok" type="button" id="btnFinalSubmit">हाँ, सबमिट करें ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- Exit Confirm Modal -->
+<div class="overlay" id="exitModal">
+  <div class="modal">
+    <h3>क्या आप परीक्षण से बाहर जाना चाहते हैं?</h3>
+    <p id="exitDesc">आप कभी भी दोबारा इस या किसी अन्य निःशुल्क टेस्ट को खोल सकते हैं।</p>
+    <div class="modal-btns">
+      <button class="btn btn-soft" type="button" onclick="closeModal('exitModal')">नहीं, जारी रखें</button>
+      <button class="btn btn-bad" type="button" id="btnConfirmExit">हाँ, बाहर जाएँ</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const LS_KEY = "HES_PORTAL_STATE_V2";
+const MENU_CACHE_KEY = "HES_MENU_CACHE_V3";
+const DRAFT_PREFIX = "HES_DRAFT_V1_";
+const LAST_ACTIVE_META_KEY = "HES_LAST_ACTIVE_META_V1";
+const MENU_TTL_MS = 24 * 60 * 60 * 1000;
+const DRAFT_TTL_MS = 24 * 60 * 60 * 1000;
+const EXAM_TAGS = {
+  net_hindi: "UGC NET",
+  net_p1: "UGC NET",
+  upsssc_pet: "UPSSSC",
+  ba_hindi: "स्नातक (NEP)",
+  ma_hindi: "परास्नातक",
+  tgt_pgt: "शिक्षक भर्ती",
+  daily_practice: "प्रतिदिन"
+};
+
+const EYE_OPEN_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
+const EYE_OFF_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`;
+
+const memStore = {};
+function storeGet(k){
+  try{ const v = localStorage.getItem(k); if(v !== null) return v; }catch(e){}
+  try{ const v = sessionStorage.getItem(k); if(v !== null) return v; }catch(e){}
+  return memStore[k] !== undefined ? memStore[k] : null;
+}
+function storeSet(k, v){
+  memStore[k] = v;
+  try{ localStorage.setItem(k, v); }catch(e){}
+  try{ sessionStorage.setItem(k, v); }catch(e){}
+}
+function storeDel(k){
+  delete memStore[k];
+  try{ localStorage.removeItem(k); }catch(e){}
+  try{ sessionStorage.removeItem(k); }catch(e){}
+}
+
+let state = loadState();
+let menuData = null, curExamId = null, curMode = "UNIT";
+let pendingTest = null, pendingResume = null, activeTest = null, timerId = null;
+let lastResult = null, reviewFilter = "all", curView = "home";
+let pendingExitAction = null, afterAuthAction = null, subSeq = 0;
+let isSubmitting = false, isLoadingTest = false, isHandlingPop = false;
+let homeScrollY = 0, examScrollY = 0;
+let examStartMap = [], examUnlockMap = [];
+const qCache = {};
+
+/* ===== Smart Phone Back Button & Browser History ===== */
+function syncHistory(view, extra, replace){
+  if(isHandlingPop) return;
+  try{
+    const st = Object.assign({ view }, extra || {});
+    const hash = "#" + view + (st.examId ? "-" + encodeURIComponent(st.examId) : "");
+    const cur = history.state;
+    const same = cur && cur.view === view && (cur.examId || "") === (st.examId || "");
+    if(replace || same) history.replaceState(st, "", hash);
+    else history.pushState(st, "", hash);
+  }catch(e){}
+}
+
+function goHomeSafe(){
+  if(curView === "exam" && history.state && history.state.view === "exam"){
+    try{ history.back(); return; }catch(e){}
+  }
+  renderHome("restore");
+  syncHistory("home", null, true);
+}
+
+function goExamSafe(examId){
+  if(curView === "result" && history.state && history.state.view === "result"){
+    try{ history.back(); return; }catch(e){}
+  }
+  renderExam(examId, "restore");
+}
+
+function triggerCbtExit(){
+  const t = activeTest;
+  if(!t) return;
+  askExitTest(() => {
+    const targetExam = t.meta.examId;
+    Object.keys(t.answers || {}).length > 0 ? saveDraft() : (clearDraft(t.meta), clearLastActiveMeta());
+    stopTimer(); activeTest = null;
+    if(targetExam){
+      renderExam(targetExam, "restore");
+      syncHistory("exam", { examId: targetExam }, true);
+    } else {
+      renderHome("restore");
+      syncHistory("home", null, true);
+    }
+  });
+}
+
+window.addEventListener("popstate", (e) => {
+  const open = getOpenOverlays();
+  if(open.length){
+    closeModal(open[open.length - 1].id);
+    syncHistory(curView, curExamId ? { examId: curExamId } : null, false);
+    return;
+  }
+  if(activeTest){
+    syncHistory("cbt", curExamId ? { examId: curExamId } : null, false);
+    triggerCbtExit();
+    return;
+  }
+  const target = e.state && e.state.view;
+  isHandlingPop = true;
+  try{
+    if(target === "exam" && (e.state.examId || curExamId)){
+      renderExam(e.state.examId || curExamId, "restore");
+    } else if(curView === "result" && curExamId && target !== "home"){
+      renderExam(curExamId, "restore");
+    } else if(curView !== "home"){
+      renderHome("restore");
+    }
+  }finally{
+    isHandlingPop = false;
+  }
+});
+
+document.getElementById("tgBtn").href = safeHref(TELEGRAM_URL) || "#";
+document.getElementById("forgotLink").href = safeHref(SUPPORT_URL) || safeHref(TELEGRAM_URL) || "#";
+document.getElementById("cmSupportBtn").href = safeHref(SUPPORT_URL) || safeHref(TELEGRAM_URL) || "#";
+if(safeHref(YOUTUBE_URL)){
+  const yt = document.getElementById("ytBtn");
+  yt.href = safeHref(YOUTUBE_URL);
+  yt.style.display = "inline";
+  document.getElementById("footerCopy").textContent = "© 2026 Hindi Exam Sathi — आपका अपना साथी | YouTube • Telegram • WhatsApp";
+}
+
+function setBodyViewMode(mode, hideOffer){
+  document.body.classList.toggle("view-home", mode === "home");
+  document.body.classList.toggle("cbt-active", mode === "cbt");
+  document.body.classList.toggle("hide-offer", !!hideOffer);
+}
+
+function scrollToExams(){
+  if(curView !== "home"){
+    if(menuData) goHomeSafe(); else initMenu(false);
+  }
+  setTimeout(() => {
+    const el = document.getElementById("view");
+    if(el && el.scrollIntoView) el.scrollIntoView({ behavior:"smooth", block:"start" });
+  }, 60);
+}
+
+function openExamById(exId){
+  const go = () => {
+    const ex = (menuData && menuData.exams) ? menuData.exams.find(x => x.examId === exId) : null;
+    if(!ex){ scrollToExams(); toast("कृपया नीचे से अपनी परीक्षा चुनें।"); return; }
+    homeScrollY = window.scrollY || 0;
+    curExamId = exId;
+    curMode = ex.modes.UNIT.length ? "UNIT" : "PYQ";
+    examScrollY = 0;
+    renderExam(exId, "top");
+  };
+  if(REQUIRE_LOGIN_TO_OPEN_EXAM && !state.user){
+    afterAuthAction = go;
+    openAuthModal("login", "अभ्यास खोलने के लिए मुफ़्त लॉगिन करें या नया खाता बनाएँ।");
+    return;
+  }
+  if(!menuData){ toast("परीक्षा सूची लोड हो रही है..."); initMenu(false); return; }
+  go();
+}
+
+/* Auto-Sliding Hero Banner */
+(function(){
+  const track = document.querySelector(".hero-slides");
+  const origSlides = Array.from(document.querySelectorAll(".hero-slide"));
+  const dots = Array.from(document.querySelectorAll(".hero-dot"));
+  const slider = document.getElementById("heroSlider");
+  if(!track || origSlides.length < 2 || !slider) return;
+
+  const total = origSlides.length;
+  const firstClone = origSlides[0].cloneNode(true);
+  firstClone.setAttribute("aria-hidden", "true");
+  track.appendChild(firstClone);
+
+  const TRANSITION_STYLE = "transform .7s cubic-bezier(.25,.8,.25,1)";
+  let current = 0, timer = null, resetTimer = null, isResetting = false;
+
+  function updateDots(idx){
+    const dotIdx = idx % total;
+    dots.forEach((d, i) => d.classList.toggle("active", i === dotIdx));
+  }
+  function snapToZero(){
+    if(current !== total) return;
+    clearTimeout(resetTimer);
+    isResetting = true;
+    track.style.transition = "none";
+    current = 0;
+    track.style.transform = "translateX(0%)";
+    void track.offsetWidth;
+    track.style.transition = TRANSITION_STYLE;
+    isResetting = false;
+  }
+  function goToSlide(index){
+    if(isResetting) return;
+    if(current === total) snapToZero();
+    current = index;
+    track.style.transition = TRANSITION_STYLE;
+    track.style.transform = `translateX(-${current * 100}%)`;
+    updateDots(current);
+    if(current === total){
+      clearTimeout(resetTimer);
+      resetTimer = setTimeout(snapToZero, 760);
+    }
+  }
+  function nextSlide(){
+    if(current >= total){
+      snapToZero();
+      requestAnimationFrame(() => requestAnimationFrame(() => goToSlide(1)));
+      return;
+    }
+    goToSlide(current + 1);
+  }
+  track.addEventListener("transitionend", e => {
+    if(e.target === track && e.propertyName === "transform" && current === total) snapToZero();
+  });
+  function startAuto(){ stopAuto(); timer = setInterval(nextSlide, 4500); }
+  function stopAuto(){ if(timer){ clearInterval(timer); timer = null; } }
+
+  dots.forEach((dot, i) => dot.addEventListener("click", () => {
+    stopAuto();
+    if(current === total) snapToZero();
+    goToSlide(i);
+    startAuto();
+  }));
+  slider.addEventListener("pointerenter", e => { if(e.pointerType === "mouse") stopAuto(); });
+  slider.addEventListener("pointerleave", e => { if(e.pointerType === "mouse") startAuto(); });
+  document.addEventListener("visibilitychange", () => {
+    if(document.hidden) stopAuto();
+    else { if(current === total) snapToZero(); startAuto(); }
+  });
+  track.style.transition = TRANSITION_STYLE;
+  track.style.transform = "translateX(0%)";
+  updateDots(0);
+  startAuto();
+})();
+
+function resetPasswordToggles(){
+  document.querySelectorAll(".pw-toggle").forEach(btn => {
+    const inp = document.getElementById(btn.dataset.pwTarget);
+    if(inp) inp.type = "password";
+    btn.innerHTML = EYE_OPEN_SVG;
+  });
+}
+document.querySelectorAll(".pw-toggle").forEach(btn => {
+  btn.innerHTML = EYE_OPEN_SVG;
+  btn.addEventListener("click", () => {
+    const inp = document.getElementById(btn.dataset.pwTarget);
+    if(!inp) return;
+    const show = inp.type === "password";
+    inp.type = show ? "text" : "password";
+    btn.innerHTML = show ? EYE_OFF_SVG : EYE_OPEN_SVG;
+  });
+});
+
+function cleanIndianMobile(raw){
+  let d = String(raw || "").replace(/\D/g, "");
+  if(d.length > 10 && d.startsWith("91")) d = d.slice(2);
+  if(d.length > 10 && d.startsWith("0")) d = d.slice(1);
+  if(d.length > 10) d = d.slice(-10);
+  return d;
+}
+["lgMobile","rgMobile"].forEach(id => {
+  const el = document.getElementById(id);
+  if(el) el.addEventListener("input", () => { const c = cleanIndianMobile(el.value); if(el.value !== c) el.value = c; });
+});
+
+function checkRegPwMatch(){
+  const p1 = document.getElementById("rgPass").value;
+  const p2 = document.getElementById("rgPass2").value;
+  const hint = document.getElementById("pwMatchHint");
+  if(!hint) return;
+  if(!p2){ hint.textContent = ""; return; }
+  hint.style.color = p1 === p2 ? "#059669" : "#dc2626";
+  hint.textContent = p1 === p2 ? "✓ दोनों पासवर्ड एक जैसे हैं" : "✗ दोनों पासवर्ड अलग-अलग हैं";
+}
+document.getElementById("rgPass").addEventListener("input", checkRegPwMatch);
+document.getElementById("rgPass2").addEventListener("input", checkRegPwMatch);
+
+function getOpenOverlays(){ return Array.from(document.querySelectorAll(".overlay.show")); }
+function openModal(id){
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.classList.add("show"); el.scrollTop = 0;
+}
+function closeModal(id){
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.classList.remove("show");
+  if(id === "authModal"){ afterAuthAction = null; resetPasswordToggles(); }
+  else if(id === "startModal"){ pendingTest = null; const sb = document.getElementById("btnConfirmStart"); if(sb){ sb.disabled = false; sb.textContent = "परीक्षण प्रारंभ करें →"; } }
+  else if(id === "resumeModal"){ pendingResume = null; }
+  else if(id === "exitModal"){ pendingExitAction = null; }
+}
+function closeAllModals(){ getOpenOverlays().forEach(ov => closeModal(ov.id)); }
+document.querySelectorAll(".overlay").forEach(ov => ov.addEventListener("click", e => { if(e.target === ov) closeModal(ov.id); }));
+document.addEventListener("keydown", e => { if(e.key === "Escape"){ const o = getOpenOverlays(); if(o.length) closeModal(o[o.length - 1].id); } });
+
+window.addEventListener("beforeunload", e => { if(activeTest && Object.keys(activeTest.answers || {}).length > 0){ saveDraft(); e.preventDefault(); e.returnValue = ""; } });
+window.addEventListener("pagehide", () => { if(activeTest && Object.keys(activeTest.answers || {}).length > 0) saveDraft(); });
+document.addEventListener("visibilitychange", () => { if(document.hidden && activeTest && Object.keys(activeTest.answers || {}).length > 0) saveDraft(); });
+
+const fabTop = document.getElementById("fabTop");
+window.addEventListener("scroll", () => { fabTop.classList.toggle("show", window.scrollY > 340); }, { passive:true });
+fabTop.onclick = () => scrollTopSafe(true);
+function scrollTopSafe(smooth){ try{ window.scrollTo({ top:0, behavior:smooth ? "smooth" : "auto" }); }catch(e){ window.scrollTo(0, 0); } }
+
+function getUnitLabel(ex){
+  const id = String((ex && ex.examId) || "").toLowerCase();
+  const nm = String((ex && ex.examName) || "");
+  return (id.startsWith("ba_") || id.startsWith("ma_") || nm.indexOf("सेमेस्टर") >= 0) ? "सेमेस्टर" : "यूनिट";
+}
+function isFullMockGroup(g){
+  return String((g && g.groupNo !== undefined && g.groupNo !== null) ? g.groupNo : "").trim() === "0";
+}
+
+function loadState(){
+  const d = { name:"", roll:"", codes:[], unlockedPkgs:[], user:null, guestDemoDone:[] };
+  try{
+    const o = JSON.parse(storeGet(LS_KEY) || "null");
+    if(!o) return d;
+    const u = (o.user && typeof o.user.mobile === "string" && typeof o.user.token === "string") ? {
+      mobile:o.user.mobile, name:String(o.user.name || ""), token:o.user.token,
+      unlockedPkgs:Array.isArray(o.user.unlockedPkgs) ? o.user.unlockedPkgs : []
+    } : null;
+    return {
+      name:typeof o.name === "string" ? o.name : "",
+      roll:typeof o.roll === "string" ? o.roll : "",
+      codes:Array.isArray(o.codes) ? o.codes : [],
+      unlockedPkgs:Array.isArray(o.unlockedPkgs) ? o.unlockedPkgs : [],
+      user:u,
+      guestDemoDone:Array.isArray(o.guestDemoDone) ? o.guestDemoDone : []
+    };
+  }catch(e){ return d; }
+}
+function saveState(){
+  storeSet(LS_KEY, JSON.stringify({ name:state.name, roll:state.roll, codes:state.codes, unlockedPkgs:state.unlockedPkgs, user:state.user, guestDemoDone:state.guestDemoDone }));
+  updateAuthUI(); updateOfferBar();
+}
+
+function guestTestKey(m){ return [m.examId, m.mode, m.groupNo, m.subCode].join("|"); }
+function isGuestLimitReached(){
+  if(state.user || !REQUIRE_LOGIN_FOR_FREE) return false;
+  if(GUEST_FREE_TESTS <= 0) return true;
+  return state.guestDemoDone.length >= GUEST_FREE_TESTS;
+}
+function canGuestTakeTest(){ return !isGuestLimitReached(); }
+function markGuestDemoDone(m){
+  if(state.user || !m) return;
+  const k = guestTestKey(m);
+  if(state.guestDemoDone.indexOf(k) < 0){ state.guestDemoDone.push(k); saveState(); }
+}
+
+function clearQuestionCache(){ Object.keys(qCache).forEach(k => delete qCache[k]); }
+function readMenuCache(){
+  try{
+    const raw = JSON.parse(storeGet(MENU_CACHE_KEY) || "null");
+    if(raw && raw.data && raw.ts && (Date.now() - raw.ts < MENU_TTL_MS)) return raw.data;
+  }catch(e){}
+  return null;
+}
+function writeMenuCache(data){ storeSet(MENU_CACHE_KEY, JSON.stringify({ ts:Date.now(), data })); }
+
+function draftKey(m){ return DRAFT_PREFIX + [m.examId, m.mode, m.groupNo, m.subCode].join("_"); }
+function saveLastActiveMeta(m){ if(m) storeSet(LAST_ACTIVE_META_KEY, JSON.stringify({ meta:m, ts:Date.now() })); }
+function readLastActiveMeta(){
+  try{
+    const o = JSON.parse(storeGet(LAST_ACTIVE_META_KEY) || "null");
+    if(o && o.meta && o.ts && (Date.now() - o.ts < DRAFT_TTL_MS)) return o.meta;
+  }catch(e){}
+  return null;
+}
+function clearLastActiveMeta(){ storeDel(LAST_ACTIVE_META_KEY); }
+function saveDraft(){
+  if(!activeTest || !activeTest.meta) return;
+  try{
+    if(Object.keys(activeTest.answers || {}).length === 0 && activeTest.idx === 0) return;
+    const rem = Math.max(0, Math.round((activeTest.endAt - Date.now()) / 1000));
+    storeSet(draftKey(activeTest.meta), JSON.stringify({
+      answers:activeTest.answers, visited:activeTest.visited, marked:activeTest.marked,
+      idx:activeTest.idx, remSec:rem, ts:Date.now()
+    }));
+    saveLastActiveMeta(activeTest.meta);
+  }catch(e){}
+}
+function readDraft(m){
+  try{
+    const d = JSON.parse(storeGet(draftKey(m)) || "null");
+    if(!d || !d.ts || (Date.now() - d.ts > DRAFT_TTL_MS)) return null;
+    return d;
+  }catch(e){ return null; }
+}
+function hasUsableDraft(m){
+  const d = readDraft(m);
+  return !!(d && d.remSec > 5 && (Object.keys(d.answers || {}).length > 0 || d.idx > 0));
+}
+function clearDraft(m){ if(m) storeDel(draftKey(m)); }
+
+function updateAuthUI(){
+  const btn = document.getElementById("btnAuth");
+  if(!btn) return;
+  if(state.user){
+    const first = (state.user.name.split(/\s+/)[0] || "खाता").slice(0, 14);
+    btn.textContent = "👤 " + first;
+    btn.className = "btn btn-user btn-sm";
+  }else{
+    btn.textContent = "लॉगिन / रजिस्टर";
+    btn.className = "btn btn-glass btn-sm";
+  }
+}
+
+function updateOfferBar(){
+  const cEl = document.getElementById("activeCodeInfo");
+  const fp = document.getElementById("freeUntilPill");
+  if(cEl){
+    if(state.user){
+      const cnt = (state.user.unlockedPkgs || []).length;
+      cEl.textContent = cnt > 0 ? ("लॉगिन: " + state.user.mobile + " • " + cnt + " अनलॉक पैक") : ("लॉगिन: " + state.user.mobile);
+    }else if(state.codes.length){
+      cEl.textContent = "सक्रिय कोड: " + state.codes.join(", ");
+    }else cEl.textContent = "";
+  }
+  const oEl = document.getElementById("offerTxt");
+  if(!oEl) return;
+  let loginHint = "";
+  if(!state.user && REQUIRE_LOGIN_FOR_FREE){
+    if(REQUIRE_LOGIN_TO_OPEN_EXAM || GUEST_FREE_TESTS <= 0){
+      loginHint = "सभी निःशुल्क टेस्ट के लिए मुफ़्त लॉगिन करें एवं पेड कोर्स पर निर्धारित शुल्क लागू होगा।";
+    }else if(isGuestLimitReached()){
+      loginHint = `आपके ${GUEST_FREE_TESTS} निःशुल्क टेस्ट पूरे हुए—अन्य सभी निःशुल्क टेस्ट देने के लिए मुफ़्त लॉगिन करें एवं पेड कोर्स पर निर्धारित शुल्क लागू होगा।`;
+    }else{
+      loginHint = `सभी निःशुल्क सेटों में से कोई भी ${GUEST_FREE_TESTS} पूरे टेस्ट बिना लॉगिन के दें; अगला टेस्ट मुफ़्त लॉगिन से खुलेगा (पेड कोर्स पर निर्धारित शुल्क लागू)।`;
+    }
+  }
+  oEl.innerHTML = `<strong>सूचना:</strong> ${esc(loginHint || "अंदर निःशुल्क एवं सशुल्क (पेड) अभ्यास सेट उपलब्ध हैं।")}`;
+  if(fp){
+    const hasFreePkg = menuData && menuData.packages ? Object.values(menuData.packages).some(p => !p.isLocked) : true;
+    fp.style.display = hasFreePkg ? "inline-block" : "none";
+  }
+}
+
+function esc(s){
+  return String(s === undefined || s === null ? "" : s)
+    .replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[m]));
+}
+
+function formatQuestionHtml(raw){
+  let s = esc(String(raw || "").replace(/\r\n/g, "\n").trim());
+  if(!s) return "";
+  s = s.replace(/(सूची[\s\-–—]*(?:I|II|1|2|एक|दो)[^:\n]*:)(?=\S)/gi, "$1 ");
+  s = s.replace(/\s+(?=(?:सूची[\s\-–—]*(?:II|2|दो))\s*[:\-–—])/gi, "\n");
+  s = s.replace(/\s+(?=(?:अभिकथन|कथन|तर्क|कारण)\s*(?:\([AR12I]+\)|[AR12I]+)?\s*[:\-–—])/gi, "\n");
+  const lines = s.split(/\n+/).map(l => l.trim()).filter(Boolean);
+  const hasListKeyword = /सूची|सुमेलित|मिलान|जोड़ी|जोडी/i.test(s);
+  const out = [];
+  let inMatch = false;
+  const closeMatch = () => { if(inMatch){ out.push(`</div>`); inMatch = false; } };
+  const splitInlineItems = (line) => {
+    const markerRe = /(?:^|\s)(\((?:[a-eA-E]|i{1,3}|iv|vi|v|[1-5]|क|ख|ग|घ|ङ)\))(?=\s)/g;
+    const matches = [];
+    let m;
+    while((m = markerRe.exec(line)) !== null){
+      matches.push({ idx:m.index + (/^\s/.test(m[0]) ? 1 : 0), len:m[1].length, label:m[1] });
+    }
+    if(matches.length < 2) return null;
+    const labels = matches.map(x => x.label.toLowerCase());
+    const hasSeq = (labels.includes("(a)") && labels.includes("(b)")) || (labels.includes("(i)") && labels.includes("(ii)")) || (labels.includes("(1)") && labels.includes("(2)")) || (labels.includes("(क)") && labels.includes("(ख)"));
+    if(!hasListKeyword && !hasSeq) return null;
+    const prefix = line.slice(0, matches[0].idx).trim();
+    const items = matches.map((mt, i) => ({
+      label:mt.label,
+      text:line.slice(mt.idx + mt.len, i + 1 < matches.length ? matches[i + 1].idx : line.length).trim()
+    }));
+    return { prefix, items };
+  };
+  for(const line of lines){
+    const split = splitInlineItems(line);
+    if(split){
+      if(split.prefix){ closeMatch(); out.push(`<div class="q-match-head">${split.prefix}</div>`); }
+      if(!inMatch){ out.push(`<div class="q-match-box">`); inMatch = true; }
+      split.items.forEach(it => out.push(`<div class="q-match-item"><span class="q-mk">${it.label}</span><span>${it.text}</span></div>`));
+      continue;
+    }
+    if(/^(सूची[\s\-–—]*(?:I|II|1|2|एक|दो)(?:\s*\([^)]*\))?\s*[:\-–—]?)$/i.test(line)){
+      closeMatch(); out.push(`<div class="q-match-head">${line}</div>`); continue;
+    }
+    const singleMatch = line.match(/^(\((?:[a-eA-E]|i{1,3}|iv|vi|v|[1-5]|क|ख|ग|घ|ङ)\))\s+(.+)$/);
+    if(singleMatch && (hasListKeyword || inMatch)){
+      if(!inMatch){ out.push(`<div class="q-match-box">`); inMatch = true; }
+      out.push(`<div class="q-match-item"><span class="q-mk">${singleMatch[1]}</span><span>${singleMatch[2]}</span></div>`);
+      continue;
+    }
+    closeMatch();
+    const arMatch = line.match(/^((?:अभिकथन|कथन|तर्क|कारण)(?:\s*(?:\([AR12I]+\)|[AR12I]+))?\s*[:\-–—])\s*(.+)$/i);
+    if(arMatch){ out.push(`<div class="q-ar-line"><strong>${arMatch[1]}</strong> ${arMatch[2]}</div>`); continue; }
+    const stmtMatch = line.match(/^((?:IV|III|II|I|V|[1-5])\.)\s+(.+)$/);
+    if(stmtMatch && lines.length >= 3){ out.push(`<div class="q-stmt-line"><span class="q-mk">${stmtMatch[1]}</span><span>${stmtMatch[2]}</span></div>`); continue; }
+    out.push(`<div class="q-main-line">${line}</div>`);
+  }
+  closeMatch();
+  return out.join("");
+}
+
+function safeHref(u){ const s = String(u || "").trim(); return /^https?:\/\//i.test(s) ? s : ""; }
+function toast(msg, ms = 2800){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._tm); t._tm = setTimeout(() => t.classList.remove("show"), ms);
+}
+
+function getAllUnlockedPkgs(){
+  const list = state.unlockedPkgs.slice();
+  if(state.user && Array.isArray(state.user.unlockedPkgs)){
+    state.user.unlockedPkgs.forEach(p => { if(!list.includes(p)) list.push(p); });
+  }
+  return list;
+}
+function isPkgUnlockedLocally(pkgId){
+  if(!menuData || !menuData.packages) return true;
+  const pkg = menuData.packages[pkgId];
+  if(!pkg || !pkg.isLocked) return true;
+  const all = getAllUnlockedPkgs();
+  return all.includes("ALL") || all.includes(pkgId) || (pkg.includedInCombo && all.includes(pkg.includedInCombo));
+}
+function pkgBadgeHtml(pkgId){
+  const pkg = (menuData && menuData.packages) ? menuData.packages[pkgId] : null;
+  if(!pkg || !pkg.isLocked) return `<span class="badge b-ok">निःशुल्क</span>`;
+  return isPkgUnlockedLocally(pkgId) ? `<span class="badge b-ok">अनलॉक</span>` : `<span class="badge b-gold">शुल्क: ₹${esc(pkg.price || 0)}</span>`;
+}
+
+function setViewHtml(html, animate = true){
+  const v = document.getElementById("view");
+  v.innerHTML = animate ? `<div class="view-fade">${html}</div>` : html;
+}
+function applyScrollMode(mode, savedY){
+  if(mode === "keep") return;
+  if(mode === "restore"){ setTimeout(() => window.scrollTo(0, Math.max(0, Number(savedY) || 0)), 0); return; }
+  scrollTopSafe(false);
+}
+function showLoading(txt){
+  if(!activeTest) setBodyViewMode(curView === "home" ? "home" : "exam", false);
+  setViewHtml(`<div class="card center-box"><div class="spin"></div><strong>${esc(txt || "लोड हो रहा है...")}</strong></div>`);
+}
+function showSkeletonHome(){
+  setBodyViewMode("home", false);
+  const skelCards = [1,2,3].map(() => `
+    <div class="exam-card" style="pointer-events:none">
+      <div class="skel" style="width:70px;height:20px"></div>
+      <div class="skel" style="width:82%;height:19px;margin-top:8px"></div>
+      <div class="skel" style="width:65%;height:14px"></div>
+      <div class="skel" style="width:100%;height:34px;margin-top:10px"></div>
+    </div>`).join("");
+  setViewHtml(`<div class="card"><div class="sec-head"><div><h2>परीक्षा चयन (CBT मॉक टेस्ट)</h2><p>परीक्षा सूची लोड हो रही है...</p></div></div><div class="exam-grid">${skelCards}</div></div>`);
+}
+function showError(msg, retryFn){
+  if(!activeTest) setBodyViewMode("home", false);
+  const backBtn = menuData ? `<button class="btn btn-soft" id="errHome" type="button">← परीक्षा चयन पर वापस जाएँ</button>` : "";
+  setViewHtml(`
+    <div class="card center-box">
+      <h3 style="margin-bottom:8px;color:#991b1b">डेटा लोड करने में समस्या</h3>
+      <p style="color:#475569;max-width:520px;margin:0 auto 16px">${esc(msg)}</p>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+        ${backBtn}
+        <button class="btn btn-pri" id="errRetry" type="button">पुनः प्रयास करें</button>
+      </div>
+    </div>`);
+  document.getElementById("errRetry").onclick = retryFn || (() => initMenu(true));
+  const eh = document.getElementById("errHome");
+  if(eh) eh.onclick = () => goHomeSafe();
+}
+
+async function fetchWithTimeout(url, opts, timeoutMs = 25000){
+  const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const tm = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+  try{
+    const res = await fetch(url, ctrl ? Object.assign({}, opts, { signal:ctrl.signal }) : opts);
+    if(!res.ok) throw new Error("HTTP " + res.status);
+    return await res.json();
+  }catch(e){
+    if(e && e.name === "AbortError") throw new Error("नेटवर्क बहुत धीमा है (समय समाप्त)।");
+    throw e;
+  }finally{ if(tm) clearTimeout(tm); }
+}
+async function apiGet(params){
+  const q = new URLSearchParams(params).toString();
+  const url = API_URL + (API_URL.includes("?") ? "&" : "?") + q;
+  try{ return await fetchWithTimeout(url, { method:"GET" }, 25000); }
+  catch(e){ return await fetchWithTimeout(url, { method:"GET" }, 25000); }
+}
+async function apiPost(payload){
+  return await fetchWithTimeout(API_URL, {
+    method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body:JSON.stringify(payload)
+  }, 25000);
+}
+function stopTimer(){ if(timerId){ clearInterval(timerId); timerId = null; } }
+
+function handleSessionExpired(msg){
+  state.user = null; clearQuestionCache(); saveState();
+  toast(msg || "आपका सत्र समाप्त हो गया है। कृपया पुनः लॉगिन करें।", 4000);
+  if(REQUIRE_LOGIN_TO_OPEN_EXAM && menuData) goHomeSafe();
+  else if(curView === "exam" && curExamId) renderExam(curExamId, "keep");
+  else if(curView === "home" && menuData) renderHome("keep");
+  openAuthModal("login", msg || "कृपया पुनः लॉगिन करें।");
+}
+
+/* Auth & Account UI */
+function switchAuthTab(mode){
+  const isReg = mode === "register";
+  document.getElementById("tabLogin").classList.toggle("active", !isReg);
+  document.getElementById("tabRegister").classList.toggle("active", isReg);
+  document.getElementById("loginPane").style.display = isReg ? "none" : "block";
+  document.getElementById("regPane").style.display = isReg ? "block" : "none";
+  document.getElementById("lgMsg").textContent = "";
+  document.getElementById("rgMsg").textContent = "";
+  document.getElementById("pwMatchHint").textContent = "";
+  resetPasswordToggles();
+}
+function openAuthModal(mode = "login", noteText = ""){
+  switchAuthTab(mode);
+  const note = document.getElementById("authNote");
+  if(note){
+    note.textContent = noteText || "";
+    note.style.display = noteText ? "block" : "none";
+  }
+  document.getElementById("lgPass").value = "";
+  document.getElementById("rgPass").value = "";
+  document.getElementById("rgPass2").value = "";
+  openModal("authModal");
+}
+function openAccountModal(){
+  if(!state.user){ afterAuthAction = null; openAuthModal("login"); return; }
+  const pkgs = state.user.unlockedPkgs || [];
+  document.getElementById("accDetails").innerHTML = `
+    <div><strong>नाम:</strong> ${esc(state.user.name)}</div>
+    <div><strong>मोबाइल:</strong> ${esc(state.user.mobile)}</div>
+    <div><strong>अनलॉक कोर्स:</strong> ${esc(pkgs.length ? pkgs.join(", ") : "कोई पेड पैक नहीं (केवल निःशुल्क)")}</div>`;
+  openModal("accountModal");
+}
+
+document.getElementById("tabLogin").onclick = () => switchAuthTab("login");
+document.getElementById("tabRegister").onclick = () => switchAuthTab("register");
+document.getElementById("btnAuth").onclick = () => state.user ? openAccountModal() : (afterAuthAction = null, openAuthModal("login"));
+document.getElementById("btnAccCode").onclick = () => { closeModal("accountModal"); openCodeModal([]); };
+document.getElementById("smLoginHint").onclick = () => {
+  const target = pendingTest; closeModal("startModal");
+  afterAuthAction = target ? () => beginTestFlow(target) : null;
+  openAuthModal("login", "मुफ़्त लॉगिन करने के बाद बार-बार नाम नहीं लिखना पड़ेगा।");
+};
+
+document.getElementById("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const mobile = cleanIndianMobile(document.getElementById("lgMobile").value);
+  const password = document.getElementById("lgPass").value.trim();
+  const msg = document.getElementById("lgMsg"), btn = document.getElementById("btnDoLogin");
+  if(!/^[6-9]\d{9}$/.test(mobile)){ msg.style.color="#dc2626"; msg.textContent="कृपया सही 10 अंकों का मोबाइल नंबर लिखें।"; return; }
+  if(!password){ msg.style.color="#dc2626"; msg.textContent="कृपया पासवर्ड लिखें।"; return; }
+  btn.disabled = true; btn.textContent = "जाँच हो रही है..."; msg.textContent = "";
+  try{
+    const res = await apiPost({ action:"login", mobile, password });
+    if(res.status !== "ok"){ msg.style.color="#dc2626"; msg.textContent = res.message || "लॉगिन विफल रहा।"; return; }
+    state.user = { mobile:res.user.mobile, name:res.user.name, token:res.user.token, unlockedPkgs:res.user.unlockedPackages || [] };
+    state.name = res.user.name; clearQuestionCache(); saveState();
+    const fn = afterAuthAction; afterAuthAction = null; closeModal("authModal");
+    toast("नमस्ते " + res.user.name + "! लॉगिन सफल रहा।");
+    if(fn) fn(); else if(curView === "exam" && curExamId) renderExam(curExamId, "keep"); else if(curView === "home" && menuData) renderHome("keep");
+  }catch(err){ msg.style.color="#dc2626"; msg.textContent = "कनेक्शन त्रुटि: " + err.message; }
+  finally{ btn.disabled = false; btn.textContent = "लॉगिन करें →"; }
+});
+
+document.getElementById("regForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const name = document.getElementById("rgName").value.trim();
+  const mobile = cleanIndianMobile(document.getElementById("rgMobile").value);
+  const password = document.getElementById("rgPass").value.trim();
+  const pass2 = document.getElementById("rgPass2").value.trim();
+  const msg = document.getElementById("rgMsg"), btn = document.getElementById("btnDoRegister");
+  if(name.length < 2){ msg.style.color="#dc2626"; msg.textContent="कृपया अपना पूरा नाम लिखें।"; return; }
+  if(!/^[6-9]\d{9}$/.test(mobile)){ msg.style.color="#dc2626"; msg.textContent="कृपया सही 10 अंकों का मोबाइल नंबर लिखें।"; return; }
+  if(password.length < 6){ msg.style.color="#dc2626"; msg.textContent="पासवर्ड कम से कम 6 अक्षरों का होना चाहिए।"; return; }
+  if(password !== pass2){ msg.style.color="#dc2626"; msg.textContent="दोनों पासवर्ड एक जैसे नहीं हैं।"; return; }
+  btn.disabled = true; btn.textContent = "खाता बन रहा है..."; msg.textContent = "";
+  try{
+    const res = await apiPost({ action:"register", name, mobile, password });
+    if(res.status !== "ok"){ msg.style.color="#dc2626"; msg.textContent = res.message || "खाता नहीं बन सका।"; return; }
+    state.user = { mobile:res.user.mobile, name:res.user.name, token:res.user.token, unlockedPkgs:res.user.unlockedPackages || [] };
+    state.name = res.user.name; clearQuestionCache(); saveState();
+    const fn = afterAuthAction; afterAuthAction = null; closeModal("authModal");
+    toast("बधाई हो " + res.user.name + "! आपका मुफ़्त खाता बन गया है।");
+    if(fn) fn(); else if(curView === "exam" && curExamId) renderExam(curExamId, "keep"); else if(curView === "home" && menuData) renderHome("keep");
+  }catch(err){ msg.style.color="#dc2626"; msg.textContent = "कनेक्शन त्रुटि: " + err.message; }
+  finally{ btn.disabled = false; btn.textContent = "मुफ़्त खाता बनाएँ ✓"; }
+});
+
+async function refreshUserProfile(silent){
+  if(!state.user) return;
+  try{
+    const res = await apiPost({ action:"refreshProfile", mobile:state.user.mobile, token:state.user.token });
+    if(res.status === "session_expired"){ if(!silent) closeModal("accountModal"); handleSessionExpired(res.message); return; }
+    if(res.status === "ok" && res.user){
+      state.user.name = res.user.name; state.user.unlockedPkgs = res.user.unlockedPackages || [];
+      clearQuestionCache(); saveState();
+      if(!silent){ openAccountModal(); toast("कोर्स स्टेटस अपडेट हो गया।", 2000); }
+      if(curView === "exam" && curExamId) renderExam(curExamId, "keep");
+    }
+  }catch(e){ if(!silent) toast("रिफ़्रेश नहीं हो सका: " + e.message); }
+}
+document.getElementById("btnRefreshProfile").onclick = async () => {
+  const b = document.getElementById("btnRefreshProfile");
+  b.disabled = true; b.textContent = "जाँच हो रही है...";
+  await refreshUserProfile(false);
+  b.disabled = false; b.textContent = "↻ कोर्स स्टेटस रिफ़्रेश करें";
+};
+document.getElementById("btnDoLogout").onclick = () => {
+  const u = state.user; state.user = null; clearQuestionCache(); saveState();
+  closeModal("accountModal"); toast("आप सफलतापूर्वक लॉगआउट हो गए हैं।");
+  if(u) apiPost({ action:"logout", mobile:u.mobile, token:u.token }).catch(() => {});
+  if(REQUIRE_LOGIN_TO_OPEN_EXAM && menuData) goHomeSafe();
+  else if(curView === "exam" && curExamId) renderExam(curExamId, "keep");
+  else if(curView === "home" && menuData) renderHome("keep");
+};
+
+function askExitTest(onConfirm){
+  const desc = document.getElementById("exitDesc");
+  if(desc && activeTest){
+    const ansCnt = Object.keys(activeTest.answers || {}).length;
+    desc.textContent = ansCnt > 0
+      ? `आपके ${ansCnt} चुने हुए उत्तर और बचा हुआ समय सुरक्षित रहेंगे। जब तक आप टेस्ट सबमिट नहीं करते, आप कोई भी अन्य निःशुल्क सेट खोल सकते हैं।`
+      : "अभी आपने कोई उत्तर नहीं दिया है और टेस्ट सबमिट भी नहीं किया है। आप दोबारा इस या किसी भी अन्य निःशुल्क सेट को खोल सकते हैं।";
+  }
+  pendingExitAction = onConfirm; openModal("exitModal");
+}
+document.getElementById("btnConfirmExit").onclick = () => { const fn = pendingExitAction; closeModal("exitModal"); if(fn) fn(); };
+
+function qKey(m){ return [state.user ? state.user.mobile : "guest", m.examId, m.mode, m.groupNo, m.subCode, state.codes.join(",")].join("|"); }
+function prefetchTest(meta){
+  const k = qKey(meta);
+  if(qCache[k]) return Promise.resolve(qCache[k]);
+  const params = { action:"questions", examId:meta.examId, mode:meta.mode, groupNo:meta.groupNo, subCode:meta.subCode, codes:state.codes.join(",") };
+  if(state.user){ params.mobile = state.user.mobile; params.token = state.user.token; }
+  const p = apiGet(params).then(res => { if(res && res.status === "ok") qCache[k] = res; else delete qCache[k]; return res; })
+    .catch(err => { delete qCache[k]; throw err; });
+  qCache[k] = p; return p;
+}
+
+async function initMenu(force){
+  stopTimer(); activeTest = null; curExamId = null; isSubmitting = false; isLoadingTest = false;
+  setBodyViewMode("home", false); updateAuthUI(); updateOfferBar();
+  syncHistory("home", null, true);
+  if(force){ clearQuestionCache(); if(state.user) refreshUserProfile(true); }
+  const cached = !force ? readMenuCache() : null;
+  if(cached){
+    menuData = cached; updateOfferBar(); renderHome("keep");
+    apiGet({ action:"menu" }).then(data => {
+      if(data && data.status === "ok"){
+        const changed = JSON.stringify(data) !== JSON.stringify(menuData);
+        menuData = data; writeMenuCache(data); updateOfferBar();
+        if(changed && curView === "home") renderHome("keep");
+      }
+    }).catch(() => {});
+    return;
+  }
+  showSkeletonHome();
+  try{
+    const data = await apiGet({ action:"menu" });
+    if(data.status !== "ok") throw new Error(data.message || "डेटा प्राप्त नहीं हुआ।");
+    menuData = data; writeMenuCache(data); updateOfferBar(); renderHome("keep");
+    if(force) toast("परीक्षा सूची अद्यतन हो गई।", 1800);
+  }catch(err){
+    showError("सर्वर से संपर्क नहीं हो सका। कृपया इंटरनेट कनेक्शन की जाँच करें। (" + err.message + ")", () => initMenu(true));
+  }
+}
+
+/* 1. HOME VIEW */
+function renderHome(scrollMode){
+  stopTimer(); activeTest = null; curExamId = null; curView = "home"; isSubmitting = false; isLoadingTest = false;
+  setBodyViewMode("home", false); updateOfferBar();
+  if(!history.state) syncHistory("home", null, true);
+  const mode = scrollMode || "top";
+  const exams = (menuData && menuData.exams) || [];
+
+  let recoveryHtml = "";
+  const lastMeta = canGuestTakeTest() ? readLastActiveMeta() : null;
+  if(lastMeta){
+    const d = readDraft(lastMeta);
+    if(d && d.remSec > 5 && (Object.keys(d.answers || {}).length > 0 || d.idx > 0)){
+      recoveryHtml = `<div class="demo-banner resume-bar"><span><strong>अधूरा टेस्ट मिला:</strong> ${esc(lastMeta.title)} (${Object.keys(d.answers || {}).length} उत्तर सेव • शेष समय ${fmtTime(d.remSec)})</span><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-pri btn-sm" id="btnResumeBannerGo" type="button">वहीं से जारी रखें →</button><button class="btn btn-soft btn-sm" id="btnResumeBannerDismiss" type="button">हटाएँ</button></div></div>`;
+    }else clearLastActiveMeta();
+  }
+
+  if(!exams.length){
+    setViewHtml(`${recoveryHtml}<div class="card center-box"><h3>वर्तमान में कोई परीक्षा उपलब्ध नहीं है</h3><p style="color:#475569;margin-top:6px">शीघ्र ही नए अभ्यास सेट जोड़े जाएँगे।</p></div>`);
+    wireRecoveryBanner(lastMeta); applyScrollMode(mode, homeScrollY); return;
+  }
+
+  const cards = exams.map(ex => {
+    const allUnits = ex.modes.UNIT || [];
+    const regularUnits = allUnits.filter(g => !isFullMockGroup(g));
+    const uCnt = regularUnits.reduce((a, g) => a + g.totalQ, 0);
+    const pCnt = ex.modes.PYQ.reduce((a, g) => a + g.totalQ, 0);
+    const uG = regularUnits.length, pG = ex.modes.PYQ.length;
+    const fullMockOnly = uG === 0 && allUnits.length > 0;
+    const neg = ex.negativeMark > 0 ? `-${ex.negativeMark} नकारात्मक अंकन` : "नकारात्मक अंकन नहीं";
+    const uLabel = getUnitLabel(ex);
+    const tagTxt = EXAM_TAGS[ex.examId] || "परीक्षा";
+    return `
+      <div class="exam-card" data-exam="${esc(ex.examId)}">
+        <div>
+          <span class="exam-tag">${esc(tagTxt)}</span>
+          <h3>${esc(ex.examName)}</h3>
+          <div class="meta">
+            <span class="badge b-blue">+${esc(ex.marksPerQ)} अंक / प्रश्न</span>
+            <span class="badge ${ex.negativeMark > 0 ? 'b-gold' : 'b-ok'}">${esc(neg)}</span>
+          </div>
+          <div class="meta">
+            ${uG ? `<span class="badge b-ok">${uG} ${esc(uLabel)} • ${uCnt} प्रश्न</span>` : (fullMockOnly ? `<span class="badge b-ok">संपूर्ण पाठ्यक्रम मॉक टेस्ट</span>` : "")}
+            ${pG ? `<span class="badge b-gold">${pG} प्रश्नपत्र (PYQ) • ${pCnt} प्रश्न</span>` : ""}
+          </div>
+        </div>
+        <button class="btn btn-pri btn-sm" style="width:100%" type="button">${REQUIRE_LOGIN_TO_OPEN_EXAM && !state.user ? "लॉगिन करके खोलें →" : "अभ्यास खोलें →"}</button>
+      </div>`;
+  }).join("");
+
+  setViewHtml(`
+    ${recoveryHtml}
+    <div class="card">
+      <div class="sec-head">
+        <div>
+          <h2>परीक्षा चयन (CBT मॉक टेस्ट)</h2>
+          <p>निर्धारित समय-सीमा, त्वरित परिणाम, योग्यता-क्रम एवं प्रामाणिक व्याख्या</p>
+        </div>
+        <button class="btn btn-soft btn-sm" type="button" onclick="initMenu(true)">↻ रिफ़्रेश</button>
+      </div>
+      <div class="exam-grid">${cards}</div>
+    </div>`);
+  wireRecoveryBanner(lastMeta); applyScrollMode(mode, homeScrollY);
+
+  document.querySelectorAll(".exam-card").forEach(el => {
+    el.onclick = () => openExamById(el.dataset.exam);
+  });
+}
+
+function wireRecoveryBanner(lastMeta){
+  const goBtn = document.getElementById("btnResumeBannerGo");
+  const disBtn = document.getElementById("btnResumeBannerDismiss");
+  if(goBtn && lastMeta){
+    goBtn.onclick = () => {
+      const d = readDraft(lastMeta);
+      if(d && d.remSec > 5){ curExamId = lastMeta.examId; curMode = lastMeta.mode || "UNIT"; examScrollY = 0; loadAndStartTest(lastMeta, d); }
+      else{ clearDraft(lastMeta); clearLastActiveMeta(); renderHome("keep"); }
+    };
+  }
+  if(disBtn && lastMeta){ disBtn.onclick = () => { clearDraft(lastMeta); clearLastActiveMeta(); renderHome("keep"); }; }
+}
+
+/* 2. EXAM / UNIT LIST VIEW */
+function renderExam(examId, scrollMode){
+  stopTimer(); activeTest = null; isSubmitting = false; isLoadingTest = false;
+  if(REQUIRE_LOGIN_TO_OPEN_EXAM && !state.user){
+    goHomeSafe();
+    afterAuthAction = () => openExamById(examId);
+    openAuthModal("login", "अभ्यास खोलने के लिए कृपया मुफ़्त लॉगिन करें।");
+    return;
+  }
+  const ex = menuData && menuData.exams.find(x => x.examId === examId);
+  if(!ex){ goHomeSafe(); return; }
+  curExamId = examId; curView = "exam";
+  syncHistory("exam", { examId });
+  if(!ex.modes[curMode] || (curMode === "PYQ" && !ex.modes.PYQ.length && ex.modes.UNIT.length)) curMode = "UNIT";
+  const uLabel = getUnitLabel(ex);
+  const allUnitGroups = ex.modes.UNIT || [];
+  const fullMockGroups = allUnitGroups.filter(g => isFullMockGroup(g));
+  const regularUnitGroups = allUnitGroups.filter(g => !isFullMockGroup(g));
+  const regularUnitCount = regularUnitGroups.length;
+  const groups = curMode === "UNIT" ? fullMockGroups.concat(regularUnitGroups) : (ex.modes[curMode] || []);
+  const hasFullMockInView = curMode === "UNIT" && fullMockGroups.length > 0;
+  const hasRegularInView = curMode === "UNIT" && regularUnitGroups.length > 0;
+  let regularDividerInserted = false;
+  const mode = scrollMode || "top";
+  const guestOk = canGuestTakeTest();
+
+  examStartMap = []; examUnlockMap = [];
+  const regStart = mObj => (examStartMap.push(mObj), examStartMap.length - 1);
+  const regUnlock = list => (examUnlockMap.push(list), examUnlockMap.length - 1);
+
+  let demoBannerHtml = "";
+  if(!state.user && REQUIRE_LOGIN_FOR_FREE && GUEST_FREE_TESTS > 0){
+    demoBannerHtml = isGuestLimitReached()
+      ? `<div class="demo-banner used"><span>आपके ${GUEST_FREE_TESTS} निःशुल्क टेस्ट पूरे हो चुके हैं। अगला टेस्ट देने के लिए <strong>मुफ़्त लॉगिन</strong> करें।</span><button class="btn btn-pri btn-sm" type="button" onclick="openAuthModal('login','अगला टेस्ट देने के लिए मुफ़्त लॉगिन करें।')">लॉगिन / रजिस्टर</button></div>`
+      : `<div class="demo-banner"><span>सभी निःशुल्क सेटों में से कोई भी <strong>${GUEST_FREE_TESTS} पूरे टेस्ट बिना लॉगिन के</strong> दे सकते हैं।</span><button class="btn btn-ok btn-sm" type="button" onclick="openAuthModal('register','सभी निःशुल्क टेस्ट देने के लिए मुफ़्त खाता बनाएँ।')">मुफ़्त खाता बनाएँ</button></div>`;
+  }
+  setBodyViewMode("exam", !!demoBannerHtml);
+
+  const pyqHintHtml = (curMode === "UNIT" && ex.modes.PYQ.length > 0)
+    ? `<div class="pyq-hint">💡 <strong>संकेत:</strong> पिछले वर्षों के पुराने प्रश्नपत्र (PYQ) देखने के लिए ऊपर <strong>पुराने प्रश्नपत्र — PYQ</strong> टैब पर क्लिक करें।</div>`
+    : "";
+
+  const groupsHtml = groups.length ? groups.map(g => {
+    const isFullMock = curMode === "UNIT" && isFullMockGroup(g);
+    let prefixHtml = "";
+    if(!isFullMock && hasFullMockInView && hasRegularInView && !regularDividerInserted){
+      regularDividerInserted = true;
+      prefixHtml = `<div class="unit-sec-label"><span>${esc(uLabel)}-वार अभ्यास (${regularUnitCount})</span></div>`;
+    }
+
+    const pkgSet = [];
+    g.subs.forEach(s => { if(s.packageId && !pkgSet.includes(s.packageId)) pkgSet.push(s.packageId); });
+    const lockedPkgs = pkgSet.filter(p => !isPkgUnlockedLocally(p));
+    const megaLocked = lockedPkgs.length > 0;
+    const megaBadge = megaLocked ? `<span class="badge b-gold">एक्सेस आवश्यक</span>` : pkgBadgeHtml(pkgSet[0] || "");
+
+    const subsHtml = g.subs.map(s => {
+      const lk = !isPkgUnlockedLocally(s.packageId);
+      const vHref = safeHref(s.videoUrl), pHref = safeHref(s.pdfUrl);
+      const mObj = { examId, mode:curMode, groupNo:g.groupNo, subCode:s.subCode, title:s.subName, count:s.count };
+      const sIdx = regStart(mObj), uIdx = regUnlock([s.packageId]);
+      const hasDraft = !lk && guestOk && hasUsableDraft(mObj);
+      const startBtnTxt = hasDraft ? "अभ्यास जारी रखें" : (!guestOk ? "मुफ़्त लॉगिन करके दें →" : "अभ्यास प्रारंभ करें →");
+      const vBtn = s.hasVideo ? (lk ? `<button class="btn btn-vid btn-sm" type="button" data-unlock-idx="${uIdx}">▶ वीडियो</button>` : (REQUIRE_LOGIN_FOR_FREE && !state.user ? `<button class="btn btn-vid btn-sm" type="button" data-login-only="1">▶ वीडियो</button>` : (vHref ? `<a class="btn btn-vid btn-sm" href="${esc(vHref)}" target="_blank" rel="noopener noreferrer">▶ वीडियो</a>` : ""))) : "";
+      const pBtn = s.hasPdf ? (lk ? `<button class="btn btn-pdf btn-sm" type="button" data-unlock-idx="${uIdx}">📄 PDF</button>` : (REQUIRE_LOGIN_FOR_FREE && !state.user ? `<button class="btn btn-pdf btn-sm" type="button" data-login-only="1">📄 PDF</button>` : (pHref ? `<a class="btn btn-pdf btn-sm" href="${esc(pHref)}" target="_blank" rel="noopener noreferrer">📄 PDF</a>` : ""))) : "";
+      return `
+        <div class="sub-card">
+          <div>
+            <h4>${esc(s.subName)}</h4>
+            <div class="sub-info"><span>${esc(s.count)} प्रश्न</span> • ${pkgBadgeHtml(s.packageId)} ${hasDraft ? `<span class="badge b-blue">अधूरा सेव</span>` : ""}</div>
+          </div>
+          <div class="sub-btns">
+            ${lk ? `<button class="btn btn-gold btn-sm" type="button" data-unlock-idx="${uIdx}">प्रवेश प्राप्त करें</button>` : `<button class="btn btn-pri btn-sm" type="button" data-start-idx="${sIdx}">${esc(startBtnTxt)}</button>`}
+            ${pBtn}${vBtn}
+          </div>
+        </div>`;
+    }).join("");
+
+    const megaObj = { examId, mode:curMode, groupNo:g.groupNo, subCode:"ALL_GROUP", title:g.groupName + " — संयुक्त परीक्षण", count:g.totalQ };
+    const mIdx = regStart(megaObj), muIdx = regUnlock(lockedPkgs);
+    const megaBtnTxt = (!megaLocked && guestOk && hasUsableDraft(megaObj)) ? "अभ्यास जारी रखें" : (guestOk ? "संयुक्त परीक्षण दें →" : "मुफ़्त लॉगिन करके दें →");
+    const megaHtml = (!isFullMock && g.subs.length > 1) ? `
+      <div class="mega-card">
+        <div><strong>संयुक्त ${esc(uLabel)} परीक्षण: ${esc(g.groupName)}</strong><div style="font-size:12px;color:#334155;margin-top:3px">कुल ${esc(g.totalQ)} प्रश्न (सभी सेट एक साथ) • ${megaBadge}</div></div>
+        ${megaLocked ? `<button class="btn btn-gold btn-sm" type="button" data-unlock-idx="${muIdx}">प्रवेश प्राप्त करें</button>` : `<button class="btn btn-ok btn-sm" type="button" data-start-idx="${mIdx}">${esc(megaBtnTxt)}</button>`}
+      </div>` : "";
+
+    const headTitle = isFullMock
+      ? `<div><h3>★ ${esc(g.groupName)}</h3><div style="font-size:11.5px;color:#e2e8f0;margin-top:2px;font-weight:500">सभी इकाइयों पर आधारित पूर्ण मॉक टेस्ट</div></div>`
+      : `<h3>${esc(g.groupName)}</h3>`;
+    const headBadge = isFullMock
+      ? `${esc(g.subs.length)} मॉक टेस्ट • ${esc(g.totalQ)} प्रश्न`
+      : `${esc(g.subs.length)} सेट • ${esc(g.totalQ)} प्रश्न`;
+
+    return `${prefixHtml}
+      <div class="group-box${isFullMock ? ' full-mock-box' : ''}">
+        <div class="group-head">${headTitle}<span class="badge b-blue">${headBadge}</span></div>
+        <div class="group-body">${megaHtml}<div class="sub-grid">${subsHtml}</div></div>
+      </div>`;
+  }).join("") : `<div class="center-box"><strong>इस खंड में वर्तमान में कोई प्रश्नपत्र उपलब्ध नहीं है।</strong></div>`;
+
+  setViewHtml(`
+    <div class="card">
+      <div class="crumb"><button type="button" onclick="goHomeSafe()">← सभी परीक्षाएँ (होम)</button><span>/</span><strong>${esc(ex.examName)}</strong></div>
+      <div class="sec-head">
+        <div>
+          <h2>${esc(ex.examName)}</h2>
+          <p>+${esc(ex.marksPerQ)} अंक प्रति सही उत्तर • ${ex.negativeMark > 0 ? ("-" + esc(ex.negativeMark) + " नकारात्मक अंकन") : "कोई नकारात्मक अंकन नहीं"}</p>
+        </div>
+      </div>
+      ${demoBannerHtml}
+      <div class="tabs">
+        <button class="tab ${curMode === 'UNIT' ? 'active' : ''}" type="button" id="tabUnit">${esc(uLabel)} अभ्यास (${regularUnitCount})</button>
+        <button class="tab ${curMode === 'PYQ' ? 'active' : ''}" type="button" id="tabPyq">पुराने प्रश्नपत्र — PYQ (${ex.modes.PYQ.length})</button>
+      </div>
+      ${pyqHintHtml}
+      ${groupsHtml}
+    </div>
+    <div class="page-back-bar">
+      <button class="btn btn-soft btn-lg btn-back-main" type="button" onclick="goHomeSafe()">← सभी परीक्षाओं (होम) पर वापस जाएँ</button>
+    </div>`);
+  applyScrollMode(mode, examScrollY);
+
+  document.getElementById("tabUnit").onclick = () => { curMode = "UNIT"; renderExam(examId, "keep"); };
+  document.getElementById("tabPyq").onclick = () => { curMode = "PYQ"; renderExam(examId, "keep"); };
+  document.querySelectorAll("[data-start-idx]").forEach(b => b.onclick = () => { const m = examStartMap[Number(b.dataset.startIdx)]; if(m) beginTestFlow(m); });
+  document.querySelectorAll("[data-unlock-idx]").forEach(b => b.onclick = () => { const l = examUnlockMap[Number(b.dataset.unlockIdx)]; if(l) handleUnlockClick(l); });
+  document.querySelectorAll("[data-login-only]").forEach(b => b.onclick = () => { afterAuthAction = () => curExamId && renderExam(curExamId, "keep"); openAuthModal("login", "वीडियो या PDF देखने के लिए कृपया मुफ़्त लॉगिन करें।"); });
+}
+
+function handleUnlockClick(pkgIds){
+  if(REQUIRE_LOGIN_FOR_FREE && !state.user){
+    afterAuthAction = () => {
+      if(curExamId) renderExam(curExamId, "keep");
+      const left = (pkgIds || []).filter(pid => !isPkgUnlockedLocally(pid));
+      if(left.length > 0) openCodeModal(left); else toast("बधाई हो! आपका पैक पहले से अनलॉक है।");
+    };
+    openAuthModal("login", "पेड कोर्स खरीदने या अनलॉक करने के लिए पहले मुफ़्त लॉगिन करें।");
+    return;
+  }
+  openCodeModal(pkgIds);
+}
+
+function beginTestFlow(meta){
+  if(isLoadingTest) return;
+  if(curView === "exam") examScrollY = window.scrollY || 0;
+  if(!canGuestTakeTest()){
+    afterAuthAction = () => beginTestFlow(meta);
+    openAuthModal("login", `आपके ${GUEST_FREE_TESTS} निःशुल्क टेस्ट पूरे हो चुके हैं। अगला टेस्ट देने के लिए मुफ़्त लॉगिन करें।`);
+    return;
+  }
+  try{ Promise.resolve(prefetchTest(meta)).catch(() => {}); }catch(e){}
+  if(hasUsableDraft(meta)){
+    const draft = readDraft(meta); pendingResume = { meta, draft };
+    document.getElementById("resDesc").innerHTML = `<strong>${esc(meta.title)}</strong> में आपके <strong>${Object.keys(draft.answers || {}).length} उत्तर</strong> सुरक्षित हैं (शेष समय: <strong>${fmtTime(draft.remSec)}</strong>)।`;
+    openModal("resumeModal"); return;
+  }
+  if(state.user) loadAndStartTest(meta, null);
+  else{
+    pendingTest = meta;
+    document.getElementById("smTitle").textContent = meta.title;
+    document.getElementById("smDesc").textContent = `कुल ${meta.count} प्रश्न • योग्यता-क्रम एवं स्कोरकार्ड हेतु अपना नाम दर्ज करें।`;
+    document.getElementById("stName").value = state.name || "";
+    document.getElementById("stRoll").value = state.roll || "";
+    openModal("startModal");
+  }
+}
+
+document.getElementById("btnResumeDraft").onclick = () => {
+  const p = pendingResume; closeModal("resumeModal"); if(!p) return;
+  if(state.user || state.name) loadAndStartTest(p.meta, p.draft);
+  else{ pendingTest = p.meta; document.getElementById("smTitle").textContent = p.meta.title; document.getElementById("smDesc").textContent = "जारी रखने के लिए अपना नाम दर्ज करें।"; openModal("startModal"); }
+};
+document.getElementById("btnFreshStart").onclick = () => {
+  const p = pendingResume; closeModal("resumeModal"); if(!p) return;
+  clearDraft(p.meta); clearLastActiveMeta(); beginTestFlow(p.meta);
+};
+
+function openCodeModal(reqPkgIds){
+  const box = document.getElementById("cmPackages"), msg = document.getElementById("cmMsg"), authTip = document.getElementById("cmAuthTip");
+  msg.textContent = ""; document.getElementById("codeInput").value = "";
+  box.innerHTML = (reqPkgIds && reqPkgIds.length && menuData && menuData.packages) ? reqPkgIds.map(pid => {
+    const p = menuData.packages[pid]; if(!p) return "";
+    const buy = safeHref(p.buyUrl);
+    return `<div class="pkg-row"><div><strong style="font-size:13px">${esc(p.title)}</strong><div style="font-size:11.5px;color:#475569">निर्धारित शुल्क: ₹${esc(p.price || 0)}</div></div>${buy ? `<a class="btn btn-ok btn-sm" href="${esc(buy)}" target="_blank" rel="noopener noreferrer">प्राप्त करें →</a>` : `<span class="badge b-gold">₹${esc(p.price || 0)}</span>`}</div>`;
+  }).join("") : "";
+  authTip.innerHTML = !state.user
+    ? `<button class="btn btn-pri btn-sm" style="width:100%" id="cmLoginBtn" type="button">पहले मुफ़्त लॉगिन / नया खाता बनाएँ</button>`
+    : `<div style="font-size:12px;color:#065f46;font-weight:700;text-align:center">पंजीकृत नंबर: ${esc(state.user.mobile)} (पेमेंट के बाद यही नंबर भेजें)</div>`;
+  const lb = document.getElementById("cmLoginBtn");
+  if(lb) lb.onclick = () => { closeModal("codeModal"); openAuthModal("login", "आगे बढ़ने के लिए मुफ़्त लॉगिन करें।"); };
+  openModal("codeModal");
+}
+
+document.getElementById("btnHomeLogo").onclick = () => {
+  if(activeTest){ triggerCbtExit(); return; }
+  menuData ? goHomeSafe() : initMenu(false);
+};
+
+document.getElementById("codeInput").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); document.getElementById("btnVerifyCode").click(); } });
+document.getElementById("stName").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); document.getElementById("btnConfirmStart").click(); } });
+document.getElementById("stRoll").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); document.getElementById("btnConfirmStart").click(); } });
+
+document.getElementById("btnVerifyCode").onclick = async () => {
+  const code = document.getElementById("codeInput").value.trim().toUpperCase();
+  const msg = document.getElementById("cmMsg"), btn = document.getElementById("btnVerifyCode");
+  if(!code){ msg.style.color="#dc2626"; msg.textContent="कृपया एक्सेस कोड दर्ज करें।"; return; }
+  btn.disabled = true; btn.textContent = "सत्यापन जारी है...";
+  try{
+    const payload = { action:"verifyCode", code };
+    if(state.user){ payload.mobile = state.user.mobile; payload.token = state.user.token; }
+    const res = await apiPost(payload);
+    if(res.status !== "ok"){ msg.style.color="#dc2626"; msg.textContent = res.message || "दर्ज किया गया कोड मान्य नहीं है।"; }
+    else{
+      if(!state.codes.includes(res.code)) state.codes.push(res.code);
+      (res.unlockedPackages || []).forEach(pid => { if(!state.unlockedPkgs.includes(pid)) state.unlockedPkgs.push(pid); });
+      if(state.user && Array.isArray(res.userUnlockedPackages)) state.user.unlockedPkgs = res.userUnlockedPackages;
+      clearQuestionCache(); saveState();
+      msg.style.color="#059669"; msg.textContent = "✓ पैक सफलतापूर्वक अनलॉक हो गया।";
+      toast("पैक सफलतापूर्वक अनलॉक हो गया।");
+      setTimeout(() => { closeModal("codeModal"); if(curExamId && curView === "exam") renderExam(curExamId, "keep"); }, 700);
+    }
+  }catch(e){ msg.style.color="#dc2626"; msg.textContent = "कनेक्शन त्रुटि: " + e.message; }
+  finally{ btn.disabled = false; btn.textContent = "सत्यापित करें"; }
+};
+
+document.getElementById("btnConfirmStart").onclick = async () => {
+  const sb = document.getElementById("btnConfirmStart");
+  if(sb.disabled || isLoadingTest) return;
+  const nm = document.getElementById("stName").value.trim();
+  const rl = document.getElementById("stRoll").value.trim();
+  if(!nm){ toast("कृपया अपना नाम दर्ज करें।"); document.getElementById("stName").focus(); return; }
+  const meta = pendingTest; state.name = nm; state.roll = rl; saveState(); closeModal("startModal");
+  if(meta) await loadAndStartTest(meta, hasUsableDraft(meta) ? readDraft(meta) : null);
+};
+
+async function loadAndStartTest(meta, draft){
+  if(isLoadingTest) return;
+  isLoadingTest = true;
+  const k = qKey(meta);
+  if(!(qCache[k] && qCache[k].status === "ok")) showLoading("प्रश्नपत्र तैयार हो रहा है...");
+  try{
+    const res = await Promise.resolve(prefetchTest(meta));
+    if(res.status === "login_required"){ renderExam(meta.examId, "keep"); afterAuthAction = () => beginTestFlow(meta); openAuthModal("login", res.message || "कृपया मुफ़्त लॉगिन करें।"); return; }
+    if(res.status === "session_expired"){ handleSessionExpired(res.message); return; }
+    if(res.status === "locked"){ renderExam(meta.examId, "keep"); handleUnlockClick((res.requiredPackages || []).map(p => p.packageId)); toast(res.message || "इस पेड पैक के लिए एक्सेस आवश्यक है।"); return; }
+    if(res.status !== "ok") throw new Error(res.message || "प्रश्नपत्र लोड नहीं हो सका।");
+    const qs = res.questions || [];
+    if(!qs.length) throw new Error("इस सेट में अभी प्रश्न उपलब्ध नहीं हैं।");
+    const totalSec = (res.durationMin || 10) * 60;
+    const useDraft = draft && draft.remSec > 5 && (Object.keys(draft.answers || {}).length > 0 || draft.idx > 0);
+    const startSec = useDraft ? Math.min(totalSec, draft.remSec) : totalSec;
+    const startIdx = useDraft && draft.idx >= 0 && draft.idx < qs.length ? draft.idx : 0;
+    curExamId = meta.examId; curMode = meta.mode || curMode;
+    activeTest = {
+      meta, examName:res.examName, studentName:state.user ? state.user.name : (state.name || "विद्यार्थी"),
+      marksPerQ:Number(res.marksPerQ) || 1, negativeMark:Number(res.negativeMark) || 0,
+      remSec:startSec, endAt:Date.now() + (startSec * 1000),
+      videoUrl:safeHref(res.videoUrl), pdfUrl:safeHref(res.pdfUrl),
+      questions:qs, idx:startIdx,
+      answers:useDraft && draft.answers ? draft.answers : {},
+      visited:useDraft && draft.visited ? draft.visited : { 0:true },
+      marked:useDraft && draft.marked ? draft.marked : {}
+    };
+    activeTest.visited[startIdx] = true; isSubmitting = false; curView = "cbt";
+    syncHistory("cbt", { examId: meta.examId });
+    setBodyViewMode("cbt", true); startTimer(); renderCBT(true); scrollTopSafe(false);
+  }catch(e){ showError("प्रश्नपत्र नहीं खुल सका: " + e.message, () => renderExam(meta.examId, "restore")); }
+  finally{ isLoadingTest = false; }
+}
+
+function startTimer(){
+  stopTimer();
+  timerId = setInterval(() => {
+    if(!activeTest){ stopTimer(); return; }
+    activeTest.remSec = Math.max(0, Math.round((activeTest.endAt - Date.now()) / 1000));
+    const tEl = document.getElementById("cbtTimer");
+    if(tEl){
+      tEl.textContent = fmtTime(activeTest.remSec);
+      tEl.className = "timer" + (activeTest.remSec <= 60 ? " crit" : (activeTest.remSec <= 300 ? " warn" : ""));
+    }
+    if(activeTest.remSec % 5 === 0 && Object.keys(activeTest.answers || {}).length > 0) saveDraft();
+    if(activeTest.remSec <= 0){ stopTimer(); toast("निर्धारित समय समाप्त। परीक्षण स्वतः सबमिट हो रहा है।"); submitActiveTest(); }
+  }, 1000);
+}
+function fmtTime(sec){
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  const p = n => String(n).padStart(2, "0");
+  return h > 0 ? `${p(h)}:${p(m)}:${p(s)}` : `${p(m)}:${p(s)}`;
+}
+function qStatus(i){
+  const q = activeTest.questions[i], ha = !!activeTest.answers[q.qId], mk = !!activeTest.marked[i];
+  return ha && mk ? "arev" : mk ? "rev" : ha ? "ans" : activeTest.visited[i] ? "na" : "nv";
+}
+function getCounts(){
+  let cAns = 0, cRev = 0, cNa = 0, cNv = 0;
+  activeTest.questions.forEach((_, i) => {
+    const st = qStatus(i);
+    if(st === "ans") cAns++; else if(st === "rev" || st === "arev"){ cRev++; if(st === "arev") cAns++; }
+    else if(st === "na") cNa++; else cNv++;
+  });
+  return { cAns, cRev, cNa, cNv };
+}
+
+/* 3. ACTIVE CBT VIEW */
+function renderCBT(isFirstLoad){
+  if(!activeTest) return;
+  setBodyViewMode("cbt", true);
+  const t = activeTest, qs = t.questions, q = qs[t.idx], chosen = t.answers[q.qId] || "";
+  const { cAns, cRev, cNa, cNv } = getCounts();
+  const pct = qs.length ? Math.round((cAns / qs.length) * 100) : 0;
+  const palBtns = qs.map((_, i) => `<button type="button" class="pbtn ${qStatus(i)} ${i === t.idx ? 'cur' : ''}" id="pbtn_${i}" data-go="${i}">${i + 1}</button>`).join("");
+  const opts = [["A",q.optA],["B",q.optB],["C",q.optC],["D",q.optD]].map(([k, v]) => `
+    <button type="button" class="opt ${chosen === k ? 'sel' : ''}" data-opt="${k}">
+      <span class="opt-k">${k}</span><span>${esc(String(v || "").trim())}</span>
+    </button>`).join("");
+  const isLastQ = t.idx === qs.length - 1;
+
+  setViewHtml(`
+    <div class="cbt-top">
+      <div class="cbt-top-row">
+        <div class="cbt-title-wrap">
+          <strong class="cbt-title">${esc(t.meta.title)}</strong>
+          <div class="cbt-sub">+${esc(t.marksPerQ)} / ${t.negativeMark > 0 ? ("-" + esc(t.negativeMark)) : "0"} • ${esc(t.studentName)}</div>
+        </div>
+        <div class="cbt-controls">
+          <div class="timer ${t.remSec <= 60 ? 'crit' : (t.remSec <= 300 ? 'warn' : '')}" id="cbtTimer">${fmtTime(Math.max(0, t.remSec))}</div>
+          <button class="btn btn-ok btn-sm" type="button" id="btnTopSubmit">सबमिट</button>
+          <button class="btn-exit-x" type="button" id="btnTopExit" title="बाहर जाएँ">✕</button>
+        </div>
+      </div>
+      <div class="prog-wrap"><div class="prog-fill" id="cbtProg" style="width:${pct}%"></div></div>
+    </div>
+    <div class="cbt-layout">
+      <div class="q-card">
+        <div class="q-head">
+          <span class="q-num">प्रश्न ${t.idx + 1} / ${qs.length}</span>
+          <div class="q-head-r">
+            <span class="autosave-dot" id="saveDot">${cAns > 0 ? "✓ सेव" : "ऑटो-सेव"}</span>
+            <span class="badge b-blue" id="qMarkBadge">${t.marked[t.idx] ? "समीक्षा" : "सामान्य"}</span>
+            <button type="button" class="jump-pal-btn" id="btnJumpPal">पैलेट (${cAns}/${qs.length})</button>
+          </div>
+        </div>
+        ${q.passage ? `<div class="passage">${esc(q.passage)}</div>` : ""}
+        <div class="q-text">${formatQuestionHtml(q.question)}</div>
+        <div class="opts">${opts}</div>
+        <div class="q-nav">
+          <button class="btn btn-soft" type="button" id="btnPrev" ${t.idx === 0 ? "disabled" : ""}>← पिछला</button>
+          <button class="btn btn-soft" type="button" id="btnClear">उत्तर हटाएँ</button>
+          <button class="btn btn-rev" type="button" id="btnMark">समीक्षा व आगे →</button>
+          <button class="btn btn-pri" type="button" id="btnSaveNext">${isLastQ ? "सेव व सबमिट →" : "सेव व आगे →"}</button>
+        </div>
+      </div>
+      <aside class="pal-card" id="palCard">
+        <h4 style="font-size:14px;font-weight:800">प्रश्न पैलेट <span style="font-weight:600;color:#64748b;font-size:12px" id="palProgTxt">(${cAns}/${qs.length} हल)</span></h4>
+        <div class="pal-grid" id="palGrid">${palBtns}</div>
+        <div class="legend">
+          <div class="leg-i"><span class="dot" style="background:#059669"></span> उत्तरित (<span id="lgAns">${cAns}</span>)</div>
+          <div class="leg-i"><span class="dot" style="background:#fca5a5"></span> अनुत्तरित (<span id="lgNa">${cNa}</span>)</div>
+          <div class="leg-i"><span class="dot" style="background:#6d28d9"></span> समीक्षा (<span id="lgRev">${cRev}</span>)</div>
+          <div class="leg-i"><span class="dot" style="background:#e2e8f0"></span> शेष (<span id="lgNv">${cNv}</span>)</div>
+        </div>
+        <button class="btn btn-ok" style="width:100%" type="button" id="btnSideSubmit">परीक्षण सबमिट करें ✓</button>
+      </aside>
+    </div>
+    <div class="page-back-bar">
+      <button class="btn btn-outline-bad btn-sm btn-back-main" type="button" id="btnBottomExit">← परीक्षण से बाहर जाएँ</button>
+    </div>`, !!isFirstLoad);
+
+  const palGrid = document.getElementById("palGrid"), curPb = document.getElementById("pbtn_" + t.idx);
+  if(palGrid && curPb) palGrid.scrollTop = Math.max(0, curPb.offsetTop - (palGrid.clientHeight / 2) + (curPb.clientHeight / 2));
+
+  document.querySelectorAll("[data-opt]").forEach(b => b.onclick = () => {
+    t.answers[q.qId] = b.dataset.opt;
+    document.querySelectorAll("[data-opt]").forEach(x => x.classList.toggle("sel", x === b));
+    updateCurrentPaletteAndStats(); saveDraft();
+  });
+  document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => {
+    const ni = Number(b.dataset.go); t.idx = ni; t.visited[ni] = true; saveDraft(); renderCBT(false); scrollTopSafe(false);
+  });
+  const jp = document.getElementById("btnJumpPal");
+  if(jp) jp.onclick = () => document.getElementById("palCard")?.scrollIntoView({ behavior:"smooth", block:"start" });
+  document.getElementById("btnPrev").onclick = () => { if(t.idx > 0){ t.idx--; t.visited[t.idx] = true; saveDraft(); renderCBT(false); scrollTopSafe(false); } };
+  document.getElementById("btnClear").onclick = () => {
+    delete t.answers[q.qId]; document.querySelectorAll("[data-opt]").forEach(x => x.classList.remove("sel"));
+    updateCurrentPaletteAndStats(); (Object.keys(t.answers || {}).length > 0 || t.idx > 0) ? saveDraft() : (clearDraft(t.meta), clearLastActiveMeta());
+  };
+  document.getElementById("btnMark").onclick = () => {
+    t.marked[t.idx] = true;
+    if(t.idx < qs.length - 1){ t.idx++; t.visited[t.idx] = true; saveDraft(); renderCBT(false); scrollTopSafe(false); }
+    else{ const mb = document.getElementById("qMarkBadge"); if(mb) mb.textContent = "समीक्षा"; updateCurrentPaletteAndStats(); saveDraft(); toast("समीक्षा हेतु चिह्नित किया गया।"); }
+  };
+  const askSub = () => {
+    const tot = qs.length, ans = qs.filter(x => !!t.answers[x.qId]).length;
+    const warn = (ans === 0 && !state.user && REQUIRE_LOGIN_FOR_FREE && GUEST_FREE_TESTS > 0) ? `<div class="sub-warn">ध्यान दें: आपने एक भी उत्तर नहीं दिया है। बिना उत्तर सबमिट करने पर आपका 1 निःशुल्क मौका समाप्त हो जाएगा।</div>` : "";
+    document.getElementById("subSummary").innerHTML = `कुल प्रश्न: <strong>${tot}</strong> • उत्तरित: <strong style="color:#059669">${ans}</strong> • अनुत्तरित: <strong style="color:#dc2626">${tot - ans}</strong><br>सबमिट करते ही स्कोरकार्ड और व्याख्या तुरंत उपलब्ध होगी।${warn}`;
+    const fBtn = document.getElementById("btnFinalSubmit"); fBtn.disabled = false; fBtn.textContent = "हाँ, सबमिट करें ✓";
+    openModal("submitModal");
+  };
+  document.getElementById("btnSaveNext").onclick = () => {
+    t.marked[t.idx] = false;
+    if(t.idx < qs.length - 1){ t.idx++; t.visited[t.idx] = true; saveDraft(); renderCBT(false); scrollTopSafe(false); }
+    else{ saveDraft(); askSub(); }
+  };
+  document.getElementById("btnTopSubmit").onclick = askSub;
+  document.getElementById("btnSideSubmit").onclick = askSub;
+  document.getElementById("btnTopExit").onclick = triggerCbtExit;
+  document.getElementById("btnBottomExit").onclick = triggerCbtExit;
+}
+
+function updateCurrentPaletteAndStats(){
+  if(!activeTest) return;
+  const i = activeTest.idx, qs = activeTest.questions;
+  const pb = document.getElementById("pbtn_" + i);
+  if(pb) pb.className = `pbtn ${qStatus(i)} cur`;
+  const { cAns, cRev, cNa, cNv } = getCounts();
+  const el = id => document.getElementById(id);
+  if(el("lgAns")) el("lgAns").textContent = cAns;
+  if(el("lgNa")) el("lgNa").textContent = cNa;
+  if(el("lgRev")) el("lgRev").textContent = cRev;
+  if(el("lgNv")) el("lgNv").textContent = cNv;
+  if(el("palProgTxt")) el("palProgTxt").textContent = `(${cAns}/${qs.length} हल)`;
+  if(el("btnJumpPal")) el("btnJumpPal").textContent = `पैलेट (${cAns}/${qs.length})`;
+  if(el("saveDot")) el("saveDot").textContent = cAns > 0 ? "✓ सेव" : "ऑटो-सेव";
+  if(el("cbtProg")) el("cbtProg").style.width = (qs.length ? Math.round((cAns / qs.length) * 100) : 0) + "%";
+}
+
+document.getElementById("btnFinalSubmit").onclick = () => {
+  const fBtn = document.getElementById("btnFinalSubmit"); fBtn.disabled = true; fBtn.textContent = "सबमिट हो रहा है...";
+  closeModal("submitModal"); submitActiveTest();
+};
+
+function computeLocalResult(snap){
+  let correct = 0, wrong = 0, skipped = 0;
+  const review = snap.questions.map((q, idx) => {
+    const chosen = String(snap.answers[q.qId] || "").trim().toUpperCase();
+    const ans = String(q.answer || "").trim().toUpperCase();
+    let status = "skipped";
+    if(!chosen) skipped++; else if(chosen === ans){ correct++; status = "correct"; } else{ wrong++; status = "wrong"; }
+    return { num:idx + 1, passage:q.passage, question:q.question, optA:q.optA, optB:q.optB, optC:q.optC, optD:q.optD, chosen, correctAns:ans, status, explanation:q.explanation || "" };
+  });
+  const score = Math.round(((correct * snap.marksPerQ) - (wrong * snap.negativeMark)) * 100) / 100;
+  const totalMarks = Math.round((snap.questions.length * snap.marksPerQ) * 100) / 100;
+  return { score, totalMarks, correct, wrong, skipped, rank:null, totalParticipants:null, leaderboard:[], review, rankStatus:"loading", rankError:"" };
+}
+
+async function syncRankInBackground(snap, mySubId){
+  try{
+    const payload = { action:"submitTest", examId:snap.meta.examId, mode:snap.meta.mode, groupNo:snap.meta.groupNo, subCode:snap.meta.subCode, codes:state.codes, name:snap.studentName, roll:state.roll || "अभ्यास", answers:snap.answers, lite:true };
+    if(state.user){ payload.mobile = state.user.mobile; payload.token = state.user.token; }
+    const res = await apiPost(payload);
+    if(res.status === "session_expired" || res.status === "login_required"){
+      if(lastResult && lastResult.subId === mySubId){ lastResult.data.rankStatus = "error"; lastResult.data.rankError = "लॉगिन आवश्यक है"; if(curView === "result") updateRankSlotsInPlace(); }
+      handleSessionExpired(res.message); return;
+    }
+    if(res.status !== "ok") throw new Error(res.message || "रैंक सुरक्षित नहीं हुई।");
+    if(lastResult && lastResult.subId === mySubId){
+      Object.assign(lastResult.data, { score:res.score, totalMarks:res.totalMarks, rank:res.rank, totalParticipants:res.totalParticipants, leaderboard:res.leaderboard || [], rankStatus:"done", rankError:"" });
+      if(curView === "result") updateRankSlotsInPlace();
+    }
+  }catch(e){
+    if(lastResult && lastResult.subId === mySubId){ lastResult.data.rankStatus = "error"; lastResult.data.rankError = e.message || "नेटवर्क समस्या"; if(curView === "result") updateRankSlotsInPlace(); }
+  }
+}
+function retryRankSave(){
+  if(!lastResult || !lastResult.snap) return;
+  lastResult.data.rankStatus = "loading"; lastResult.data.rankError = ""; updateRankSlotsInPlace();
+  syncRankInBackground(lastResult.snap, lastResult.subId);
+}
+
+async function submitActiveTest(){
+  if(!activeTest || isSubmitting) return;
+  isSubmitting = true; stopTimer();
+  const snap = activeTest; activeTest = null; clearDraft(snap.meta); clearLastActiveMeta();
+  const mySubId = ++subSeq;
+  const hasLocalKey = snap.questions.length > 0 && Object.prototype.hasOwnProperty.call(snap.questions[0], "answer") && snap.questions[0].answer !== "";
+  if(hasLocalKey){
+    closeAllModals(); if(!state.user) markGuestDemoDone(snap.meta);
+    lastResult = { subId:mySubId, snap, data:computeLocalResult(snap), meta:snap.meta, videoUrl:snap.videoUrl, pdfUrl:snap.pdfUrl };
+    reviewFilter = "all"; isSubmitting = false; renderResult("top"); syncRankInBackground(snap, mySubId);
+  }else{
+    showLoading("परिणाम एवं योग्यता-क्रम तैयार हो रहा है...");
+    try{
+      const payload = { action:"submitTest", examId:snap.meta.examId, mode:snap.meta.mode, groupNo:snap.meta.groupNo, subCode:snap.meta.subCode, codes:state.codes, name:snap.studentName, roll:state.roll || "अभ्यास", answers:snap.answers, lite:false };
+      if(state.user){ payload.mobile = state.user.mobile; payload.token = state.user.token; }
+      const res = await apiPost(payload);
+      if(res.status === "session_expired" || res.status === "login_required"){ activeTest = snap; saveDraft(); isSubmitting = false; handleSessionExpired(res.message); return; }
+      if(res.status !== "ok") throw new Error(res.message || "सबमिट करने में त्रुटि आई।");
+      closeAllModals(); if(!state.user) markGuestDemoDone(snap.meta);
+      lastResult = { subId:mySubId, snap, data:Object.assign({}, res, { rankStatus:"done", rankError:"" }), meta:snap.meta, videoUrl:snap.videoUrl, pdfUrl:snap.pdfUrl };
+      reviewFilter = "all"; isSubmitting = false; renderResult("top");
+    }catch(e){ activeTest = snap; saveDraft(); isSubmitting = false; showError("परिणाम सबमिट नहीं हो सका: " + e.message, submitActiveTest); }
+  }
+}
+
+function buildRankHeroHtml(r){
+  if(r.rankStatus === "loading") return `<strong style="font-size:17px">...</strong><span>रैंक अद्यतन हो रही है</span>`;
+  if(r.rankStatus === "error") return `<strong style="font-size:17px">—</strong><span>सुरक्षित नहीं हुई</span>`;
+  return `<strong>#${esc(r.rank)}</strong><span>योग्यता-क्रम (${esc(r.totalParticipants)} में)</span>`;
+}
+function buildLeaderboardHtml(r){
+  if(r.rankStatus === "loading") return `<div class="rank-wait"><div class="spin-sm"></div><span>परिणाम सुरक्षित हो रहा है एवं योग्यता-क्रम तैयार किया जा रहा है...</span></div>`;
+  if(r.rankStatus === "error") return `<div class="rank-wait" style="background:#fef2f2;border-color:#fca5a5;color:#991b1b;justify-content:space-between;flex-wrap:wrap"><span>रैंक सुरक्षित नहीं हो सकी (${esc(r.rankError)})</span><button class="btn btn-pri btn-sm" type="button" onclick="retryRankSave()">↻ पुनः प्रयास करें</button></div>`;
+  const myName = (lastResult && lastResult.snap) ? lastResult.snap.studentName : state.name;
+  const lbRows = (r.leaderboard || []).map(x => `<tr class="${(x.rank === r.rank && x.name === myName) ? 'me' : ''}"><td>#${esc(x.rank)}</td><td>${esc(x.name)}</td><td><strong>${esc(x.score)}</strong> / ${esc(x.totalMarks)}</td></tr>`).join("");
+  return `<div class="tbl-wrap"><table><thead><tr><th>रैंक</th><th>परीक्षार्थी का नाम</th><th>प्राप्तांक</th></tr></thead><tbody>${lbRows || `<tr><td colspan="3">अभी डेटा उपलब्ध नहीं है।</td></tr>`}</tbody></table></div>`;
+}
+function updateRankSlotsInPlace(){
+  if(!lastResult) return;
+  const rh = document.getElementById("rankHeroSlot"), lb = document.getElementById("lbSectionSlot");
+  if(rh) rh.innerHTML = buildRankHeroHtml(lastResult.data);
+  if(lb) lb.innerHTML = buildLeaderboardHtml(lastResult.data);
+}
+
+/* 4. RESULT & REVIEW VIEW */
+function renderResult(scrollMode){
+  if(!lastResult){ goHomeSafe(); return; }
+  curView = "result"; setBodyViewMode("result", true);
+  const r = lastResult.data, m = lastResult.meta; curExamId = m.examId;
+  syncHistory("result", { examId: m.examId }, true);
+  const myName = (lastResult.snap && lastResult.snap.studentName) || state.name;
+  const totalQ = r.correct + r.wrong + r.skipped, att = r.correct + r.wrong;
+  const acc = att > 0 ? Math.round((r.correct / att) * 100) : 0;
+  const signupCallout = isGuestLimitReached() ? `<div class="demo-banner used" style="margin-top:10px;margin-bottom:0"><span>आपके ${GUEST_FREE_TESTS} निःशुल्क टेस्ट पूरे हो गए। अन्य सभी निःशुल्क टेस्ट देने के लिए <strong>मुफ़्त खाता</strong> बनाएँ।</span><button class="btn btn-ok btn-sm" type="button" onclick="openAuthModal('register','मुफ़्त खाता बनाएँ।')">मुफ़्त खाता बनाएँ ✓</button></div>` : "";
+  const revHtml = (r.review || []).filter(it => reviewFilter === "all" ? true : it.status === reviewFilter).map(it => {
+    const stTxt = it.status === "correct" ? `<span class="badge b-ok">✓ सही</span>` : (it.status === "wrong" ? `<span class="badge b-bad">✗ गलत</span>` : `<span class="badge b-lock">— अनुत्तरित</span>`);
+    const optsHtml = [["A",it.optA],["B",it.optB],["C",it.optC],["D",it.optD]].map(([k, v]) => {
+      const cls = k === it.correctAns ? "is-ans" : (k === it.chosen && it.status === "wrong" ? "is-bad" : "");
+      return `<div class="rev-opt ${cls}"><strong>${k}.</strong> ${esc(v)}${k === it.correctAns ? " (सही उत्तर)" : (k === it.chosen && it.status === "wrong" ? " (आपका उत्तर)" : "")}</div>`;
+    }).join("");
+    return `<div class="rev-item ${it.status}"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px"><strong>प्रश्न ${esc(it.num)}</strong>${stTxt}</div>${it.passage ? `<div class="passage">${esc(it.passage)}</div>` : ""}<div style="font-weight:700;font-size:14.5px;margin-bottom:7px">${formatQuestionHtml(it.question)}</div>${optsHtml}${it.explanation ? `<div class="exp-box"><strong>व्याख्या:</strong> ${esc(it.explanation)}</div>` : ""}</div>`;
+  }).join("") || `<p style="color:#475569;padding:12px 0">इस श्रेणी में कोई प्रश्न नहीं है।</p>`;
+
+  setViewHtml(`
+    <div class="res-top-back">
+      <button class="btn btn-soft btn-sm" type="button" onclick="goExamSafe('${esc(m.examId)}')">← अभ्यास सूची पर वापस</button>
+      <button class="btn btn-soft btn-sm" type="button" onclick="goHomeSafe()">सभी परीक्षाएँ (होम)</button>
+    </div>
+    <div class="res-hero">
+      <div class="stat hi" id="rankHeroSlot">${buildRankHeroHtml(r)}</div>
+      <div class="stat"><strong>${esc(r.score)} / ${esc(r.totalMarks)}</strong><span>प्राप्तांक</span></div>
+      <div class="stat"><strong>${esc(r.correct)}</strong><span>सही उत्तर</span></div>
+      <div class="stat"><strong>${esc(r.wrong)}</strong><span>गलत उत्तर</span></div>
+      <div class="stat"><strong>${esc(r.skipped)}</strong><span>अनुत्तरित (${totalQ})</span></div>
+      <div class="stat"><strong>${acc}%</strong><span>सटीकता</span></div>
+    </div>
+    ${signupCallout}
+    <div class="card" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
+      <div><strong>${esc(m.title)}</strong><div style="font-size:12px;color:#475569">परीक्षार्थी: ${esc(myName)}</div></div>
+      <div style="display:flex;flex-wrap:wrap;gap:7px">
+        ${lastResult.videoUrl ? `<a class="btn btn-vid btn-sm" href="${esc(lastResult.videoUrl)}" target="_blank" rel="noopener noreferrer">▶ वीडियो व्याख्या</a>` : ""}
+        ${lastResult.pdfUrl ? `<a class="btn btn-pdf btn-sm" href="${esc(lastResult.pdfUrl)}" target="_blank" rel="noopener noreferrer">📄 PDF नोट्स</a>` : ""}
+        <button class="btn btn-soft btn-sm" type="button" onclick="beginTestFlow(lastResult.meta)">↻ पुनः अभ्यास करें</button>
+        <button class="btn btn-pri btn-sm" type="button" onclick="goExamSafe('${esc(m.examId)}')">← अभ्यास सूची</button>
+      </div>
+    </div>
+    <div class="card"><h3 style="margin-bottom:10px">शीर्ष 10 योग्यता-क्रम (लीडरबोर्ड)</h3><div id="lbSectionSlot">${buildLeaderboardHtml(r)}</div></div>
+    <div class="card">
+      <div class="sec-head" style="margin-bottom:8px">
+        <h3>विस्तृत उत्तर-कुंजी एवं व्याख्या</h3>
+        <div class="tabs" style="margin:0">
+          <button class="tab ${reviewFilter === 'all' ? 'active' : ''}" type="button" onclick="setRevFilter('all')">सभी (${r.review.length})</button>
+          <button class="tab ${reviewFilter === 'correct' ? 'active' : ''}" type="button" onclick="setRevFilter('correct')">सही (${r.correct})</button>
+          <button class="tab ${reviewFilter === 'wrong' ? 'active' : ''}" type="button" onclick="setRevFilter('wrong')">गलत (${r.wrong})</button>
+          <button class="tab ${reviewFilter === 'skipped' ? 'active' : ''}" type="button" onclick="setRevFilter('skipped')">अनुत्तरित (${r.skipped})</button>
+        </div>
+      </div>
+      ${revHtml}
+    </div>
+    <div class="page-back-bar">
+      <button class="btn btn-pri btn-lg btn-back-main" type="button" onclick="goExamSafe('${esc(m.examId)}')">← अभ्यास सूची पर वापस जाएँ</button>
+      <button class="btn btn-soft btn-lg" type="button" onclick="scrollTopSafe(true)">↑ ऊपर जाएँ</button>
+    </div>`, scrollMode !== "keep");
+  applyScrollMode(scrollMode || "top", 0);
+}
+function setRevFilter(f){ reviewFilter = f; renderResult("keep"); }
+
+initMenu(false);
+</script>
+</body>
+</html>
