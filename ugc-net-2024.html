@@ -5,6 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google" content="notranslate" />
   <meta name="theme-color" content="#4f46e5" />
+  <!-- Google Analytics (Hindi Exam Sathi) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-901ZMY8F3F"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-901ZMY8F3F');
+  window.hesTrack = function(eventName, params){
+    try{
+      if(typeof gtag === "function"){
+        gtag("event", eventName, Object.assign({ app_domain: "hindiexamsathi.github.io" }, params || {}));
+      }
+    }catch(e){}
+  };
+</script>
   <title>Hindi Exam Sathi - UGC NET हिंदी (दिसंबर 2024) CBT मॉक टेस्ट</title>
   <style>
     :root{
