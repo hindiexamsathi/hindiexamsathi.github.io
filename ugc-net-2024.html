@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="hi" translate="no">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
   <meta name="theme-color" content="#4f46e5" />
   <title>Hindi Exam Sathi - UGC NET हिंदी (दिसंबर 2024) CBT मॉक टेस्ट</title>
   <style>
@@ -23,7 +24,10 @@
     .nta-header{background:var(--indigo-dark);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:3px solid var(--indigo-border)}
     .nta-brand h1{font-size:17px;font-weight:700}
     .nta-brand small{font-size:12px;color:#e0e7ff;display:block}
-    .header-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .header-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .lang-switch{display:inline-flex;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.35);border-radius:7px;padding:2px;gap:2px}
+    .lang-btn{background:transparent;border:none;color:#e0e7ff;padding:5px 10px;border-radius:5px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+    .lang-btn.active{background:#fff;color:var(--indigo-dark)}
     .back-home-btn{background:rgba(255,255,255,0.16);color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,0.38);padding:6px 12px;border-radius:6px;font-size:13px;font-weight:600;white-space:nowrap}
     .back-home-btn:hover{background:rgba(255,255,255,0.28)}
     .candidate-meta{display:flex;align-items:center;gap:10px;font-size:13px;background:rgba(255,255,255,0.14);padding:6px 12px;border-radius:6px}
@@ -34,7 +38,7 @@
     .screen{display:none}
     .screen.active{display:block}
     .login-wrap{max-width:440px;margin:22px auto;background:var(--card);border-radius:10px;box-shadow:0 4px 16px rgba(79,70,229,0.08);overflow:hidden;border:1px solid var(--border)}
-    .login-top{background:var(--indigo);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+    .login-top{background:var(--indigo);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:8px}
     .sys-badge{background:var(--indigo-soft);color:var(--indigo-dark);font-weight:700;padding:3px 10px;border-radius:20px;font-size:12px}
     .login-body{padding:18px}
     .live-count-badge{display:none;background:#ecfdf5;border:1px solid #10b981;color:#065f46;padding:8px 10px;border-radius:6px;font-size:13px;font-weight:600;text-align:center;margin-bottom:14px}
@@ -104,7 +108,7 @@
     .btn-submit-exam:hover{background:var(--indigo-dark)}
     .modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,0.55);display:none;align-items:center;justify-content:center;z-index:999;padding:14px}
     .modal-overlay.show{display:flex}
-    .modal-box{background:#fff;max-width:520px;width:100%;border-radius:10px;padding:18px;box-shadow:0 10px 25px rgba(0,0,0,0.25);overflow-x:auto}
+    .modal-box{background:#fff;max-width:540px;width:100%;border-radius:10px;padding:18px;box-shadow:0 10px 25px rgba(0,0,0,0.25);overflow-x:auto}
     .modal-box h3{color:var(--indigo-dark);margin-bottom:10px}
     .sum-table{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:13px}
     .sum-table th,.sum-table td{border:1px solid var(--border);padding:7px 5px;text-align:center}
@@ -148,25 +152,27 @@
 <body>
   <div class="nta-header">
     <div class="nta-brand">
-      <h1>Hindi Exam Sathi — UGC NET हिंदी (दिसंबर 2024) CBT मॉक टेस्ट</h1>
-      <small>असली कंप्यूटर आधारित परीक्षा (NTA CBT) | 100 प्रश्न | 200 अंक | 2 घंटे</small>
+      <h1 id="brandTitle">Hindi Exam Sathi — UGC NET हिंदी (दिसंबर 2024) CBT मॉक टेस्ट</h1>
+      <small id="brandSub">असली कंप्यूटर आधारित परीक्षा (NTA CBT) | 100 प्रश्न | 200 अंक | 2 घंटे</small>
     </div>
     <div class="header-right">
-      <a href="index.html" class="back-home-btn">← मुख्य पोर्टल</a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" id="btnLangHi" onclick="setLanguage('hi')">हिंदी</button>
+        <button type="button" class="lang-btn" id="btnLangEn" onclick="setLanguage('en')">English</button>
+      </div>
+      <a href="index.html" class="back-home-btn" id="headerBackBtn">← मुख्य पोर्टल</a>
       <div class="candidate-meta" id="headerCandidate" style="display:none;">
         <div class="avatar-box" id="avatarInitial">प्र</div>
         <div>
-          <div><strong>नाम:</strong> <span id="dispName">---</span></div>
-          <div><strong>रोल नंबर:</strong> <span id="dispRoll">---</span></div>
+          <div><strong id="lblDispName">नाम:</strong> <span id="dispName">---</span></div>
+          <div><strong id="lblDispRoll">रोल नंबर:</strong> <span id="dispRoll">---</span></div>
         </div>
       </div>
     </div>
   </div>
 
   <div class="guide-bar" id="guideBar">
-    <div id="guideText">
-      <strong>💡 पहली बार CBT गाइड:</strong> परीक्षा केंद्र के कंप्यूटर पर सबसे पहले यही लॉगिन स्क्रीन दिखती है। अभ्यास शुरू करने के लिए अपना नाम और कोई भी रोल नंबर डालकर <b>Sign In</b> दबाएँ।
-    </div>
+    <div id="guideText"></div>
     <button class="guide-toggle" id="toggleGuideBtn" onclick="toggleGuide()">गाइड छिपाएँ</button>
   </div>
 
@@ -177,105 +183,110 @@
           <div style="font-size:12px;opacity:0.9;">System Name</div>
           <div style="font-size:18px;font-weight:700;">C001</div>
         </div>
-        <span class="sys-badge">UGC NET हिंदी (Code: 20)</span>
+        <span class="sys-badge" id="sysBadge">UGC NET हिंदी (Code: 20)</span>
       </div>
       <div class="login-body">
         <div id="liveCountBadge" class="live-count-badge"></div>
         <div id="loginErr" class="err-msg">कृपया अपना नाम और रोल नंबर दर्ज करें।</div>
         <div class="field-group">
-          <label for="inpName">अभ्यर्थी का नाम (Candidate Name)</label>
+          <label for="inpName" id="lblInpName">अभ्यर्थी का नाम</label>
           <input type="text" id="inpName" placeholder="उदाहरण: प्रवेश कुमार" />
         </div>
         <div class="field-group">
-          <label for="inpRoll">रोल नंबर (Roll Number — अभ्यास हेतु कोई भी नंबर डालें)</label>
+          <label for="inpRoll" id="lblInpRoll">रोल नंबर (अभ्यास हेतु कोई भी नंबर डालें)</label>
           <input type="text" id="inpRoll" value="UP20260001" placeholder="उदाहरण: UP20260001" />
         </div>
         <div class="field-group">
-          <label for="inpPass">पासवर्ड / जन्मतिथि (DDMMYYYY)</label>
+          <label for="inpPass" id="lblInpPass">पासवर्ड / जन्मतिथि (DDMMYYYY)</label>
           <input type="password" id="inpPass" value="01012000" />
         </div>
-        <button class="btn-primary" onclick="doLogin()">Sign In (लॉगिन करें)</button>
-        <div class="demo-note">
-          <strong>असली परीक्षा के लिए टिप:</strong> परीक्षा हॉल में आपका Roll Number पहले से स्क्रीन पर दिखता है और Password आपकी जन्मतिथि (DDMMYYYY) होती है।
-        </div>
+        <button class="btn-primary" id="btnSignIn" onclick="doLogin()">लॉगिन करें (Sign In)</button>
+        <div class="demo-note" id="demoNote"></div>
       </div>
     </div>
   </div>
 
   <div id="screenInstructions" class="screen">
     <div class="inst-wrap">
-      <h2>सामान्य निर्देश (General Instructions — कृपया ध्यान से पढ़ें)</h2>
+      <h2 id="instHeading">सामान्य निर्देश (कृपया ध्यान से पढ़ें)</h2>
       <ol class="inst-list">
-        <li>इस मॉक टेस्ट में कुल <strong id="instTotalQ">100</strong> प्रश्न (UGC NET हिंदी — दिसंबर 2024 पेपर पर आधारित) हैं और कुल समय <strong>2 घंटे (120 मिनट)</strong> है।</li>
-        <li>प्रत्येक सही उत्तर के लिए <strong>+2 अंक</strong> मिलेंगे (कुल अंक: <strong id="instTotalM">200</strong>)। UGC NET परीक्षा में <strong>कोई निगेटिव मार्किंग नहीं</strong> होती है।</li>
-        <li>पेपर सबमिट करते ही आपको कुल कितने बच्चों ने टेस्ट दिया है, उनमें <strong>आपकी रैंक</strong>, कितने सही/गलत हुए और <strong>टॉप 10 लीडरबोर्ड</strong> दिखाई देगा।</li>
-        <li>स्क्रीन पर <strong>Question Palette</strong> में हर प्रश्न का रंग उसकी वर्तमान स्थिति बताएगा:</li>
+        <li id="instLi1"></li>
+        <li id="instLi2"></li>
+        <li id="instLi3"></li>
+        <li id="instLi4"></li>
       </ol>
       <table class="legend-table">
-        <tr><td style="width:52px;text-align:center;"><span class="q-badge st-0">1</span></td><td><strong>Not Visited (सफ़ेद):</strong> आप अभी इस प्रश्न पर नहीं गए हैं।</td></tr>
-        <tr><td style="text-align:center;"><span class="q-badge st-1">2</span></td><td><strong>Not Answered (लाल):</strong> आपने प्रश्न देखा है, लेकिन उत्तर सेव नहीं किया है।</td></tr>
-        <tr><td style="text-align:center;"><span class="q-badge st-2">3</span></td><td><strong>Answered (हरा):</strong> आपने उत्तर चुनकर <b>Save &amp; Next</b> दबा दिया है। (इसके अंक जुड़ेंगे)</td></tr>
-        <tr><td style="text-align:center;"><span class="q-badge st-3">4</span></td><td><strong>Marked for Review (बैंगनी):</strong> उत्तर नहीं दिया है, बस बाद में देखने के लिए चिह्नित किया है। (अंक नहीं जुड़ेंगे)</td></tr>
-        <tr><td style="text-align:center;"><span class="q-badge st-4">5</span></td><td><strong>Answered &amp; Marked for Review (बैंगनी + हरा डॉट):</strong> उत्तर दिया है और रिव्यू के लिए चिह्नित किया है। <b>NTA में इसका मूल्यांकन होता है।</b></td></tr>
+        <tr><td style="width:52px;text-align:center;"><span class="q-badge st-0">1</span></td><td id="leg0"></td></tr>
+        <tr><td style="text-align:center;"><span class="q-badge st-1">2</span></td><td id="leg1"></td></tr>
+        <tr><td style="text-align:center;"><span class="q-badge st-2">3</span></td><td id="leg2"></td></tr>
+        <tr><td style="text-align:center;"><span class="q-badge st-3">4</span></td><td id="leg3"></td></tr>
+        <tr><td style="text-align:center;"><span class="q-badge st-4">5</span></td><td id="leg4"></td></tr>
       </table>
       <div class="declare-box">
         <input type="checkbox" id="chkDeclare" onchange="toggleStartBtn()" />
-        <label for="chkDeclare">मैंने सभी निर्देशों को ध्यानपूर्वक पढ़ और समझ लिया है। मैं समझता/समझती हूँ कि कंप्यूटर पर उत्तर पक्का करने के लिए <strong>Save &amp; Next</strong> दबाना आवश्यक है।</label>
+        <label for="chkDeclare" id="declareTxt"></label>
       </div>
-      <button id="btnStartExam" class="btn-start" disabled onclick="startExam()">I am ready to begin (परीक्षा शुरू करें)</button>
+      <button id="btnStartExam" class="btn-start" disabled onclick="startExam()">मैं शुरू करने के लिए तैयार हूँ (परीक्षा शुरू करें)</button>
     </div>
   </div>
 
   <div id="screenExam" class="screen">
     <div class="exam-subbar">
-      <div><span class="paper-tag">UGC NET हिंदी (Code: 20) — दिसंबर 2024</span></div>
-      <div class="timer-box" id="timerBox">शेष समय: <span id="timerVal">02:00:00</span></div>
+      <div><span class="paper-tag" id="paperTag">UGC NET हिंदी (Code: 20) — दिसंबर 2024</span></div>
+      <div class="timer-box" id="timerBox"><span id="timerLabel">शेष समय:</span> <span id="timerVal">02:00:00</span></div>
     </div>
     <div class="exam-layout">
       <div class="question-pane">
         <div class="q-header">
           <h3 id="qHeading">प्रश्न संख्या 1 / 100</h3>
-          <div class="marks-info">सही: <span>+2</span> | गलत: <strong>0</strong></div>
+          <div class="marks-info" id="marksInfo">सही: <span>+2</span> | गलत: <strong>0</strong></div>
         </div>
-        <div class="q-body">
-          <div class="passage-box" id="passageBox"></div>
-          <div class="q-text" id="qText"></div>
-          <div id="optionsContainer"></div>
+        <div class="q-body notranslate" translate="no">
+          <div class="passage-box notranslate" id="passageBox" translate="no"></div>
+          <div class="q-text notranslate" id="qText" translate="no"></div>
+          <div id="optionsContainer" class="notranslate" translate="no"></div>
         </div>
         <div class="action-bar">
-          <button class="cbt-btn btn-save" onclick="actionSaveNext()">Save &amp; Next</button>
-          <button class="cbt-btn btn-clear" onclick="actionClear()">Clear Response</button>
-          <button class="cbt-btn btn-save-review" onclick="actionSaveMarkReview()">Save &amp; Mark for Review</button>
-          <button class="cbt-btn btn-mark-review" onclick="actionMarkReviewNext()">Mark for Review &amp; Next</button>
+          <button class="cbt-btn btn-save" id="btnSaveNext" onclick="actionSaveNext()">सेव व आगे बढ़ें</button>
+          <button class="cbt-btn btn-clear" id="btnClear" onclick="actionClear()">उत्तर हटाएँ</button>
+          <button class="cbt-btn btn-save-review" id="btnSaveReview" onclick="actionSaveMarkReview()">सेव व समीक्षा</button>
+          <button class="cbt-btn btn-mark-review" id="btnMarkReview" onclick="actionMarkReviewNext()">समीक्षा व आगे</button>
           <div style="margin-left:auto;display:flex;gap:6px;">
-            <button class="cbt-btn btn-nav" onclick="goPrev()">◀ Back</button>
-            <button class="cbt-btn btn-nav" onclick="goNextOnly()">Next ▶</button>
+            <button class="cbt-btn btn-nav" id="btnPrev" onclick="goPrev()">◀ पिछला</button>
+            <button class="cbt-btn btn-nav" id="btnNext" onclick="goNextOnly()">अगला ▶</button>
           </div>
         </div>
       </div>
       <div class="palette-pane">
         <div>
           <div class="status-summary">
-            <div class="sum-item"><span class="q-badge st-0" id="cnt0">0</span> Not Visited</div>
-            <div class="sum-item"><span class="q-badge st-1" id="cnt1">0</span> Not Answered</div>
-            <div class="sum-item"><span class="q-badge st-2" id="cnt2">0</span> Answered</div>
-            <div class="sum-item"><span class="q-badge st-3" id="cnt3">0</span> Marked</div>
-            <div class="sum-item full"><span class="q-badge st-4" id="cnt4">0</span> Answered &amp; Marked for Review (मूल्यांकन होगा)</div>
+            <div class="sum-item"><span class="q-badge st-0" id="cnt0">0</span> <span id="sumLbl0">देखा नहीं</span></div>
+            <div class="sum-item"><span class="q-badge st-1" id="cnt1">0</span> <span id="sumLbl1">अनुत्तरित</span></div>
+            <div class="sum-item"><span class="q-badge st-2" id="cnt2">0</span> <span id="sumLbl2">उत्तर दिया</span></div>
+            <div class="sum-item"><span class="q-badge st-3" id="cnt3">0</span> <span id="sumLbl3">समीक्षा</span></div>
+            <div class="sum-item full"><span class="q-badge st-4" id="cnt4">0</span> <span id="sumLbl4">उत्तर+समीक्षा (मूल्यांकन होगा)</span></div>
           </div>
-          <div class="palette-title">Question Palette (सीधे किसी प्रश्न पर जाएँ)</div>
+          <div class="palette-title" id="paletteTitle">प्रश्न पैलेट (सीधे किसी प्रश्न पर जाएँ)</div>
           <div class="palette-grid" id="paletteGrid"></div>
         </div>
-        <button class="btn-submit-exam" onclick="openSubmitModal()">Submit Test (पेपर जमा करें)</button>
+        <button class="btn-submit-exam" id="btnSubmitExam" onclick="openSubmitModal()">पेपर जमा करें (Submit Test)</button>
       </div>
     </div>
   </div>
 
   <div class="modal-overlay" id="submitModal">
     <div class="modal-box">
-      <h3>Exam Summary (पेपर जमा करने से पहले जाँच लें)</h3>
-      <p style="font-size:13px;color:#475569;">असली NTA परीक्षा में भी पेपर सबमिट करने से पहले यही तालिका दिखाई देती है:</p>
+      <h3 id="modalTitle">परीक्षा सारांश (पेपर जमा करने से पहले जाँच लें)</h3>
+      <p id="modalSub" style="font-size:13px;color:#475569;">असली NTA परीक्षा में भी पेपर सबमिट करने से पहले यही तालिका दिखाई देती है:</p>
       <table class="sum-table">
-        <tr><th>कुल</th><th>उत्तर दिए</th><th>नहीं दिए</th><th>रिव्यू</th><th>उत्तर+रिव्यू</th><th>नहीं देखे</th></tr>
+        <tr>
+          <th id="thTotal">कुल</th>
+          <th id="thAns">उत्तर दिए</th>
+          <th id="thNotAns">नहीं दिए</th>
+          <th id="thMark">रिव्यू</th>
+          <th id="thAnsMark">उत्तर+रिव्यू</th>
+          <th id="thNotVis">नहीं देखे</th>
+        </tr>
         <tr>
           <td id="mTotal">100</td>
           <td id="mAns" style="color:#16a34a;font-weight:700;">0</td>
@@ -285,10 +296,10 @@
           <td id="mNotVis">0</td>
         </tr>
       </table>
-      <p style="font-size:14px;font-weight:600;margin-bottom:14px;">क्या आप वाकई परीक्षा समाप्त करके अपनी रैंक और रिज़ल्ट देखना चाहते हैं?</p>
+      <p id="modalConfirmQ" style="font-size:14px;font-weight:600;margin-bottom:14px;">क्या आप वाकई परीक्षा समाप्त करके अपनी रैंक और रिज़ल्ट देखना चाहते हैं?</p>
       <div class="modal-actions">
-        <button class="cbt-btn btn-clear" onclick="closeSubmitModal()">नहीं, वापस पेपर पर जाएँ</button>
-        <button class="cbt-btn btn-save" onclick="finishExam(false)">हाँ, पेपर जमा करें (Submit)</button>
+        <button class="cbt-btn btn-clear" id="modalCancelBtn" onclick="closeSubmitModal()">नहीं, वापस पेपर पर जाएँ</button>
+        <button class="cbt-btn btn-save" id="modalSubmitBtn" onclick="finishExam(false)">हाँ, पेपर जमा करें</button>
       </div>
     </div>
   </div>
@@ -297,58 +308,292 @@
     <div class="result-wrap">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:2px solid #e2e8f0;padding-bottom:12px;">
         <div>
-          <h2 style="color:var(--indigo-dark);font-size:19px;">मॉक टेस्ट परिणाम — Hindi Exam Sathi</h2>
+          <h2 id="resTitle" style="color:var(--indigo-dark);font-size:19px;">मॉक टेस्ट परिणाम — Hindi Exam Sathi</h2>
           <div id="resCandidateInfo" style="font-size:14px;color:#475569;"></div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a href="index.html" class="cbt-btn btn-clear" style="text-decoration:none;display:inline-flex;align-items:center;">← मुख्य पोर्टल</a>
-          <button class="cbt-btn btn-mark-review" onclick="retakeTest()">🔄 दोबारा मॉक टेस्ट दें</button>
+          <a href="index.html" class="cbt-btn btn-clear" id="resBackBtn" style="text-decoration:none;display:inline-flex;align-items:center;">← मुख्य पोर्टल</a>
+          <button class="cbt-btn btn-mark-review" id="btnRetake" onclick="retakeTest()">🔄 दोबारा मॉक टेस्ट दें</button>
         </div>
       </div>
-      <div id="autoSubmitBanner" style="display:none;margin-top:12px;background:#fef2f2;color:#991b1b;padding:10px;border-radius:6px;font-weight:600;">
-        ⏰ 2 घंटे का समय समाप्त हो गया था, इसलिए आपका पेपर स्वतः जमा (Auto-Submit) हो गया है।
-      </div>
+      <div id="autoSubmitBanner" style="display:none;margin-top:12px;background:#fef2f2;color:#991b1b;padding:10px;border-radius:6px;font-weight:600;"></div>
 
       <div class="score-cards">
-        <div class="s-card"><div class="val" id="resScore">0 / 200</div><div class="lbl">प्राप्तांक (Score)</div></div>
-        <div class="s-card"><div class="val" id="resCorrect" style="color:#16a34a;">0</div><div class="lbl">सही उत्तर</div></div>
-        <div class="s-card"><div class="val" id="resWrong" style="color:#dc2626;">0</div><div class="lbl">गलत उत्तर</div></div>
-        <div class="s-card"><div class="val" id="resSkip" style="color:#64748b;">0</div><div class="lbl">छोड़े गए प्रश्न</div></div>
+        <div class="s-card"><div class="val" id="resScore">0 / 200</div><div class="lbl" id="lblScore">प्राप्तांक (Score)</div></div>
+        <div class="s-card"><div class="val" id="resCorrect" style="color:#16a34a;">0</div><div class="lbl" id="lblCorrect">सही उत्तर</div></div>
+        <div class="s-card"><div class="val" id="resWrong" style="color:#dc2626;">0</div><div class="lbl" id="lblWrong">गलत उत्तर</div></div>
+        <div class="s-card"><div class="val" id="resSkip" style="color:#64748b;">0</div><div class="lbl" id="lblSkip">छोड़े गए प्रश्न</div></div>
       </div>
 
       <div class="rank-panel">
-        <h3>🏆 लाइव रैंक एवं कुल प्रतिभागी</h3>
-        <div class="rank-status" id="rankStatusText">आपकी रैंक और कुल बच्चों की संख्या गिनी जा रही है...</div>
+        <h3 id="rankTitle">🏆 लाइव रैंक एवं कुल प्रतिभागी</h3>
+        <div class="rank-status" id="rankStatusText"></div>
         <div class="rank-grid">
-          <div class="r-box"><div class="val" id="valRank">--</div><div class="lbl">आपकी रैंक (Rank)</div></div>
-          <div class="r-box"><div class="val" id="valTotal" style="color:var(--indigo-dark);">--</div><div class="lbl">कुल बच्चों ने दिया</div></div>
-          <div class="r-box"><div class="val" id="valTop" style="color:#16a34a;">--</div><div class="lbl">शीर्ष स्कोर (Top Score)</div></div>
+          <div class="r-box"><div class="val" id="valRank">--</div><div class="lbl" id="lblRank">आपकी रैंक (Rank)</div></div>
+          <div class="r-box"><div class="val" id="valTotal" style="color:var(--indigo-dark);">--</div><div class="lbl" id="lblTotalP">कुल बच्चों ने दिया</div></div>
+          <div class="r-box"><div class="val" id="valTop" style="color:#16a34a;">--</div><div class="lbl" id="lblTopScore">शीर्ष स्कोर (Top Score)</div></div>
         </div>
         <div class="lb-wrap" id="lbWrap">
-          <div style="font-size:13px;font-weight:700;color:var(--indigo-dark);margin-bottom:6px;">टॉप 10 अभ्यर्थियों की सूची (Leaderboard):</div>
+          <div id="lbHeading" style="font-size:13px;font-weight:700;color:var(--indigo-dark);margin-bottom:6px;">टॉप 10 अभ्यर्थियों की सूची (Leaderboard):</div>
           <table class="lb-table">
             <thead>
-              <tr><th>रैंक</th><th>अभ्यर्थी का नाम</th><th>सही उत्तर</th><th>प्राप्तांक</th></tr>
+              <tr>
+                <th id="lbRank">रैंक</th>
+                <th id="lbName">अभ्यर्थी का नाम</th>
+                <th id="lbCorr">सही उत्तर</th>
+                <th id="lbScore">प्राप्तांक</th>
+              </tr>
             </thead>
             <tbody id="lbBody"></tbody>
           </table>
         </div>
       </div>
 
-      <h3 style="margin-bottom:10px;color:#1e293b;">विस्तृत उत्तर कुंजी एवं व्याख्या:</h3>
+      <h3 id="revHeading" style="margin-bottom:10px;color:#1e293b;">विस्तृत उत्तर कुंजी एवं व्याख्या:</h3>
       <div class="filter-bar" id="filterBar">
-        <button class="filter-btn active-filter" onclick="filterReview('all',this)">सभी प्रश्न (100)</button>
-        <button class="filter-btn" onclick="filterReview('correct',this)">केवल सही ✅</button>
-        <button class="filter-btn" onclick="filterReview('wrong',this)">केवल गलत ❌</button>
-        <button class="filter-btn" onclick="filterReview('skip',this)">छोड़े गए ⚪</button>
+        <button class="filter-btn active-filter" id="fAll" onclick="filterReview('all',this)">सभी प्रश्न (100)</button>
+        <button class="filter-btn" id="fCorrect" onclick="filterReview('correct',this)">केवल सही ✅</button>
+        <button class="filter-btn" id="fWrong" onclick="filterReview('wrong',this)">केवल गलत ❌</button>
+        <button class="filter-btn" id="fSkip" onclick="filterReview('skip',this)">छोड़े गए ⚪</button>
       </div>
-      <div id="reviewList"></div>
+      <div id="reviewList" class="notranslate" translate="no"></div>
     </div>
   </div>
 
   <script>
     const rankApiUrl = "https://script.google.com/macros/s/AKfycbwRUmSKM9-qzI0b_b0TgLyJR57kxB7eNCjbDOTo1bjfPVzVB2exJKx_KAdDUfsSidpl/exec";
     const totalExamSeconds = 7200;
+
+    const I18N = {
+      hi: {
+        docTitle: "Hindi Exam Sathi - UGC NET हिंदी (दिसंबर 2024) CBT मॉक टेस्ट",
+        brandTitle: "Hindi Exam Sathi — UGC NET हिंदी (दिसंबर 2024) CBT मॉक टेस्ट",
+        brandSub: "असली कंप्यूटर आधारित परीक्षा (NTA CBT) | 100 प्रश्न | 200 अंक | 2 घंटे",
+        backHome: "← मुख्य पोर्टल",
+        lblNameShort: "नाम:",
+        lblRollShort: "रोल नंबर:",
+        guideHide: "गाइड छिपाएँ",
+        guideShow: "गाइड दिखाएँ",
+        guidePrefix: "💡 CBT गाइड:",
+        guideLogin: "परीक्षा केंद्र के कंप्यूटर पर सबसे पहले यही लॉगिन स्क्रीन दिखती है। अभ्यास शुरू करने के लिए अपना नाम और कोई भी रोल नंबर डालकर <b>लॉगिन करें</b> दबाएँ।",
+        guideInst: "लॉगिन सफल! अब पाँचों रंगों का मतलब समझें, नीचे बॉक्स पर टिक (✓) करें और हरा बटन <b>परीक्षा शुरू करें</b> दबाएँ।",
+        guideStart: "परीक्षा शुरू हो गई है (100 प्रश्न | 2 घंटे)! विकल्प चुनकर उत्तर पक्का करने के लिए <b>सेव व आगे बढ़ें</b> ज़रूर दबाएँ।",
+        guideUnsaved: "ध्यान दें! आपने पिछले प्रश्न में विकल्प चुना था, लेकिन <b>सेव व आगे बढ़ें</b> नहीं दबाया—इसलिए वह उत्तर सेव नहीं हुआ।",
+        guideSelected: "आपने विकल्प <b>{opt}</b> चुना है। उत्तर पक्का करने के लिए हरा बटन <b>सेव व आगे बढ़ें</b> दबाएँ।",
+        guideSaved: "शाबाश! प्रश्न {n} का उत्तर सेव हो गया है और पैलेट में इसका नंबर <b>हरा</b> हो गया है।",
+        guideNoAnsNext: "आपने प्रश्न {n} में कोई विकल्प नहीं चुना, इसलिए वह <b>लाल</b> हो गया है।",
+        guideCleared: "प्रश्न {n} का चुना हुआ विकल्प हटा (Clear) दिया गया है।",
+        guideNeedOptReview: "<b>सेव व समीक्षा</b> के लिए पहले कोई एक विकल्प चुनें।",
+        guideSaveMark: "प्रश्न {n} सेव होकर <b>बैंगनी + हरे डॉट</b> से चिह्नित हो गया है। NTA में इसके अंक जुड़ेंगे।",
+        guideMarkOnly: "प्रश्न {n} बाद में देखने के लिए <b>बैंगनी</b> हो गया है। इसमें कोई उत्तर सेव नहीं है।",
+        guideFirstQ: "आप पहले प्रश्न (प्रश्न 1) पर ही हैं।",
+        guideLastQ: "आप अंतिम प्रश्न ({n}) पर हैं। जाँच करके <b>पेपर जमा करें</b> दबाएँ।",
+        guideJump: "आप सीधे <b>प्रश्न संख्या {n}</b> पर आ गए हैं।",
+        guideResult: "बधाई हो! आपका रिज़ल्ट, कुल प्रतिभागी, रैंक और टॉप 10 लीडरबोर्ड नीचे दिखाई दे रहे हैं।",
+        guideRetake: "दोबारा अभ्यास के लिए निर्देश बॉक्स पर टिक (✓) करके परीक्षा शुरू करें।",
+        sysBadge: "UGC NET हिंदी (Code: 20)",
+        liveCount: "📊 अब तक {n} अभ्यर्थी यह मॉक टेस्ट दे चुके हैं!",
+        loginErr: "कृपया अपना नाम और रोल नंबर दर्ज करें।",
+        lblInpName: "अभ्यर्थी का नाम",
+        phName: "उदाहरण: प्रवेश कुमार",
+        lblInpRoll: "रोल नंबर (अभ्यास हेतु कोई भी नंबर डालें)",
+        phRoll: "उदाहरण: UP20260001",
+        lblInpPass: "पासवर्ड / जन्मतिथि (DDMMYYYY)",
+        btnSignIn: "लॉगिन करें (Sign In)",
+        demoNote: "<strong>असली परीक्षा के लिए टिप:</strong> परीक्षा हॉल में आपका Roll Number पहले से स्क्रीन पर दिखता है और Password आपकी जन्मतिथि (DDMMYYYY) होती है।",
+        instHeading: "सामान्य निर्देश (कृपया ध्यान से पढ़ें)",
+        instLi1: "इस मॉक टेस्ट में कुल <strong>{q}</strong> प्रश्न (UGC NET हिंदी — दिसंबर 2024 पेपर पर आधारित) हैं और कुल समय <strong>2 घंटे (120 मिनट)</strong> है।",
+        instLi2: "प्रत्येक सही उत्तर के लिए <strong>+2 अंक</strong> मिलेंगे (कुल अंक: <strong>{m}</strong>)। UGC NET परीक्षा में <strong>कोई निगेटिव मार्किंग नहीं</strong> होती है।",
+        instLi3: "पेपर सबमिट करते ही आपको कुल कितने बच्चों ने टेस्ट दिया है, उनमें <strong>आपकी रैंक</strong>, कितने सही/गलत हुए और <strong>टॉप 10 लीडरबोर्ड</strong> दिखाई देगा।",
+        instLi4: "स्क्रीन पर <strong>प्रश्न पैलेट</strong> में हर प्रश्न का रंग उसकी वर्तमान स्थिति बताएगा:",
+        leg0: "<strong>देखा नहीं (सफ़ेद):</strong> आप अभी इस प्रश्न पर नहीं गए हैं।",
+        leg1: "<strong>उत्तर नहीं दिया (लाल):</strong> आपने प्रश्न देखा है, लेकिन उत्तर सेव नहीं किया है।",
+        leg2: "<strong>उत्तर दिया (हरा):</strong> आपने उत्तर चुनकर <b>सेव व आगे बढ़ें</b> दबा दिया है। (इसके अंक जुड़ेंगे)",
+        leg3: "<strong>समीक्षा हेतु (बैंगनी):</strong> उत्तर नहीं दिया है, बस बाद में देखने के लिए चिह्नित किया है। (अंक नहीं जुड़ेंगे)",
+        leg4: "<strong>उत्तर दिया व समीक्षा हेतु (बैंगनी + हरा डॉट):</strong> उत्तर दिया है और रिव्यू के लिए चिह्नित किया है। <b>NTA में इसका मूल्यांकन होता है।</b>",
+        declareTxt: "मैंने सभी निर्देशों को ध्यानपूर्वक पढ़ और समझ लिया है। मैं समझता/समझती हूँ कि कंप्यूटर पर उत्तर पक्का करने के लिए <strong>सेव व आगे बढ़ें</strong> दबाना आवश्यक है।",
+        btnStartExam: "मैं शुरू करने के लिए तैयार हूँ (परीक्षा शुरू करें)",
+        paperTag: "UGC NET हिंदी (Code: 20) — दिसंबर 2024",
+        timerLabel: "शेष समय:",
+        qHeading: "प्रश्न संख्या {i} / {t}",
+        marksInfo: "सही: <span>+2</span> | गलत: <strong>0</strong>",
+        btnSaveNext: "सेव व आगे बढ़ें",
+        btnClear: "उत्तर हटाएँ",
+        btnSaveReview: "सेव व समीक्षा",
+        btnMarkReview: "समीक्षा व आगे",
+        btnPrev: "◀ पिछला",
+        btnNext: "अगला ▶",
+        sum0: "देखा नहीं",
+        sum1: "अनुत्तरित",
+        sum2: "उत्तर दिया",
+        sum3: "समीक्षा",
+        sum4: "उत्तर+समीक्षा (मूल्यांकन होगा)",
+        paletteTitle: "प्रश्न पैलेट (सीधे किसी प्रश्न पर जाएँ)",
+        btnSubmitExam: "पेपर जमा करें (Submit Test)",
+        modalTitle: "परीक्षा सारांश (पेपर जमा करने से पहले जाँच लें)",
+        modalSub: "असली NTA परीक्षा में भी पेपर सबमिट करने से पहले यही तालिका दिखाई देती है:",
+        thTotal: "कुल",
+        thAns: "उत्तर दिए",
+        thNotAns: "नहीं दिए",
+        thMark: "रिव्यू",
+        thAnsMark: "उत्तर+रिव्यू",
+        thNotVis: "नहीं देखे",
+        modalConfirmQ: "क्या आप वाकई परीक्षा समाप्त करके अपनी रैंक और रिज़ल्ट देखना चाहते हैं?",
+        modalCancel: "नहीं, वापस पेपर पर जाएँ",
+        modalSubmit: "हाँ, पेपर जमा करें",
+        resTitle: "मॉक टेस्ट परिणाम — Hindi Exam Sathi",
+        resCandidate: "अभ्यर्थी: {n} | रोल नंबर: {r}",
+        btnRetake: "🔄 दोबारा मॉक टेस्ट दें",
+        autoSubmit: "⏰ 2 घंटे का समय समाप्त हो गया था, इसलिए आपका पेपर स्वतः जमा (Auto-Submit) हो गया है।",
+        lblScore: "प्राप्तांक (Score)",
+        lblCorrect: "सही उत्तर",
+        lblWrong: "गलत उत्तर",
+        lblSkip: "छोड़े गए प्रश्न",
+        rankTitle: "🏆 लाइव रैंक एवं कुल प्रतिभागी",
+        rankLoading: "आपकी रैंक और कुल बच्चों की संख्या गिनी जा रही है...",
+        rankSubmitting: "आपका स्कोर सेव करके सभी छात्रों में रैंक निकाली जा रही है...",
+        rankSuccess: "✅ अब तक कुल {t} अभ्यर्थियों ने यह टेस्ट दिया है — जिनमें आपकी रैंक #{r} है।",
+        rankNoApi: "सभी छात्रों की लाइव रैंक के लिए Google Sheet लिंक अभी जोड़ा जाना बाकी है।",
+        rankBadResp: "लाइव रैंक सर्वर से जवाब नहीं मिला।",
+        rankNetErr: "इंटरनेट या सर्वर कनेक्शन के कारण लाइव रैंक लोड नहीं हो सकी।",
+        rankLocalNote: " (अभी केवल इस फ़ोन/ब्राउज़र के प्रयास दिख रहे हैं)",
+        attemptsUnit: " प्रयास",
+        studentsUnit: " छात्र",
+        lblRank: "आपकी रैंक (Rank)",
+        lblTotalP: "कुल बच्चों ने दिया",
+        lblTopScore: "शीर्ष स्कोर (Top Score)",
+        lbHeading: "टॉप 10 अभ्यर्थियों की सूची (Leaderboard):",
+        lbRank: "रैंक",
+        lbName: "अभ्यर्थी का नाम",
+        lbCorr: "सही उत्तर",
+        lbScore: "प्राप्तांक",
+        revHeading: "विस्तृत उत्तर कुंजी एवं व्याख्या:",
+        fAll: "सभी प्रश्न ({n})",
+        fCorrect: "केवल सही ✅",
+        fWrong: "केवल गलत ❌",
+        fSkip: "छोड़े गए ⚪",
+        revQ: "प्रश्न {n}:",
+        revYourAns: "आपका उत्तर:",
+        revCorrAns: "सही उत्तर:",
+        revExp: "व्याख्या:",
+        revNoAns: "उत्तर नहीं दिया गया",
+        orWord: " या "
+      },
+      en: {
+        docTitle: "Hindi Exam Sathi - UGC NET Hindi (Dec 2024) CBT Mock Test",
+        brandTitle: "Hindi Exam Sathi — UGC NET Hindi (December 2024) CBT Mock Test",
+        brandSub: "Real Computer Based Test (NTA CBT) | 100 Questions | 200 Marks | 2 Hours",
+        backHome: "← Main Portal",
+        lblNameShort: "Name:",
+        lblRollShort: "Roll No:",
+        guideHide: "Hide Guide",
+        guideShow: "Show Guide",
+        guidePrefix: "💡 CBT Guide:",
+        guideLogin: "This login screen appears first at the exam center computer. Enter your name and any roll number, then click <b>Sign In</b> to start practicing.",
+        guideInst: "Login successful! Review all 5 palette colors below, tick the declaration box (✓), and click the green <b>I am ready to begin</b> button.",
+        guideStart: "Test started (100 questions | 2 hours)! Always click <b>Save &amp; Next</b> to confirm your chosen answer.",
+        guideUnsaved: "Notice! You picked an option on the previous question, but did not click <b>Save &amp; Next</b>—so that answer was not saved.",
+        guideSelected: "You selected option <b>{opt}</b>. Click the green <b>Save &amp; Next</b> button to confirm your answer.",
+        guideSaved: "Saved! Answer for question {n} is confirmed and its number is now <b>green</b> in the palette.",
+        guideNoAnsNext: "You did not select an option for question {n}, so it turned <b>red</b>.",
+        guideCleared: "The selected response for question {n} has been cleared.",
+        guideNeedOptReview: "Please select an option first to use <b>Save &amp; Mark for Review</b>.",
+        guideSaveMark: "Question {n} is saved and marked (<b>purple + green dot</b>). It will be evaluated in NTA.",
+        guideMarkOnly: "Question {n} is marked <b>purple</b> for review. No answer is saved.",
+        guideFirstQ: "You are already on the first question (Q1).",
+        guideLastQ: "You are on the last question ({n}). Check your answers and click <b>Submit Test</b>.",
+        guideJump: "You jumped directly to <b>Question {n}</b>.",
+        guideResult: "Completed! Your score, total participants, rank, and Top 10 leaderboard are shown below.",
+        guideRetake: "To practice again, tick the declaration box (✓) and start the test.",
+        sysBadge: "UGC NET Hindi (Code: 20)",
+        liveCount: "📊 {n} candidates have taken this mock test so far!",
+        loginErr: "Please enter your name and roll number.",
+        lblInpName: "Candidate Name",
+        phName: "Example: Pravesh Kumar",
+        lblInpRoll: "Roll Number (enter any number for practice)",
+        phRoll: "Example: UP20260001",
+        lblInpPass: "Password / Date of Birth (DDMMYYYY)",
+        btnSignIn: "Sign In",
+        demoNote: "<strong>Real Exam Tip:</strong> At the exam hall, your Roll Number is pre-filled on screen and your Password is your Date of Birth (DDMMYYYY).",
+        instHeading: "General Instructions (Please read carefully)",
+        instLi1: "This mock test contains <strong>{q}</strong> questions (based on UGC NET Hindi — December 2024 paper) and the total duration is <strong>2 hours (120 minutes)</strong>.",
+        instLi2: "Each correct answer awards <strong>+2 marks</strong> (Total marks: <strong>{m}</strong>). There is <strong>no negative marking</strong> in UGC NET.",
+        instLi3: "After submitting, you will immediately see total participants, <strong>your live rank</strong>, correct/wrong counts, and the <strong>Top 10 leaderboard</strong>.",
+        instLi4: "In the <strong>Question Palette</strong>, each question color shows its current status:",
+        leg0: "<strong>Not Visited (White):</strong> You have not visited this question yet.",
+        leg1: "<strong>Not Answered (Red):</strong> You viewed the question but did not save an answer.",
+        leg2: "<strong>Answered (Green):</strong> You selected an option and clicked <b>Save &amp; Next</b>. (Evaluated)",
+        leg3: "<strong>Marked for Review (Purple):</strong> Not answered; only marked to revisit later. (Not evaluated)",
+        leg4: "<strong>Answered &amp; Marked for Review (Purple + Green dot):</strong> Answered and marked for review. <b>Evaluated by NTA.</b>",
+        declareTxt: "I have read and understood all instructions carefully. I understand that clicking <strong>Save &amp; Next</strong> is required to confirm each answer.",
+        btnStartExam: "I am ready to begin",
+        paperTag: "UGC NET Hindi (Code: 20) — December 2024",
+        timerLabel: "Time Left:",
+        qHeading: "Question {i} / {t}",
+        marksInfo: "Correct: <span>+2</span> | Wrong: <strong>0</strong>",
+        btnSaveNext: "Save & Next",
+        btnClear: "Clear Response",
+        btnSaveReview: "Save & Mark for Review",
+        btnMarkReview: "Mark for Review & Next",
+        btnPrev: "◀ Back",
+        btnNext: "Next ▶",
+        sum0: "Not Visited",
+        sum1: "Not Answered",
+        sum2: "Answered",
+        sum3: "Marked",
+        sum4: "Answered & Marked (Evaluated)",
+        paletteTitle: "Question Palette (Jump to any question)",
+        btnSubmitExam: "Submit Test",
+        modalTitle: "Exam Summary (Check before submitting)",
+        modalSub: "This same summary table appears in the real NTA exam before final submission:",
+        thTotal: "Total",
+        thAns: "Answered",
+        thNotAns: "Not Ans",
+        thMark: "Marked",
+        thAnsMark: "Ans+Mark",
+        thNotVis: "Not Vis",
+        modalConfirmQ: "Are you sure you want to submit the test and view your rank & result?",
+        modalCancel: "No, Go Back",
+        modalSubmit: "Yes, Submit Test",
+        resTitle: "Mock Test Result — Hindi Exam Sathi",
+        resCandidate: "Candidate: {n} | Roll No: {r}",
+        btnRetake: "🔄 Retake Mock Test",
+        autoSubmit: "⏰ The 2-hour time limit expired, so your test was auto-submitted.",
+        lblScore: "Score",
+        lblCorrect: "Correct",
+        lblWrong: "Wrong",
+        lblSkip: "Skipped",
+        rankTitle: "🏆 Live Rank & Total Participants",
+        rankLoading: "Calculating your rank and total participants...",
+        rankSubmitting: "Saving your score and calculating live rank...",
+        rankSuccess: "✅ {t} candidates have taken this test so far — your rank is #{r}.",
+        rankNoApi: "Google Sheet link for live rank is not connected yet.",
+        rankBadResp: "Could not get a valid response from the live rank server.",
+        rankNetErr: "Could not load live rank due to a network or server issue.",
+        rankLocalNote: " (Showing attempts from this device only)",
+        attemptsUnit: " attempts",
+        studentsUnit: " students",
+        lblRank: "Your Rank",
+        lblTotalP: "Total Participants",
+        lblTopScore: "Top Score",
+        lbHeading: "Top 10 Candidates (Leaderboard):",
+        lbRank: "Rank",
+        lbName: "Candidate Name",
+        lbCorr: "Correct",
+        lbScore: "Score",
+        revHeading: "Detailed Answer Key & Explanation:",
+        fAll: "All ({n})",
+        fCorrect: "Correct Only ✅",
+        fWrong: "Wrong Only ❌",
+        fSkip: "Skipped ⚪",
+        revQ: "Question {n}:",
+        revYourAns: "Your Answer:",
+        revCorrAns: "Correct Answer:",
+        revExp: "Explanation:",
+        revNoAns: "Not answered",
+        orWord: " or "
+      }
+    };
 
     const PASSAGES = {
       1: "दिए गए अनुच्छेद को पढ़कर प्रश्न का उत्तर दीजिए:\nहजारों वर्षों में एक ही भू-भाग में, एक जैसी जलवायु में रहने के कारण भारतीय समाज के सभी लोगों में रूप-रंग, वेशभूषा, जीवन दृष्टि, आचार विचार में इतनी समानताएँ आ गई हैं कि नस्लों की अलग-अलग पहचान करना मुश्किल है। जनविज्ञान रंग के आधार पर संसार में तीन तरह की नस्लों को मानता है। पहली नस्ल गोरे लोगों की यानी जिसे काकेशियन कहा गया। दूसरी नस्ल पीले रंग वालों की जिन्हें मंगोल समाज के रूप में देखा गया। तीसरी नस्ल काले रंग की जिन्हें इथोपिया से जोड़ा गया। भारतीय समाज में आर्य, द्रविड़, आदिवासी और मंगोल जातियों का प्रभाव देखा जा सकता है। भाषा के आधार पर मंगोल जाति के लोगों की भाषा पर आर्य भाषा का प्रभाव होते हुए भी वे तिब्बती चीनी परिवार से संबद्ध हैं। द्रविड़ परिवार की भाषाएँ तमिल, मलयालम, कन्नड़ व तेलुगु हैं। भारत से बाहर आर्य भाषाएँ हिन्द-जर्मन भाषा समूह से जुड़ी हैं।",
@@ -458,6 +703,12 @@
       {p:2,q:"नौकायन से जुड़ी पत्रिका किसके लिए सहायक है?",o:["अच्छी और बुरी नाव में अन्तर समझने के लिए","नाव न चलाने की इच्छा रखने वाले की","सफल नाविक बनने के लिए","नाव पर यात्रा के नियम सीखने के लिए"],a:2,e:"अनुच्छेद के अनुसार नौकायन से जुड़ी पत्रिका सफल नाविक बनने के लिए प्रेरणा देती है।"}
     ];
 
+    let curLang = "hi";
+    try {
+      const savedLang = localStorage.getItem("hes_lang");
+      if (savedLang === "en" || savedLang === "hi") curLang = savedLang;
+    } catch (e) {}
+
     let studentName = "";
     let studentRoll = "";
     let currentIdx = 0;
@@ -468,9 +719,137 @@
     let timerInterval = null;
     let guideHidden = false;
     let submittedFlag = false;
+    let lastGuideKey = "guideLogin";
+    let lastGuideVars = {};
+    let lastTotalCount = null;
+    let lastAutoSubmitted = false;
+    let lastRankState = { type: "loading" };
+    let lastActiveFilter = "all";
 
-    document.getElementById("instTotalQ").textContent = Q.length;
-    document.getElementById("instTotalM").textContent = Q.length + Q.length;
+    function t(key, vars) {
+      let str = (I18N[curLang] && I18N[curLang][key]) || I18N.hi[key] || key;
+      if (vars) {
+        Object.keys(vars).forEach(function(k) {
+          str = str.replace("{" + k + "}", vars[k]);
+        });
+      }
+      return str;
+    }
+
+    function setGuideKey(key, vars) {
+      lastGuideKey = key;
+      lastGuideVars = vars || {};
+      document.getElementById("guideText").innerHTML =
+        "<strong>" + t("guidePrefix") + "</strong> " + t(key, vars);
+    }
+
+    function setLanguage(lang) {
+      curLang = (lang === "en") ? "en" : "hi";
+      try { localStorage.setItem("hes_lang", curLang); } catch (e) {}
+      applyLanguage();
+    }
+
+    function applyLanguage() {
+      document.documentElement.lang = curLang;
+      document.title = t("docTitle");
+      document.getElementById("btnLangHi").classList.toggle("active", curLang === "hi");
+      document.getElementById("btnLangEn").classList.toggle("active", curLang === "en");
+
+      document.getElementById("brandTitle").textContent = t("brandTitle");
+      document.getElementById("brandSub").textContent = t("brandSub");
+      document.getElementById("headerBackBtn").textContent = t("backHome");
+      document.getElementById("lblDispName").textContent = t("lblNameShort");
+      document.getElementById("lblDispRoll").textContent = t("lblRollShort");
+      document.getElementById("toggleGuideBtn").textContent = guideHidden ? t("guideShow") : t("guideHide");
+      setGuideKey(lastGuideKey, lastGuideVars);
+
+      document.getElementById("sysBadge").textContent = t("sysBadge");
+      if (lastTotalCount !== null && lastTotalCount > 0) {
+        const b = document.getElementById("liveCountBadge");
+        b.textContent = t("liveCount", { n: lastTotalCount });
+        b.style.display = "block";
+      }
+      document.getElementById("loginErr").textContent = t("loginErr");
+      document.getElementById("lblInpName").textContent = t("lblInpName");
+      document.getElementById("inpName").placeholder = t("phName");
+      document.getElementById("lblInpRoll").textContent = t("lblInpRoll");
+      document.getElementById("inpRoll").placeholder = t("phRoll");
+      document.getElementById("lblInpPass").textContent = t("lblInpPass");
+      document.getElementById("btnSignIn").textContent = t("btnSignIn");
+      document.getElementById("demoNote").innerHTML = t("demoNote");
+
+      document.getElementById("instHeading").textContent = t("instHeading");
+      document.getElementById("instLi1").innerHTML = t("instLi1", { q: Q.length });
+      document.getElementById("instLi2").innerHTML = t("instLi2", { m: Q.length + Q.length });
+      document.getElementById("instLi3").innerHTML = t("instLi3");
+      document.getElementById("instLi4").innerHTML = t("instLi4");
+      for (let i = 0; i < 5; i++) {
+        document.getElementById("leg" + i).innerHTML = t("leg" + i);
+      }
+      document.getElementById("declareTxt").innerHTML = t("declareTxt");
+      document.getElementById("btnStartExam").textContent = t("btnStartExam");
+
+      document.getElementById("paperTag").textContent = t("paperTag");
+      document.getElementById("timerLabel").textContent = t("timerLabel");
+      document.getElementById("qHeading").textContent = t("qHeading", { i: currentIdx + 1, t: Q.length });
+      document.getElementById("marksInfo").innerHTML = t("marksInfo");
+      document.getElementById("btnSaveNext").textContent = t("btnSaveNext");
+      document.getElementById("btnClear").textContent = t("btnClear");
+      document.getElementById("btnSaveReview").textContent = t("btnSaveReview");
+      document.getElementById("btnMarkReview").textContent = t("btnMarkReview");
+      document.getElementById("btnPrev").textContent = t("btnPrev");
+      document.getElementById("btnNext").textContent = t("btnNext");
+      for (let i = 0; i < 5; i++) {
+        document.getElementById("sumLbl" + i).textContent = t("sum" + i);
+      }
+      document.getElementById("paletteTitle").textContent = t("paletteTitle");
+      document.getElementById("btnSubmitExam").textContent = t("btnSubmitExam");
+
+      document.getElementById("modalTitle").textContent = t("modalTitle");
+      document.getElementById("modalSub").textContent = t("modalSub");
+      document.getElementById("thTotal").textContent = t("thTotal");
+      document.getElementById("thAns").textContent = t("thAns");
+      document.getElementById("thNotAns").textContent = t("thNotAns");
+      document.getElementById("thMark").textContent = t("thMark");
+      document.getElementById("thAnsMark").textContent = t("thAnsMark");
+      document.getElementById("thNotVis").textContent = t("thNotVis");
+      document.getElementById("modalConfirmQ").textContent = t("modalConfirmQ");
+      document.getElementById("modalCancelBtn").textContent = t("modalCancel");
+      document.getElementById("modalSubmitBtn").textContent = t("modalSubmit");
+
+      document.getElementById("resTitle").textContent = t("resTitle");
+      document.getElementById("resCandidateInfo").textContent = t("resCandidate", { n: studentName, r: studentRoll });
+      document.getElementById("resBackBtn").textContent = t("backHome");
+      document.getElementById("btnRetake").textContent = t("btnRetake");
+      document.getElementById("autoSubmitBanner").textContent = t("autoSubmit");
+      document.getElementById("autoSubmitBanner").style.display = lastAutoSubmitted ? "block" : "none";
+      document.getElementById("lblScore").textContent = t("lblScore");
+      document.getElementById("lblCorrect").textContent = t("lblCorrect");
+      document.getElementById("lblWrong").textContent = t("lblWrong");
+      document.getElementById("lblSkip").textContent = t("lblSkip");
+      document.getElementById("rankTitle").textContent = t("rankTitle");
+      document.getElementById("lblRank").textContent = t("lblRank");
+      document.getElementById("lblTotalP").textContent = t("lblTotalP");
+      document.getElementById("lblTopScore").textContent = t("lblTopScore");
+      document.getElementById("lbHeading").textContent = t("lbHeading");
+      document.getElementById("lbRank").textContent = t("lbRank");
+      document.getElementById("lbName").textContent = t("lbName");
+      document.getElementById("lbCorr").textContent = t("lbCorr");
+      document.getElementById("lbScore").textContent = t("lbScore");
+      document.getElementById("revHeading").textContent = t("revHeading");
+      document.getElementById("fAll").textContent = t("fAll", { n: Q.length });
+      document.getElementById("fCorrect").textContent = t("fCorrect");
+      document.getElementById("fWrong").textContent = t("fWrong");
+      document.getElementById("fSkip").textContent = t("fSkip");
+
+      renderRankState();
+      if (submittedFlag) {
+        renderReviewList();
+        const activeBtnId = lastActiveFilter === "correct" ? "fCorrect"
+          : (lastActiveFilter === "wrong" ? "fWrong" : (lastActiveFilter === "skip" ? "fSkip" : "fAll"));
+        filterReview(lastActiveFilter, document.getElementById(activeBtnId));
+      }
+    }
 
     function loadLiveCountOnStart() {
       const api = rankApiUrl.trim();
@@ -480,14 +859,14 @@
         .then(function(r) { return r.json(); })
         .then(function(d) {
           if (d && d.ok && typeof d.total === "number" && d.total > 0) {
+            lastTotalCount = d.total;
             const b = document.getElementById("liveCountBadge");
-            b.textContent = "📊 अब तक " + d.total + " अभ्यर्थी यह मॉक टेस्ट दे चुके हैं!";
+            b.textContent = t("liveCount", { n: d.total });
             b.style.display = "block";
           }
         })
         .catch(function() {});
     }
-    loadLiveCountOnStart();
 
     function isCorrect(u, a) {
       if (Array.isArray(a)) { return a.indexOf(u) !== -1; }
@@ -495,17 +874,14 @@
     }
     function getCorrectText(qObj, optLetters) {
       if (Array.isArray(qObj.a)) {
-        return qObj.a.map(function(x) { return optLetters[x] + " " + qObj.o[x]; }).join(" या ");
+        return qObj.a.map(function(x) { return optLetters[x] + " " + qObj.o[x]; }).join(t("orWord"));
       }
       return optLetters[qObj.a] + " " + qObj.o[qObj.a];
-    }
-    function setGuide(htmlMsg) {
-      document.getElementById("guideText").innerHTML = "<strong>💡 CBT गाइड:</strong> " + htmlMsg;
     }
     function toggleGuide() {
       guideHidden = !guideHidden;
       document.getElementById("guideText").style.display = guideHidden ? "none" : "block";
-      document.getElementById("toggleGuideBtn").textContent = guideHidden ? "गाइड दिखाएँ" : "गाइड छिपाएँ";
+      document.getElementById("toggleGuideBtn").textContent = guideHidden ? t("guideShow") : t("guideHide");
     }
     function showScreen(id) {
       document.querySelectorAll(".screen").forEach(function(s) { s.classList.remove("active"); });
@@ -525,7 +901,7 @@
       document.getElementById("avatarInitial").textContent = studentName.charAt(0).toUpperCase();
       document.getElementById("headerCandidate").style.display = "flex";
       showScreen("screenInstructions");
-      setGuide("लॉगिन सफल! अब पाँचों रंगों का मतलब समझें, नीचे बॉक्स पर टिक (✓) करें और हरा बटन <b>परीक्षा शुरू करें</b> दबाएँ।");
+      setGuideKey("guideInst");
     }
     function toggleStartBtn() {
       document.getElementById("btnStartExam").disabled = !document.getElementById("chkDeclare").checked;
@@ -537,6 +913,7 @@
       tempChoice = null;
       remainingSec = totalExamSeconds;
       submittedFlag = false;
+      lastAutoSubmitted = false;
       document.getElementById("timerBox").classList.remove("danger");
       document.getElementById("autoSubmitBanner").style.display = "none";
     }
@@ -545,7 +922,7 @@
       showScreen("screenExam");
       loadQuestion(0, true);
       startTimer();
-      setGuide("परीक्षा शुरू हो गई है (100 प्रश्न | 2 घंटे)! विकल्प चुनकर उत्तर पक्का करने के लिए <b>Save &amp; Next</b> ज़रूर दबाएँ।");
+      setGuideKey("guideStart");
     }
     function startTimer() {
       clearInterval(timerInterval);
@@ -569,13 +946,13 @@
     }
     function loadQuestion(idx, skipUnsavedCheck) {
       if (!skipUnsavedCheck && tempChoice !== null && savedAnswers[currentIdx] !== tempChoice) {
-        setGuide("ध्यान दें! आपने पिछले प्रश्न में विकल्प चुना था, लेकिन <b>Save &amp; Next</b> नहीं दबाया—इसलिए वह उत्तर सेव नहीं हुआ।");
+        setGuideKey("guideUnsaved");
       }
       currentIdx = idx;
       if (statuses[idx] === 0) { statuses[idx] = 1; }
       tempChoice = savedAnswers[idx];
       const qObj = Q[idx];
-      document.getElementById("qHeading").textContent = "प्रश्न संख्या " + (idx + 1) + " / " + Q.length;
+      document.getElementById("qHeading").textContent = t("qHeading", { i: idx + 1, t: Q.length });
       const pBox = document.getElementById("passageBox");
       if (qObj.p && PASSAGES[qObj.p]) {
         pBox.textContent = PASSAGES[qObj.p];
@@ -610,18 +987,18 @@
         el.classList.toggle("selected", i === optIdx);
       });
       const letters = ["(A)", "(B)", "(C)", "(D)"];
-      setGuide("आपने विकल्प <b>" + letters[optIdx] + "</b> चुना है। उत्तर पक्का करने के लिए हरा बटन <b>Save &amp; Next</b> दबाएँ।");
+      setGuideKey("guideSelected", { opt: letters[optIdx] });
     }
     function actionSaveNext() {
       const nextIdx = (currentIdx + 1) % Q.length;
       if (tempChoice !== null) {
         savedAnswers[currentIdx] = tempChoice;
         statuses[currentIdx] = 2;
-        setGuide("शाबाश! प्रश्न " + (currentIdx + 1) + " का उत्तर सेव हो गया है और दाईं तरफ इसका नंबर <b>हरा</b> हो गया है।");
+        setGuideKey("guideSaved", { n: currentIdx + 1 });
       } else {
         savedAnswers[currentIdx] = null;
         statuses[currentIdx] = 1;
-        setGuide("आपने प्रश्न " + (currentIdx + 1) + " में कोई विकल्प नहीं चुना, इसलिए वह <b>लाल</b> हो गया है।");
+        setGuideKey("guideNoAnsNext", { n: currentIdx + 1 });
       }
       loadQuestion(nextIdx, true);
     }
@@ -632,17 +1009,17 @@
       document.querySelectorAll('input[name="qOption"]').forEach(function(r) { r.checked = false; });
       document.querySelectorAll("#optionsContainer .opt-label").forEach(function(el) { el.classList.remove("selected"); });
       renderPalette();
-      setGuide("प्रश्न " + (currentIdx + 1) + " का चुना हुआ विकल्प हटा (Clear) दिया गया है।");
+      setGuideKey("guideCleared", { n: currentIdx + 1 });
     }
     function actionSaveMarkReview() {
       if (tempChoice === null) {
-        setGuide("<b>Save &amp; Mark for Review</b> के लिए पहले कोई एक विकल्प चुनें।");
+        setGuideKey("guideNeedOptReview");
         return;
       }
       savedAnswers[currentIdx] = tempChoice;
       statuses[currentIdx] = 4;
       const nextIdx = (currentIdx + 1) % Q.length;
-      setGuide("प्रश्न " + (currentIdx + 1) + " सेव होकर <b>बैंगनी + हरे डॉट</b> से चिह्नित हो गया है। NTA में इसके अंक जुड़ेंगे।");
+      setGuideKey("guideSaveMark", { n: currentIdx + 1 });
       loadQuestion(nextIdx, true);
     }
     function actionMarkReviewNext() {
@@ -650,16 +1027,16 @@
       tempChoice = null;
       statuses[currentIdx] = 3;
       const nextIdx = (currentIdx + 1) % Q.length;
-      setGuide("प्रश्न " + (currentIdx + 1) + " बाद में देखने के लिए <b>बैंगनी</b> हो गया है। इसमें कोई उत्तर सेव नहीं है।");
+      setGuideKey("guideMarkOnly", { n: currentIdx + 1 });
       loadQuestion(nextIdx, true);
     }
     function goPrev() {
       if (currentIdx > 0) { loadQuestion(currentIdx - 1, false); }
-      else { setGuide("आप पहले प्रश्न (प्रश्न 1) पर ही हैं।"); }
+      else { setGuideKey("guideFirstQ"); }
     }
     function goNextOnly() {
       if (currentIdx < Q.length - 1) { loadQuestion(currentIdx + 1, false); }
-      else { setGuide("आप अंतिम प्रश्न (100) पर हैं। जाँच करके <b>Submit Test</b> दबाएँ।"); }
+      else { setGuideKey("guideLastQ", { n: Q.length }); }
     }
     function renderPalette() {
       const counts = [0, 0, 0, 0, 0];
@@ -671,7 +1048,7 @@
         btn.className = "q-badge p-btn st-" + st + (i === currentIdx ? " current-q" : "");
         btn.textContent = i + 1;
         btn.onclick = function() {
-          setGuide("आप सीधे <b>प्रश्न संख्या " + (i + 1) + "</b> पर आ गए हैं।");
+          setGuideKey("guideJump", { n: i + 1 });
           loadQuestion(i, false);
         };
         grid.appendChild(btn);
@@ -693,6 +1070,7 @@
       document.getElementById("submitModal").classList.remove("show");
     }
     function filterReview(type, btnEl) {
+      lastActiveFilter = type;
       document.querySelectorAll(".filter-btn").forEach(function(b) { b.classList.remove("active-filter"); });
       if (btnEl) { btnEl.classList.add("active-filter"); }
       document.querySelectorAll("#reviewList .review-card").forEach(function(card) {
@@ -728,9 +1106,42 @@
       });
       lbWrap.style.display = "block";
     }
-    function showLocalFallbackRank(score, correct, reasonMsg) {
-      document.getElementById("lbWrap").style.display = "none";
+    function renderRankState() {
+      const st = lastRankState;
+      const statusEl = document.getElementById("rankStatusText");
       const totalMarks = Q.length + Q.length;
+      if (!st || st.type === "loading") {
+        statusEl.textContent = t("rankLoading");
+        return;
+      }
+      if (st.type === "submitting") {
+        statusEl.textContent = t("rankSubmitting");
+        return;
+      }
+      if (st.type === "server") {
+        document.getElementById("valRank").textContent = st.rank + " / " + st.total;
+        document.getElementById("valTotal").textContent = st.total + t("studentsUnit");
+        document.getElementById("valTop").textContent = st.topScore + " / " + totalMarks;
+        statusEl.textContent = t("rankSuccess", { t: st.total, r: st.rank });
+        renderLeaderboard(st.topList, st.score, studentName);
+        return;
+      }
+      if (st.type === "local") {
+        document.getElementById("lbWrap").style.display = "none";
+        document.getElementById("valRank").textContent = st.localRank + " / " + st.count;
+        document.getElementById("valTotal").textContent = st.count + t("attemptsUnit");
+        document.getElementById("valTop").textContent = st.topScore + " / " + totalMarks;
+        statusEl.textContent = t(st.reasonKey) + t("rankLocalNote");
+        return;
+      }
+      document.getElementById("lbWrap").style.display = "none";
+      document.getElementById("valRank").textContent = "--";
+      document.getElementById("valTotal").textContent = "--";
+      document.getElementById("valTop").textContent = "--";
+      statusEl.textContent = t(st.reasonKey);
+    }
+    function showLocalFallbackRank(score, correct, reasonKey) {
+      document.getElementById("lbWrap").style.display = "none";
       try {
         const key = "hesNetDec2024Attempts";
         const raw = localStorage.getItem(key);
@@ -741,31 +1152,32 @@
         arr.forEach(function(item) { if (item.score > score) { higher++; } });
         const localRank = higher + 1;
         arr.sort(function(a, b) { return b.score - a.score; });
-        document.getElementById("valRank").textContent = localRank + " / " + arr.length;
-        document.getElementById("valTotal").textContent = arr.length + " प्रयास";
-        document.getElementById("valTop").textContent = arr[0].score + " / " + totalMarks;
-        document.getElementById("rankStatusText").textContent = reasonMsg + " (अभी केवल इस फ़ोन/ब्राउज़र के प्रयास दिख रहे हैं)";
+        lastRankState = {
+          type: "local",
+          localRank: localRank,
+          count: arr.length,
+          topScore: arr[0].score,
+          reasonKey: reasonKey
+        };
       } catch (err) {
-        document.getElementById("valRank").textContent = "--";
-        document.getElementById("valTotal").textContent = "--";
-        document.getElementById("valTop").textContent = "--";
-        document.getElementById("rankStatusText").textContent = reasonMsg;
+        lastRankState = { type: "error", reasonKey: reasonKey };
       }
+      renderRankState();
     }
     function submitRankToServer(score, correct, wrong, skipped) {
       const api = rankApiUrl.trim();
-      const statusEl = document.getElementById("rankStatusText");
       document.getElementById("valRank").textContent = "...";
       document.getElementById("valTotal").textContent = "...";
       document.getElementById("valTop").textContent = "...";
       document.getElementById("lbWrap").style.display = "none";
 
       if (!api) {
-        showLocalFallbackRank(score, correct, "सभी छात्रों की लाइव रैंक के लिए Google Sheet लिंक अभी जोड़ा जाना बाकी है।");
+        showLocalFallbackRank(score, correct, "rankNoApi");
         return;
       }
 
-      statusEl.textContent = "आपका स्कोर सेव करके सभी छात्रों में रैंक निकाली जा रही है...";
+      lastRankState = { type: "submitting" };
+      renderRankState();
       const sep = api.indexOf("?") === -1 ? "?" : "&";
       const url = api + sep
         + "mode=submit"
@@ -781,26 +1193,24 @@
         .then(function(r) { return r.json(); })
         .then(function(d) {
           if (d && d.ok) {
-            const totalMarks = Q.length + Q.length;
-            document.getElementById("valRank").textContent = d.rank + " / " + d.total;
-            document.getElementById("valTotal").textContent = d.total + " छात्र";
-            document.getElementById("valTop").textContent = d.topScore + " / " + totalMarks;
-            statusEl.textContent = "✅ अब तक कुल " + d.total + " अभ्यर्थियों ने यह टेस्ट दिया है — जिनमें आपकी रैंक #" + d.rank + " है।";
-            renderLeaderboard(d.topList, score, studentName);
+            lastRankState = {
+              type: "server",
+              rank: d.rank,
+              total: d.total,
+              topScore: d.topScore,
+              topList: d.topList,
+              score: score
+            };
+            renderRankState();
           } else {
-            showLocalFallbackRank(score, correct, "लाइव रैंक सर्वर से जवाब नहीं मिला।");
+            showLocalFallbackRank(score, correct, "rankBadResp");
           }
         })
         .catch(function() {
-          showLocalFallbackRank(score, correct, "इंटरनेट या सर्वर कनेक्शन के कारण लाइव रैंक लोड नहीं हो सकी।");
+          showLocalFallbackRank(score, correct, "rankNetErr");
         });
     }
-    function finishExam(isAuto) {
-      if (submittedFlag) { return; }
-      submittedFlag = true;
-      clearInterval(timerInterval);
-      closeSubmitModal();
-      if (isAuto) { document.getElementById("autoSubmitBanner").style.display = "block"; }
+    function renderReviewList() {
       let correct = 0, wrong = 0, skipped = 0;
       const optLetters = ["(A)", "(B)", "(C)", "(D)"];
       const reviewContainer = document.getElementById("reviewList");
@@ -809,7 +1219,7 @@
         const userAns = savedAnswers[i];
         let cardClass = "";
         let dataStatus = "skip";
-        let userText = "उत्तर नहीं दिया गया";
+        let userText = t("revNoAns");
         if (userAns === null) {
           skipped++;
         } else if (isCorrect(userAns, qObj.a)) {
@@ -827,30 +1237,43 @@
         card.className = "review-card " + cardClass;
         card.setAttribute("data-status", dataStatus);
         card.innerHTML =
-          "<div class='review-q'><strong>प्रश्न " + (i + 1) + ":</strong> " + qObj.q + "</div>" +
-          "<div class='review-meta'><strong>आपका उत्तर:</strong> " + userText +
-          " &nbsp;|&nbsp; <strong>सही उत्तर:</strong> " + getCorrectText(qObj, optLetters) + "</div>" +
-          "<div class='review-exp'><strong>व्याख्या:</strong> " + qObj.e + "</div>";
+          "<div class='review-q'><strong>" + t("revQ", { n: i + 1 }) + "</strong> " + qObj.q + "</div>" +
+          "<div class='review-meta'><strong>" + t("revYourAns") + "</strong> " + userText +
+          " &nbsp;|&nbsp; <strong>" + t("revCorrAns") + "</strong> " + getCorrectText(qObj, optLetters) + "</div>" +
+          "<div class='review-exp'><strong>" + t("revExp") + "</strong> " + qObj.e + "</div>";
         reviewContainer.appendChild(card);
       });
-      const score = correct + correct;
+      return { correct: correct, wrong: wrong, skipped: skipped };
+    }
+    function finishExam(isAuto) {
+      if (submittedFlag) { return; }
+      submittedFlag = true;
+      clearInterval(timerInterval);
+      closeSubmitModal();
+      lastAutoSubmitted = !!isAuto;
+      document.getElementById("autoSubmitBanner").style.display = lastAutoSubmitted ? "block" : "none";
+      const counts = renderReviewList();
+      const score = counts.correct + counts.correct;
       const totalMarks = Q.length + Q.length;
-      document.getElementById("resCandidateInfo").textContent = "अभ्यर्थी: " + studentName + " | रोल नंबर: " + studentRoll;
+      document.getElementById("resCandidateInfo").textContent = t("resCandidate", { n: studentName, r: studentRoll });
       document.getElementById("resScore").textContent = score + " / " + totalMarks;
-      document.getElementById("resCorrect").textContent = correct;
-      document.getElementById("resWrong").textContent = wrong;
-      document.getElementById("resSkip").textContent = skipped;
-      filterReview("all", document.querySelector("#filterBar .filter-btn"));
+      document.getElementById("resCorrect").textContent = counts.correct;
+      document.getElementById("resWrong").textContent = counts.wrong;
+      document.getElementById("resSkip").textContent = counts.skipped;
+      filterReview("all", document.getElementById("fAll"));
       showScreen("screenResult");
-      setGuide("बधाई हो! आपका रिज़ल्ट, कुल प्रतिभागी, रैंक और टॉप 10 लीडरबोर्ड नीचे दिखाई दे रहे हैं।");
-      submitRankToServer(score, correct, wrong, skipped);
+      setGuideKey("guideResult");
+      submitRankToServer(score, counts.correct, counts.wrong, counts.skipped);
     }
     function retakeTest() {
       document.getElementById("chkDeclare").checked = false;
       document.getElementById("btnStartExam").disabled = true;
       showScreen("screenInstructions");
-      setGuide("दोबारा अभ्यास के लिए निर्देश बॉक्स पर टिक (✓) करके परीक्षा शुरू करें।");
+      setGuideKey("guideRetake");
     }
+
+    applyLanguage();
+    loadLiveCountOnStart();
   </script>
 </body>
 </html>
