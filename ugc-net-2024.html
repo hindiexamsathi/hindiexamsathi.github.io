@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f46e5" />
+  <title>Hindi Exam Sathi - UGC NET हिंदी (दिसंबर 2024) CBT मॉक टेस्ट</title>
+  <style>
+    :root{
+      --bg:#f2f3f8;
+      --card:#ffffff;
+      --indigo:#4f46e5;
+      --indigo-dark:#4338ca;
+      --indigo-soft:#eef2ff;
+      --indigo-border:#c7d2fe;
+      --text:#0f172a;
+      --muted:#475569;
+      --border:#dde2f0;
+    }
+    html,body,div,span,h1,h2,h3,p,table,tr,td,th,button,input,label,ol,li{box-sizing:border-box}
+    body{margin:0;padding:0;font-family:'Segoe UI','Noto Sans Devanagari',Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+    h1,h2,h3,p{margin:0}
+    .nta-header{background:var(--indigo-dark);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:3px solid var(--indigo-border)}
+    .nta-brand h1{font-size:17px;font-weight:700}
+    .nta-brand small{font-size:12px;color:#e0e7ff;display:block}
+    .header-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .back-home-btn{background:rgba(255,255,255,0.16);color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,0.38);padding:6px 12px;border-radius:6px;font-size:13px;font-weight:600;white-space:nowrap}
+    .back-home-btn:hover{background:rgba(255,255,255,0.28)}
+    .candidate-meta{display:flex;align-items:center;gap:10px;font-size:13px;background:rgba(255,255,255,0.14);padding:6px 12px;border-radius:6px}
+    .avatar-box{width:36px;height:36px;background:#fff;color:var(--indigo-dark);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+    .guide-bar{background:var(--indigo-soft);border-bottom:1px solid var(--indigo-border);color:#312e81;padding:9px 14px;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .guide-bar strong{color:var(--indigo-dark)}
+    .guide-toggle{background:#fff;border:1px solid var(--indigo-border);color:var(--indigo-dark);padding:4px 9px;border-radius:4px;cursor:pointer;font-size:12px;font-weight:600;white-space:nowrap}
+    .screen{display:none}
+    .screen.active{display:block}
+    .login-wrap{max-width:440px;margin:22px auto;background:var(--card);border-radius:10px;box-shadow:0 4px 16px rgba(79,70,229,0.08);overflow:hidden;border:1px solid var(--border)}
+    .login-top{background:var(--indigo);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+    .sys-badge{background:var(--indigo-soft);color:var(--indigo-dark);font-weight:700;padding:3px 10px;border-radius:20px;font-size:12px}
+    .login-body{padding:18px}
+    .live-count-badge{display:none;background:#ecfdf5;border:1px solid #10b981;color:#065f46;padding:8px 10px;border-radius:6px;font-size:13px;font-weight:600;text-align:center;margin-bottom:14px}
+    .field-group{margin-bottom:13px}
+    .field-group label{display:block;font-size:13px;font-weight:600;margin-bottom:5px;color:#334155}
+    .field-group input{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:6px;font-size:15px}
+    .field-group input:focus{outline:2px solid var(--indigo);border-color:var(--indigo)}
+    .btn-primary{width:100%;background:var(--indigo);color:#fff;border:none;padding:11px;font-size:15px;font-weight:600;border-radius:6px;cursor:pointer}
+    .btn-primary:hover{background:var(--indigo-dark)}
+    .demo-note{margin-top:14px;background:var(--indigo-soft);border-left:4px solid var(--indigo);padding:10px;font-size:13px;color:#312e81;border-radius:0 6px 6px 0}
+    .err-msg{color:#dc2626;font-size:13px;margin-bottom:10px;display:none;font-weight:600}
+    .inst-wrap{max-width:900px;margin:14px auto;background:var(--card);border-radius:10px;border:1px solid var(--border);padding:18px;box-shadow:0 2px 10px rgba(0,0,0,0.04)}
+    .inst-wrap h2{color:var(--indigo-dark);border-bottom:2px solid var(--indigo-soft);padding-bottom:8px;margin-bottom:12px;font-size:19px}
+    .inst-list{padding-left:20px;margin:0 0 14px 0;font-size:14px}
+    .inst-list li{margin-bottom:7px}
+    .legend-table{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:13px}
+    .legend-table td{padding:7px 8px;border:1px solid var(--border);vertical-align:middle}
+    .declare-box{background:var(--indigo-soft);border:1px solid var(--indigo-border);padding:12px;border-radius:6px;margin-bottom:14px;display:flex;align-items:flex-start;gap:10px;font-size:13px}
+    .declare-box input{margin-top:3px;transform:scale(1.2);cursor:pointer;accent-color:var(--indigo)}
+    .btn-start{background:#16a34a;color:#fff;border:none;padding:12px 24px;font-size:15px;font-weight:700;border-radius:6px;cursor:pointer}
+    .btn-start:disabled{background:#9ca3af;cursor:not-allowed}
+    .q-badge{display:inline-flex;align-items:center;justify-content:center;width:34px;height:32px;font-size:13px;font-weight:700;border-radius:4px;position:relative;user-select:none}
+    .st-0{background:#e5e7eb;color:#111;border:1px solid #9ca3af}
+    .st-1{background:#dc2626;color:#fff;border-radius:4px 4px 12px 12px}
+    .st-2{background:#16a34a;color:#fff;border-radius:12px 12px 4px 4px}
+    .st-3{background:#7c3aed;color:#fff;border-radius:50%}
+    .st-4{background:#7c3aed;color:#fff;border-radius:50%}
+    .st-4::after{content:"";width:10px;height:10px;background:#22c55e;border:2px solid #fff;border-radius:50%;position:absolute;bottom:-2px;right:-2px}
+    .exam-subbar{background:#e8ecf8;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--indigo-border);font-size:13px}
+    .paper-tag{background:var(--indigo);color:#fff;padding:4px 10px;border-radius:5px;font-weight:600}
+    .timer-box{background:#fff;border:2px solid var(--indigo);padding:4px 10px;border-radius:6px;font-weight:700;color:var(--indigo-dark);font-size:15px;letter-spacing:0.5px}
+    .timer-box.danger{border-color:#dc2626;color:#dc2626;background:#fef2f2}
+    .exam-layout{display:flex;flex-wrap:wrap;min-height:520px}
+    .question-pane{flex:1 1 65%;background:#fff;display:flex;flex-direction:column;border-right:2px solid var(--border)}
+    .q-header{padding:10px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;background:#f8f9fd;gap:8px}
+    .q-header h3{font-size:15px;color:var(--text)}
+    .marks-info{font-size:12px;color:var(--muted);white-space:nowrap}
+    .marks-info span{color:#16a34a;font-weight:700}
+    .q-body{padding:14px;flex:1}
+    .passage-box{display:none;background:var(--indigo-soft);border:1px solid var(--indigo-border);border-left:4px solid var(--indigo);border-radius:6px;padding:12px;margin-bottom:14px;font-size:14px;color:var(--text);white-space:pre-line;max-height:210px;overflow-y:auto}
+    .q-text{font-size:16px;font-weight:600;margin-bottom:14px;color:#0f172a;white-space:pre-line}
+    .opt-label{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;margin-bottom:9px;border:1px solid #cbd5e1;border-radius:6px;cursor:pointer;font-size:15px}
+    .opt-label:hover{background:var(--indigo-soft);border-color:var(--indigo)}
+    .opt-label.selected{background:var(--indigo-soft);border:2px solid var(--indigo);font-weight:600}
+    .opt-label input{margin-top:4px;transform:scale(1.2);cursor:pointer;accent-color:var(--indigo)}
+    .action-bar{padding:12px 14px;background:#f8f9fd;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .cbt-btn{padding:9px 12px;border-radius:5px;font-size:13px;font-weight:700;cursor:pointer;border:1px solid transparent}
+    .btn-save{background:#16a34a;color:#fff}
+    .btn-save:hover{background:#15803d}
+    .btn-clear{background:#fff;color:#334155;border-color:#94a3b8}
+    .btn-clear:hover{background:#f1f5f9}
+    .btn-save-review{background:#d97706;color:#fff}
+    .btn-save-review:hover{background:#b45309}
+    .btn-mark-review{background:var(--indigo);color:#fff}
+    .btn-mark-review:hover{background:var(--indigo-dark)}
+    .btn-nav{background:#e2e8f0;color:#1e293b;border-color:#94a3b8}
+    .btn-nav:hover{background:#cbd5e1}
+    .palette-pane{flex:1 1 300px;max-width:360px;background:#f8f9fd;padding:12px;display:flex;flex-direction:column;justify-content:space-between}
+    .status-summary{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;margin-bottom:12px;background:#fff;padding:10px;border-radius:6px;border:1px solid var(--border)}
+    .sum-item{display:flex;align-items:center;gap:6px}
+    .sum-item.full{grid-column:1 / -1}
+    .palette-title{background:var(--indigo-dark);color:#fff;padding:7px 10px;font-size:13px;font-weight:600;border-radius:5px 5px 0 0}
+    .palette-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;background:#fff;padding:10px;border:1px solid var(--border);border-top:none;margin-bottom:14px;max-height:290px;overflow-y:auto}
+    .p-btn{width:100%;height:34px;border:none;cursor:pointer;font-size:13px}
+    .p-btn.current-q{outline:3px solid var(--indigo);outline-offset:2px}
+    .btn-submit-exam{width:100%;background:var(--indigo);color:#fff;border:none;padding:12px;font-size:15px;font-weight:700;border-radius:6px;cursor:pointer}
+    .btn-submit-exam:hover{background:var(--indigo-dark)}
+    .modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,0.55);display:none;align-items:center;justify-content:center;z-index:999;padding:14px}
+    .modal-overlay.show{display:flex}
+    .modal-box{background:#fff;max-width:520px;width:100%;border-radius:10px;padding:18px;box-shadow:0 10px 25px rgba(0,0,0,0.25);overflow-x:auto}
+    .modal-box h3{color:var(--indigo-dark);margin-bottom:10px}
+    .sum-table{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:13px}
+    .sum-table th,.sum-table td{border:1px solid var(--border);padding:7px 5px;text-align:center}
+    .sum-table th{background:var(--indigo-soft);color:var(--indigo-dark)}
+    .modal-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+    .result-wrap{max-width:940px;margin:14px auto;background:#fff;border-radius:10px;padding:18px;border:1px solid var(--border)}
+    .score-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+    .s-card{background:#f8f9fd;border:1px solid var(--border);border-radius:6px;padding:12px;text-align:center}
+    .s-card .val{font-size:22px;font-weight:800;color:var(--indigo-dark)}
+    .s-card .lbl{font-size:12px;color:var(--muted)}
+    .rank-panel{background:var(--indigo-soft);border:2px solid var(--indigo);border-radius:8px;padding:14px;margin:14px 0 18px}
+    .rank-panel h3{color:var(--indigo-dark);font-size:16px;margin-bottom:8px}
+    .rank-status{font-size:13px;color:#312e81;margin-bottom:10px;font-weight:600}
+    .rank-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-bottom:12px}
+    .r-box{background:#fff;border:1px solid var(--indigo-border);border-radius:6px;padding:11px;text-align:center}
+    .r-box .val{font-size:22px;font-weight:800;color:#b45309}
+    .r-box .lbl{font-size:12px;color:var(--muted)}
+    .lb-wrap{display:none;overflow-x:auto;margin-top:8px}
+    .lb-table{width:100%;border-collapse:collapse;background:#fff;font-size:13px;border-radius:6px;overflow:hidden}
+    .lb-table th{background:var(--indigo-dark);color:#fff;padding:7px 8px;text-align:center}
+    .lb-table td{border:1px solid var(--border);padding:6px 8px;text-align:center}
+    .lb-table tr.me-row{background:#fef9c3;font-weight:700}
+    .filter-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+    .filter-btn{padding:6px 12px;border-radius:20px;border:1px solid var(--border);background:#f8f9fd;color:#334155;font-size:13px;font-weight:600;cursor:pointer}
+    .filter-btn.active-filter{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+    .review-card{border:1px solid #e2e8f0;border-left:5px solid #94a3b8;border-radius:6px;padding:12px;margin-bottom:11px;background:#fff}
+    .review-card.correct{border-left-color:#16a34a;background:#f0fdf4}
+    .review-card.wrong{border-left-color:#dc2626;background:#fef2f2}
+    .review-q{white-space:pre-line;font-size:14px}
+    .review-meta{font-size:13px;margin-top:7px}
+    .review-exp{margin-top:7px;font-size:13px;background:rgba(255,255,255,0.9);padding:8px;border-radius:4px;color:#334155}
+    @media (max-width:768px){
+      .palette-pane{max-width:100%;border-top:2px solid var(--border)}
+      .question-pane{border-right:none}
+      .login-wrap{margin:12px 10px}
+      .inst-wrap,.result-wrap{margin:8px;padding:12px}
+      .nta-brand h1{font-size:15px}
+    }
+  </style>
+</head>
+<body>
+  <div class="nta-header">
+    <div class="nta-brand">
+      <h1>Hindi Exam Sathi — UGC NET हिंदी (दिसंबर 2024) CBT मॉक टेस्ट</h1>
+      <small>असली कंप्यूटर आधारित परीक्षा (NTA CBT) | 100 प्रश्न | 200 अंक | 2 घंटे</small>
+    </div>
+    <div class="header-right">
+      <a href="index.html" class="back-home-btn">← मुख्य पोर्टल</a>
+      <div class="candidate-meta" id="headerCandidate" style="display:none;">
+        <div class="avatar-box" id="avatarInitial">प्र</div>
+        <div>
+          <div><strong>नाम:</strong> <span id="dispName">---</span></div>
+          <div><strong>रोल नंबर:</strong> <span id="dispRoll">---</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="guide-bar" id="guideBar">
+    <div id="guideText">
+      <strong>💡 पहली बार CBT गाइड:</strong> परीक्षा केंद्र के कंप्यूटर पर सबसे पहले यही लॉगिन स्क्रीन दिखती है। अभ्यास शुरू करने के लिए अपना नाम और कोई भी रोल नंबर डालकर <b>Sign In</b> दबाएँ।
+    </div>
+    <button class="guide-toggle" id="toggleGuideBtn" onclick="toggleGuide()">गाइड छिपाएँ</button>
+  </div>
+
+  <div id="screenLogin" class="screen active">
+    <div class="login-wrap">
+      <div class="login-top">
+        <div>
+          <div style="font-size:12px;opacity:0.9;">System Name</div>
+          <div style="font-size:18px;font-weight:700;">C001</div>
+        </div>
+        <span class="sys-badge">UGC NET हिंदी (Code: 20)</span>
+      </div>
+      <div class="login-body">
+        <div id="liveCountBadge" class="live-count-badge"></div>
+        <div id="loginErr" class="err-msg">कृपया अपना नाम और रोल नंबर दर्ज करें।</div>
+        <div class="field-group">
+          <label for="inpName">अभ्यर्थी का नाम (Candidate Name)</label>
+          <input type="text" id="inpName" placeholder="उदाहरण: प्रवेश कुमार" />
+        </div>
+        <div class="field-group">
+          <label for="inpRoll">रोल नंबर (Roll Number — अभ्यास हेतु कोई भी नंबर डालें)</label>
+          <input type="text" id="inpRoll" value="UP20260001" placeholder="उदाहरण: UP20260001" />
+        </div>
+        <div class="field-group">
+          <label for="inpPass">पासवर्ड / जन्मतिथि (DDMMYYYY)</label>
+          <input type="password" id="inpPass" value="01012000" />
+        </div>
+        <button class="btn-primary" onclick="doLogin()">Sign In (लॉगिन करें)</button>
+        <div class="demo-note">
+          <strong>असली परीक्षा के लिए टिप:</strong> परीक्षा हॉल में आपका Roll Number पहले से स्क्रीन पर दिखता है और Password आपकी जन्मतिथि (DDMMYYYY) होती है।
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="screenInstructions" class="screen">
+    <div class="inst-wrap">
+      <h2>सामान्य निर्देश (General Instructions — कृपया ध्यान से पढ़ें)</h2>
+      <ol class="inst-list">
+        <li>इस मॉक टेस्ट में कुल <strong id="instTotalQ">100</strong> प्रश्न (UGC NET हिंदी — दिसंबर 2024 पेपर पर आधारित) हैं और कुल समय <strong>2 घंटे (120 मिनट)</strong> है।</li>
+        <li>प्रत्येक सही उत्तर के लिए <strong>+2 अंक</strong> मिलेंगे (कुल अंक: <strong id="instTotalM">200</strong>)। UGC NET परीक्षा में <strong>कोई निगेटिव मार्किंग नहीं</strong> होती है।</li>
+        <li>पेपर सबमिट करते ही आपको कुल कितने बच्चों ने टेस्ट दिया है, उनमें <strong>आपकी रैंक</strong>, कितने सही/गलत हुए और <strong>टॉप 10 लीडरबोर्ड</strong> दिखाई देगा।</li>
+        <li>स्क्रीन पर <strong>Question Palette</strong> में हर प्रश्न का रंग उसकी वर्तमान स्थिति बताएगा:</li>
+      </ol>
+      <table class="legend-table">
+        <tr><td style="width:52px;text-align:center;"><span class="q-badge st-0">1</span></td><td><strong>Not Visited (सफ़ेद):</strong> आप अभी इस प्रश्न पर नहीं गए हैं।</td></tr>
+        <tr><td style="text-align:center;"><span class="q-badge st-1">2</span></td><td><strong>Not Answered (लाल):</strong> आपने प्रश्न देखा है, लेकिन उत्तर सेव नहीं किया है।</td></tr>
+        <tr><td style="text-align:center;"><span class="q-badge st-2">3</span></td><td><strong>Answered (हरा):</strong> आपने उत्तर चुनकर <b>Save &amp; Next</b> दबा दिया है। (इसके अंक जुड़ेंगे)</td></tr>
+        <tr><td style="text-align:center;"><span class="q-badge st-3">4</span></td><td><strong>Marked for Review (बैंगनी):</strong> उत्तर नहीं दिया है, बस बाद में देखने के लिए चिह्नित किया है। (अंक नहीं जुड़ेंगे)</td></tr>
+        <tr><td style="text-align:center;"><span class="q-badge st-4">5</span></td><td><strong>Answered &amp; Marked for Review (बैंगनी + हरा डॉट):</strong> उत्तर दिया है और रिव्यू के लिए चिह्नित किया है। <b>NTA में इसका मूल्यांकन होता है।</b></td></tr>
+      </table>
+      <div class="declare-box">
+        <input type="checkbox" id="chkDeclare" onchange="toggleStartBtn()" />
+        <label for="chkDeclare">मैंने सभी निर्देशों को ध्यानपूर्वक पढ़ और समझ लिया है। मैं समझता/समझती हूँ कि कंप्यूटर पर उत्तर पक्का करने के लिए <strong>Save &amp; Next</strong> दबाना आवश्यक है।</label>
+      </div>
+      <button id="btnStartExam" class="btn-start" disabled onclick="startExam()">I am ready to begin (परीक्षा शुरू करें)</button>
+    </div>
+  </div>
+
+  <div id="screenExam" class="screen">
+    <div class="exam-subbar">
+      <div><span class="paper-tag">UGC NET हिंदी (Code: 20) — दिसंबर 2024</span></div>
+      <div class="timer-box" id="timerBox">शेष समय: <span id="timerVal">02:00:00</span></div>
+    </div>
+    <div class="exam-layout">
+      <div class="question-pane">
+        <div class="q-header">
+          <h3 id="qHeading">प्रश्न संख्या 1 / 100</h3>
+          <div class="marks-info">सही: <span>+2</span> | गलत: <strong>0</strong></div>
+        </div>
+        <div class="q-body">
+          <div class="passage-box" id="passageBox"></div>
+          <div class="q-text" id="qText"></div>
+          <div id="optionsContainer"></div>
+        </div>
+        <div class="action-bar">
+          <button class="cbt-btn btn-save" onclick="actionSaveNext()">Save &amp; Next</button>
+          <button class="cbt-btn btn-clear" onclick="actionClear()">Clear Response</button>
+          <button class="cbt-btn btn-save-review" onclick="actionSaveMarkReview()">Save &amp; Mark for Review</button>
+          <button class="cbt-btn btn-mark-review" onclick="actionMarkReviewNext()">Mark for Review &amp; Next</button>
+          <div style="margin-left:auto;display:flex;gap:6px;">
+            <button class="cbt-btn btn-nav" onclick="goPrev()">◀ Back</button>
+            <button class="cbt-btn btn-nav" onclick="goNextOnly()">Next ▶</button>
+          </div>
+        </div>
+      </div>
+      <div class="palette-pane">
+        <div>
+          <div class="status-summary">
+            <div class="sum-item"><span class="q-badge st-0" id="cnt0">0</span> Not Visited</div>
+            <div class="sum-item"><span class="q-badge st-1" id="cnt1">0</span> Not Answered</div>
+            <div class="sum-item"><span class="q-badge st-2" id="cnt2">0</span> Answered</div>
+            <div class="sum-item"><span class="q-badge st-3" id="cnt3">0</span> Marked</div>
+            <div class="sum-item full"><span class="q-badge st-4" id="cnt4">0</span> Answered &amp; Marked for Review (मूल्यांकन होगा)</div>
+          </div>
+          <div class="palette-title">Question Palette (सीधे किसी प्रश्न पर जाएँ)</div>
+          <div class="palette-grid" id="paletteGrid"></div>
+        </div>
+        <button class="btn-submit-exam" onclick="openSubmitModal()">Submit Test (पेपर जमा करें)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="submitModal">
+    <div class="modal-box">
+      <h3>Exam Summary (पेपर जमा करने से पहले जाँच लें)</h3>
+      <p style="font-size:13px;color:#475569;">असली NTA परीक्षा में भी पेपर सबमिट करने से पहले यही तालिका दिखाई देती है:</p>
+      <table class="sum-table">
+        <tr><th>कुल</th><th>उत्तर दिए</th><th>नहीं दिए</th><th>रिव्यू</th><th>उत्तर+रिव्यू</th><th>नहीं देखे</th></tr>
+        <tr>
+          <td id="mTotal">100</td>
+          <td id="mAns" style="color:#16a34a;font-weight:700;">0</td>
+          <td id="mNotAns" style="color:#dc2626;font-weight:700;">0</td>
+          <td id="mMark" style="color:#7c3aed;font-weight:700;">0</td>
+          <td id="mAnsMark" style="color:#7c3aed;font-weight:700;">0</td>
+          <td id="mNotVis">0</td>
+        </tr>
+      </table>
+      <p style="font-size:14px;font-weight:600;margin-bottom:14px;">क्या आप वाकई परीक्षा समाप्त करके अपनी रैंक और रिज़ल्ट देखना चाहते हैं?</p>
+      <div class="modal-actions">
+        <button class="cbt-btn btn-clear" onclick="closeSubmitModal()">नहीं, वापस पेपर पर जाएँ</button>
+        <button class="cbt-btn btn-save" onclick="finishExam(false)">हाँ, पेपर जमा करें (Submit)</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="screenResult" class="screen">
+    <div class="result-wrap">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:2px solid #e2e8f0;padding-bottom:12px;">
+        <div>
+          <h2 style="color:var(--indigo-dark);font-size:19px;">मॉक टेस्ट परिणाम — Hindi Exam Sathi</h2>
+          <div id="resCandidateInfo" style="font-size:14px;color:#475569;"></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="index.html" class="cbt-btn btn-clear" style="text-decoration:none;display:inline-flex;align-items:center;">← मुख्य पोर्टल</a>
+          <button class="cbt-btn btn-mark-review" onclick="retakeTest()">🔄 दोबारा मॉक टेस्ट दें</button>
+        </div>
+      </div>
+      <div id="autoSubmitBanner" style="display:none;margin-top:12px;background:#fef2f2;color:#991b1b;padding:10px;border-radius:6px;font-weight:600;">
+        ⏰ 2 घंटे का समय समाप्त हो गया था, इसलिए आपका पेपर स्वतः जमा (Auto-Submit) हो गया है।
+      </div>
+
+      <div class="score-cards">
+        <div class="s-card"><div class="val" id="resScore">0 / 200</div><div class="lbl">प्राप्तांक (Score)</div></div>
+        <div class="s-card"><div class="val" id="resCorrect" style="color:#16a34a;">0</div><div class="lbl">सही उत्तर</div></div>
+        <div class="s-card"><div class="val" id="resWrong" style="color:#dc2626;">0</div><div class="lbl">गलत उत्तर</div></div>
+        <div class="s-card"><div class="val" id="resSkip" style="color:#64748b;">0</div><div class="lbl">छोड़े गए प्रश्न</div></div>
+      </div>
+
+      <div class="rank-panel">
+        <h3>🏆 लाइव रैंक एवं कुल प्रतिभागी</h3>
+        <div class="rank-status" id="rankStatusText">आपकी रैंक और कुल बच्चों की संख्या गिनी जा रही है...</div>
+        <div class="rank-grid">
+          <div class="r-box"><div class="val" id="valRank">--</div><div class="lbl">आपकी रैंक (Rank)</div></div>
+          <div class="r-box"><div class="val" id="valTotal" style="color:var(--indigo-dark);">--</div><div class="lbl">कुल बच्चों ने दिया</div></div>
+          <div class="r-box"><div class="val" id="valTop" style="color:#16a34a;">--</div><div class="lbl">शीर्ष स्कोर (Top Score)</div></div>
+        </div>
+        <div class="lb-wrap" id="lbWrap">
+          <div style="font-size:13px;font-weight:700;color:var(--indigo-dark);margin-bottom:6px;">टॉप 10 अभ्यर्थियों की सूची (Leaderboard):</div>
+          <table class="lb-table">
+            <thead>
+              <tr><th>रैंक</th><th>अभ्यर्थी का नाम</th><th>सही उत्तर</th><th>प्राप्तांक</th></tr>
+            </thead>
+            <tbody id="lbBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3 style="margin-bottom:10px;color:#1e293b;">विस्तृत उत्तर कुंजी एवं व्याख्या:</h3>
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active-filter" onclick="filterReview('all',this)">सभी प्रश्न (100)</button>
+        <button class="filter-btn" onclick="filterReview('correct',this)">केवल सही ✅</button>
+        <button class="filter-btn" onclick="filterReview('wrong',this)">केवल गलत ❌</button>
+        <button class="filter-btn" onclick="filterReview('skip',this)">छोड़े गए ⚪</button>
+      </div>
+      <div id="reviewList"></div>
+    </div>
+  </div>
+
+  <script>
+    const rankApiUrl = "https://script.google.com/macros/s/AKfycbwRUmSKM9-qzI0b_b0TgLyJR57kxB7eNCjbDOTo1bjfPVzVB2exJKx_KAdDUfsSidpl/exec";
+    const totalExamSeconds = 7200;
+
+    const PASSAGES = {
+      1: "दिए गए अनुच्छेद को पढ़कर प्रश्न का उत्तर दीजिए:\nहजारों वर्षों में एक ही भू-भाग में, एक जैसी जलवायु में रहने के कारण भारतीय समाज के सभी लोगों में रूप-रंग, वेशभूषा, जीवन दृष्टि, आचार विचार में इतनी समानताएँ आ गई हैं कि नस्लों की अलग-अलग पहचान करना मुश्किल है। जनविज्ञान रंग के आधार पर संसार में तीन तरह की नस्लों को मानता है। पहली नस्ल गोरे लोगों की यानी जिसे काकेशियन कहा गया। दूसरी नस्ल पीले रंग वालों की जिन्हें मंगोल समाज के रूप में देखा गया। तीसरी नस्ल काले रंग की जिन्हें इथोपिया से जोड़ा गया। भारतीय समाज में आर्य, द्रविड़, आदिवासी और मंगोल जातियों का प्रभाव देखा जा सकता है। भाषा के आधार पर मंगोल जाति के लोगों की भाषा पर आर्य भाषा का प्रभाव होते हुए भी वे तिब्बती चीनी परिवार से संबद्ध हैं। द्रविड़ परिवार की भाषाएँ तमिल, मलयालम, कन्नड़ व तेलुगु हैं। भारत से बाहर आर्य भाषाएँ हिन्द-जर्मन भाषा समूह से जुड़ी हैं।",
+      2: "दिए गए अनुच्छेद को पढ़कर प्रश्न का उत्तर दीजिए:\nमनुष्य अपनी प्रवृत्ति के अनुसार ही मित्रों और वस्तुओं का चयन करता है। किताबें, लोग, संगीत या पत्रिका यदि खराब मिले तो मनुष्य का पतन ही होगा, उत्थान नहीं। कुछ किताबें समय और परिस्थिति की सीमा से परे, महत्व की दृष्टि से सनातन होती हैं। अति उत्तम किताबें खरीदी जानी चाहिए क्योंकि यह निवेश पुस्तकों में नहीं, स्वयं में है। सफल नाविक बनने के लिए नौकायन से जुड़ी पत्रिका प्रेरणा दे सकती है। इसी तरह आपको रोजाना मिलने वाले सहयोगी भी आपके विकास में सहायता करते हैं। संकुचित मनोवृत्ति के लोगों के साथ अपने संबंध सीमित रखने चाहिए। इसी तरह व्यायाम भी मानसिक और शारीरिक सेहत दोनों के विकास में सहायक होता है। सर्वेक्षण बताते हैं कि 16% लोग ही व्यायाम करते हैं। यह भी सत्य है कि व्यायाम से मन पर भी नियंत्रण करना सीख सकते हैं। मन, वचन और कर्म के विकास के लिए सही चयन खुद ही करना पड़ता है।"
+    };
+
+    const Q = [
+      {q:"कारक का सही अनुक्रम है :\n(A) संप्रदान कारक  (B) करण कारक\n(C) अधिकरण कारक  (D) अपादान कारक\n(E) संबंध कारक",o:["(B), (D), (A), (E), (C)","(B), (D), (E), (A), (C)","(B), (A), (D), (E), (C)","(B), (A), (C), (E), (D)"],a:2,e:"सही अनुक्रम: करण → संप्रदान → अपादान → संबंध → अधिकरण।"},
+      {q:"'गोदान' के आधार पर कौन से कथन सत्य हैं?\n(A) बेईमानी का धन जैसे आता है वैसे ही जाता है।\n(B) भाई का हक मारकर किसी को फलते-फूलते नहीं देखा।\n(C) गोबर को राय साहब के पास भेज देना।\n(D) भोला उधार देनेवाला आदमी नहीं है।\n(E) तुम जैसे मर्द साठे पर पाठे होते हैं।",o:["केवल (B), (C)","केवल (A), (B), (D)","केवल (A), (E)","केवल (A), (C), (E)"],a:1,e:"(A), (B), (D) हीरा के सत्य कथन हैं; कथन (E) धनिया ने होरी से कहा था।"},
+      {q:"“यह पंच नहीं हैं, पक्के राक्षस हैं, पक्के राक्षस। यह सब हमारी जगह है।” 'गोदान' उपन्यास में यह किसका कथन है?",o:["होरी","धनिया","गोबर","झिंगुरी सिंह"],a:1,e:"'गोदान' (1936) में यह कथन धनिया ने होरी से कहा है।"},
+      {q:"निम्न में से कौन सी पंक्ति और नाटक का मिलान सही नहीं है?\n(A) बकरी को क्या पता था मशक बन के रहेगी, पानी भरेंगे लोग, और कुछ न कहेगी - अंधेरी नगरी\n(B) दो आदमी जितना ज्यादा साथ रहें, एक हवा में साँस ले, उतना ही ज्यादा अपने को एक-दूसरे से अजनबी महसूस करें - आधे-अधूरे\n(C) निस्सन्देह। अनन्तदेवी के इंगित पर कुमारगुप्त नाच रहे हैं - एक घूँट\n(D) सौभाग्य और दुर्भाग्य मनुष्य की दुर्बलता के नाम हैं - ध्रुवस्वामिनी\n(E) सुना है, उनके भतीजे असदुल्लाह की शादी हो गयी - आगरा बाजार",o:["केवल (A), (C)","केवल (D), (E)","केवल (A), (B)","केवल (C), (D)"],a:0,e:"(A) सर्वेश्वरदयाल सक्सेना के 'बकरी' नाटक की तथा (C) प्रसाद के 'स्कन्दगुप्त' नाटक की पंक्ति है।"},
+      {q:"सूची-I (पत्रकार) से सूची-II (पत्र) का मिलान कीजिए:\nA. युगल किशोर शुक्ल — 1. उचित वक्ता\nB. दुर्गा प्रसाद मिश्र — 2. उदंत मार्तण्ड\nC. मदनमोहन मालवीय — 3. छत्तीसगढ़ मित्र\nD. माधव राव सप्रे — 4. अभ्युदय",o:["A-1, B-3, C-2, D-4","A-2, B-3, C-1, D-4","A-2, B-1, C-4, D-3","A-2, B-4, C-1, D-3"],a:2,e:"युगल किशोर-उदंत मार्तण्ड (1826), दुर्गाप्रसाद मिश्र-उचित वक्ता (1880), मालवीय-अभ्युदय (1907), सप्रे-छत्तीसगढ़ मित्र (1900)।"},
+      {q:"“इस बार मोर्चे पर जाना पड़ेगा। हिन्दू राज कायम करने के लिए पहले गाँव में ही लोहा लेना पड़ेगा।” 'मैला आँचल' उपन्यास में तहसीलदार हरगौरी सिंह किससे कहते हैं?",o:["काली टोपीवाले नौजवानों से","गाँधी टोपीवाले से","लाल टोपीवाले से","सफेद टोपीवाले से"],a:0,e:"'मैला आँचल' (1954) में तहसीलदार हरगौरी सिंह यह कथन 'काली टोपीवाले नौजवानों से' कहते हैं।"},
+      {q:"स्त्री विमर्श के संदर्भ में कौन-से कथन सत्य हैं?\n(A) सावित्री बाई फुले ने स्त्रियों की शिक्षा के लिए काम किया।\n(B) इस विमर्श की एक महत्वपूर्ण पुस्तक है सुशान बेसनेट की फेमिनिस्ट एक्सपीरिएन्सेज।\n(C) अमेरिका में राष्ट्रीय महिला संगठन का गठन 1980 में किया गया।\n(D) ओमप्रकाश वाल्मीकि और मोहनदास नैमिशराय स्त्री विमर्श के प्रमुख लेखक हैं।\n(E) नारीवाद पूँजीवादी पितृसत्ता का समर्थक है।",o:["केवल (B), (C), (D)","केवल (A), (B)","केवल (A), (C), (E)","केवल (D), (E)"],a:1,e:"(A) और (B) सत्य हैं। अमेरिका में राष्ट्रीय महिला संगठन 1966 में बना; वाल्मीकि व नैमिशराय दलित विमर्श के लेखक हैं।"},
+      {q:"रचनाकारों एवं रचना का सही सुमेलित युग्म चुनिए:\n(A) सोमप्रभसूरि - कुमारपाल प्रतिबोध\n(B) जैनाचार्य मेरुतुंग - रणमल्ल छंद\n(C) नरपति नाल्ह - बीसलदेव रासो\n(D) श्रीधर - प्रबंध चिंतामणि\n(E) भट्टकेदार - जयचंद प्रकाश",o:["(B), (D), (E)","(A), (B), (C)","(A), (C), (E)","(C), (D), (E)"],a:2,e:"(A), (C), (E) सही हैं। 'प्रबंध चिंतामणि' मेरुतुंग की तथा 'रणमल्ल छंद' श्रीधर की कृति है।"},
+      {q:"“अरे भाई, रात होती है, अँधेरा होता है तो तुम चाहो या ना चाहो, प्रभात का प्रकाश स्वयमेव उतर आता है कि नहीं?” 'उठ जाग मुसाफिर' निबन्ध में उपरोक्त पंक्तियाँ किस पात्र द्वारा कही गई हैं?",o:["रूप्पन बाबू","मनोहर बाबू","जगदीश बाबू","प्रकाश बाबू"],a:2,e:"विवेकी राय के ललित निबन्ध 'उठ जाग मुसाफिर' (2012) में ये पंक्तियाँ जगदीश बाबू (मास्टर साहब) की हैं।"},
+      {q:"निम्नलिखित में से कौन से युग्म सही हैं?\n(A) संवृत्त स्वर - उ  (B) स्पर्श व्यंजन - क\n(C) विवृत स्वर - अ  (D) संघर्षी व्यंजन - आ\n(E) लुंठित - ल",o:["केवल (A), (D)","केवल (A), (B)","केवल (B), (C)","केवल (D), (E)"],a:1,e:"(A) संवृत्त स्वर-उ और (B) स्पर्श व्यंजन-क सही हैं। विवृत स्वर 'आ' है और लुंठित 'र' है।"},
+      {q:"हरिवंशराय बच्चन ने अपनी आत्मकथा कितने खंडों में लिखी है?",o:["तीन","चार","पाँच","दो"],a:1,e:"चार खंड: क्या भूलूँ क्या याद करूँ (1969), नीड़ का निर्माण फिर (1970), बसेरे से दूर (1978), दशद्वार से सोपान तक (1985)।"},
+      {q:"हजारी प्रसाद द्विवेदी के 'नाखून क्यों बढ़ते हैं' निबंध के अनुसार मानव शरीर का अध्ययन करने वाले किन वैज्ञानिकों का निश्चित मत है कि मानव-चित्त की भाँति मानव शरीर में भी बहुत सी अभ्यासजन्य सहज वृत्तियाँ रह गई हैं?",o:["मनोवैज्ञानिकों","रसायन वैज्ञानिकों","प्राणी वैज्ञानिकों","भौतिक वैज्ञानिकों"],a:2,e:"'नाखून क्यों बढ़ते हैं' के अनुसार यह प्राणी वैज्ञानिकों का निश्चित मत है।"},
+      {q:"'जामुन का पेड़' के आधार पर सूची-I (पात्र) का सूची-II (वाक्य) से मिलान कीजिए:\nA. सेक्रेटरी — 1. अच्छा हुआ कि तना तुम्हारे कूल्हे पर गिरा, अगर कमर पर गिरता तो रीढ़ की हड्डी टूट जाती।\nB. क्लर्क — 2. मगर इस तरह तो मैं मर जाऊँगा।\nC. माली — 3. हमारा विभाग किसी हालत में इस फलदार वृक्ष को काटने की इजाजत नहीं दे सकता।\nD. आदमी — 4. मगर एक आदमी की जान का सवाल है।",o:["A-3, B-1, C-2, D-4","A-3, B-4, C-1, D-2","A-2, B-4, C-1, D-3","A-1, B-2, C-3, D-4"],a:1,e:"कृष्णचन्दर के 'जामुन का पेड़' में: सेक्रेटरी-3, क्लर्क-4, माली-1, आदमी-2।"},
+      {q:"निम्नलिखित में से कौन से युग्म सही हैं?\n(A) मूर्खता मेरी जन्मजात विरासत थी - मुर्दहिया\n(B) कर्म बहुत से आघात सहने का एकमात्र उपाय होता है - एक बूँद सहसा उछली\n(C) जनविज्ञान की पहली कसौटी रंग की है - माटी की मूरतें\n(D) आरंभ जितना महत्वपूर्ण होता है, अन्त उतना ही महत्व हीन - आवारा मसीहा\n(E) किसी भी शासन के दो प्रमुख अंग होते हैं - सुरक्षा और विधि व्यवस्था - क्या भूलूँ क्या याद करूँ",o:["(A), (B), (C)","(A), (D), (E)","(B), (C), (D)","(A), (C), (D)"],a:1,e:"(A) मुर्दहिया (2010), (D) आवारा मसीहा (1974) और (E) क्या भूलूँ क्या याद करूँ (1969) सही युग्म हैं।"},
+      {q:"निम्नलिखित में से कौन से युग्म सही हैं?\n(A) विलियम वर्ड्सवर्थ - स्वच्छन्दतावाद\n(B) क्रोंचे - अभिव्यंजनावाद\n(C) अरस्तू - त्रासदी\n(D) लांजाइनस - नयी समीक्षा\n(E) ऐलन टेट - संरचना और बनावट",o:["केवल (A), (D)","केवल (A), (B), (C)","केवल (B), (E)","केवल (D), (E), (A)"],a:1,e:"(A), (B) और (C) सही हैं। लांजाइनस उदात्त सिद्धांत से संबंधित हैं।"},
+      {q:"सूची-I (उच्चारण) से सूची-II (व्यंजन) का मिलान कीजिए:\nA. कंठ्य — 1. ट\nB. मूर्धन्य — 2. क\nC. दन्त्य — 3. प\nD. ओष्ठ्य — 4. त",o:["A-3, B-1, C-2, D-4","A-2, B-1, C-4, D-3","A-2, B-4, C-1, D-3","A-3, B-1, C-4, D-2"],a:1,e:"कंठ्य-क, मूर्धन्य-ट, दन्त्य-त, ओष्ठ्य-प।"},
+      {q:"'बिम्ब' के संदर्भ में निम्नलिखित में से कौन से कथन सही हैं?\n(A) दृश्य बिम्ब आकार वाले होते हैं।\n(B) श्रव्य बिम्ब का ग्रहण कर्णेन्द्रिय के द्वारा होता है।\n(C) जटिल बिम्ब में अनुभूति का बिम्ब सरल होता है।\n(D) सरल अनुभूतियों से प्रेरित बिम्ब मिश्र बिम्ब कहलाते हैं।\n(E) मिश्र बिम्ब में मिश्र अनुभूति का बिम्ब सरल बिम्ब कहलाता है।",o:["केवल (C), (D)","केवल (A), (B)","केवल (D), (E)","केवल (E), (C)"],a:1,e:"केवल कथन (A) और (B) सही हैं।"},
+      {q:"सूची-I (पात्र) से सूची-II (उपन्यास) का मिलान कीजिए:\nA. सनीचर — 1. झूठासच\nB. भट्टिनी — 2. मैला आँचल\nC. कमली — 3. रागदरबारी\nD. जयदेवपुरी — 4. बाणभट्ट की आत्मकथा",o:["A-3, B-2, C-1, D-4","A-2, B-3, C-4, D-1","A-3, B-4, C-2, D-1","A-3, B-2, C-4, D-1"],a:2,e:"सनीचर-रागदरबारी, भट्टिनी-बाणभट्ट की आत्मकथा, कमली-मैला आँचल, जयदेवपुरी-झूठासच।"},
+      {q:"सूची-I (नाटककार) से सूची-II (नाटक) का मिलान कीजिए:\nA. हरिकृष्ण प्रेमी — 1. मत्स्यगंधा\nB. उदयशंकर भट्ट — 2. तौलिए\nC. जयशंकर प्रसाद — 3. शिवासाधना\nD. उपेन्द्रनाथ अश्क — 4. कामना",o:["A-2, B-1, C-3, D-4","A-1, B-2, C-3, D-4","A-2, B-3, C-1, D-4","A-3, B-1, C-4, D-2"],a:3,e:"प्रेमी-शिवासाधना (1937), भट्ट-मत्स्यगंधा, प्रसाद-कामना (1927), अश्क-तौलिए।"},
+      {q:"“'आकाशदीप' कहानी में प्रेम और घृणा की गहन आवेगमयता की गहरी टकराहट है।” उपरोक्त कथन के लेखक हैं :",o:["आचार्य रामचन्द्र शुक्ल","बच्चन सिंह","हजारीप्रसाद द्विवेदी","डॉ. नगेन्द्र"],a:1,e:"यह कथन डॉ. बच्चन सिंह की पुस्तक 'हिन्दी साहित्य का दूसरा इतिहास' से है।"},
+      {q:"'आवारा मसीहा' के आधार पर निम्नलिखित में से कौन से कथन असत्य हैं?\n(A) नागपुर के कांग्रेस अधिवेशन में देशबंधु चाहते थे कि असहयोग का प्रस्ताव पास हो।\n(B) देशबन्धु अपने खर्चे पर 200 प्रतिनिधियों का दल लेकर आए थे।\n(C) देशबंधु दास ने घोषणा की थी कि वे अपनी वकालत छोड़ देंगे।\n(D) देशबंधु दास की आय और उनके ऐश्वर्य की कोई सीमा न थी।\n(E) देशबंधु के वकालत छोड़ने के समय शरत् बाबू बड़ोदरा में रहते थे।",o:["(A), (C), (D)","(A), (D), (E)","(A), (B), (E)","(B), (C), (E)"],a:2,e:"विष्णु प्रभाकर कृत 'आवारा मसीहा' (1974) के आधार पर (A), (B), (E) कथन असत्य हैं।"},
+      {q:"“उत्तर अपभ्रंश ही पुरानी हिंदी है”, यह कथन किस विद्वान का है?",o:["रामचन्द्र शुक्ल","चन्द्रधर शर्मा गुलेरी","हजारी प्रसाद द्विवेदी","महावीर प्रसाद द्विवेदी"],a:1,e:"चन्द्रधर शर्मा गुलेरी ने 1921 की नागरी प्रचारिणी पत्रिका में यह कथन दिया था।"},
+      {q:"कामता प्रसाद गुरु ने व्युत्पत्ति के अनुसार सार्वनामिक विशेषण के कितने भेद माने हैं?",o:["दो","तीन","चार","पाँच"],a:0,e:"कामता प्रसाद गुरु ने व्युत्पत्ति के अनुसार दो भेद माने हैं: मूल सर्वनाम और यौगिक सर्वनाम।"},
+      {q:"अज्ञेय की रचनाओं के आधार पर सूची-I (पंक्ति) से सूची-II (रचना) का मिलान कीजिए:\nA. आदमी का घर जब जलता है, तब उसे दुख होता है — 1. विपथगा\nB. वह चाहता था, एकदम इन सबके जीवन से निकल जाए — 2. द्रोही\nC. धर्म? वही धर्म, जिसे तुम एक स्कूल की नौकरी के लिए बेच खाते हो? — 3. गैंग्रीन\nD. मुझे ऐसा लग रहा था कि इस घर पर जो छाया घिरी हुई है, वह अज्ञात रहकर भी मानो मुझे वश में कर रही है। — 4. हरसिंगार",o:["A-2, B-4, C-1, D-3","A-1, B-4, C-2, D-3","A-2, B-3, C-1, D-4","A-4, B-2, C-1, D-3"],a:0,e:"सही मिलान: A-द्रोही (2), B-हरसिंगार (4), C-विपथगा (1), D-गैंग्रीन/रोज़ (3)।"},
+      {q:"निम्नलिखित रचनाओं के उनकी विधाओं के साथ सुमेलित सही युग्म कौन से हैं?\n(A) भोलाराम का जीव - व्यंग्य\n(B) नेत्रदान - आत्मकथा\n(C) मुर्दहिया - कहानी\n(D) कुसुमांजलि - नाटक\n(E) आवारा मसीहा - जीवनी",o:["(C), (D), (E)","(A), (B), (D)","(D), (E)","(A), (E)"],a:3,e:"'भोलाराम का जीव' (व्यंग्य-परसाई) और 'आवारा मसीहा' (जीवनी-विष्णु प्रभाकर) सही हैं। 'मुर्दहिया' आत्मकथा है।"},
+      {q:"इनमें से सही युग्म कौन से हैं?\n(A) कला विवेचन - कुमार विमल\n(B) शब्द और स्मृति - निर्मल वर्मा\n(C) नयी कविता के प्रतिमान - नामवर सिंह\n(D) आधुनिकता के पहलू - विपिन कुमार अग्रवाल\n(E) नयी कविता स्वरूप और समस्याएँ - लक्ष्मीकांत वर्मा",o:["(A), (B), (D)","(B), (A), (E)","(A), (E), (C)","(B), (C), (E)"],a:0,e:"(A), (B), (D) सही हैं। 'नयी कविता के प्रतिमान' लक्ष्मीकांत वर्मा की तथा 'नयी कविता: स्वरूप और समस्याएँ' जगदीश गुप्त की कृति है।"},
+      {q:"“चढ़ली जवानी मोरा अंग अंग फड़के से, कब होइहै गवना हमार भउजियाऽऽऽ” 'मैला आँचल' के इस गीत का प्रकार निम्न में से कौन-सा है?",o:["सोहर गीत","कटनी गीत","भड़जिया गीत","कजरी गीत"],a:2,e:"यह 'भड़जिया गीत' है, जिसे गाड़ीवानों का दल पक्की सड़क पर गाड़ी हाँकते हुए गाता है।"},
+      {q:"'मुर्दहिया' के संदर्भ में निम्नलिखित में कौन से कथन असत्य हैं?\n(A) शांई के शरपतवा के शांप बोलेला, शांई मरि शिटकुनिया शें शपशपाशप।\n(B) धर्मदेव मिश्र स्वयं कवि थे। कवि होने के नाते उन्होंने अपना उपनाम 'रमेश' रख रखा था।\n(C) जब मैंने अपनी माँ को बताया कि चिन्तामणि सिंह ने मुझे बत्तीस साल पुराना चावल खिलाया।\n(D) हिन्दी न बोलने वाले लोगों को छोटा 'स' तथा बड़ा 'श' के बीच लिखते समय या बोलते समय फर्क करना नहीं आता।\n(E) इस संदर्भ में एक अफवाह उड़ी कि 7 जून, 1965 को परिणाम आने वाला है।",o:["केवल (B), (D), (E)","केवल (B), (C), (E)","केवल (C), (D), (E)","केवल (A), (B), (C)"],a:1,e:"'मुर्दहिया' के संदर्भ में (B), (C) और (E) असत्य कथन हैं।"},
+      {q:"'ध्रुवस्वामिनी' नाटक के संदर्भ में निम्न में से कौन से कथन सत्य हैं?\n(A) ध्रुवदेवी को लेकर क्या साम्राज्य से भी हाथ धोना पड़ेगा?\n(B) मैं उपहार में देने की वस्तु हूँ।\n(C) यहाँ ऐसी निर्लज्जता का नाटक मैं नहीं देखना चाहती।\n(D) यहाँ मर्द रामगुप्त अपने पिता की तरह दिग्विजय करने निकला था।\n(E) तुम्हारा और मेरा जीवन मरण साथ नहीं हो सकता।",o:["केवल (B), (D)","केवल (A), (C)","केवल (D), (E)","केवल (B), (E)"],a:1,e:"'ध्रुवस्वामिनी' (1933) में (A) रामगुप्त का तथा (C) ध्रुवस्वामिनी का सत्य कथन है।"},
+      {q:"“चूरन अमलबेद का भारी\nजिसको खाते कृष्ण मुरारी\nमेरा पाचक है पचलोना\nजिसको खाता श्याम सलोना”\nपंक्तियाँ 'अन्धेर नगरी' नाटक के किस अंक से ली गई हैं?",o:["चौथा अंक","तीसरा अंक","पहला अंक","दूसरा अंक"],a:3,e:"ये पंक्तियाँ भारतेन्दु कृत 'अन्धेर नगरी' (1881) के दूसरे अंक में पाचकवाला गाता है।"},
+      {q:"प्रकाशन वर्ष की दृष्टि से उपन्यासों का सही क्रम क्या है?\n(A) त्रिवेणी  (B) परीक्षा गुरु\n(C) चंद्रकांता  (D) तारा\n(E) आदर्श हिन्दू",o:["(B), (A), (C), (D), (E)","(A), (B), (C), (D), (E)","(B), (C), (A), (E), (D)","(C), (A), (B), (D), (E)"],a:0,e:"UGC उत्तरमाला में विकल्प (A) माना गया। वास्तविक प्रकाशन क्रम: परीक्षा गुरु (1882), चंद्रकांता (1888), त्रिवेणी (1890), तारा (1902), आदर्श हिन्दू (1915)।"},
+      {q:"'निपुणिका' कौन से उपन्यास की पात्र है?",o:["आपका बंटी","जिन्दगीनामा","बाणभट्ट की आत्मकथा","परीक्षा गुरु"],a:2,e:"निपुणिका (निउनिया) हजारीप्रसाद द्विवेदी कृत 'बाणभट्ट की आत्मकथा' (1946) की प्रमुख पात्र है।"},
+      {q:"अज्ञेय के मनोविश्लेषणात्मक उपन्यास 'शेखर : एक जीवनी' की प्रमुख स्त्री पात्र कौन है? (अतिरिक्त अभ्यास प्रश्न)",o:["मालती","शशि","सुनीता","कनक"],a:1,e:"'शेखर : एक जीवनी' के प्रमुख पात्र शेखर, शशि, सरस्वती और शारदा हैं। यह फ्लैशबैक शैली में लिखा गया है।"},
+      {q:"आचार्य रामचन्द्र शुक्ल के निबंध संग्रह 'चिंतामणि' भाग-1 का प्रकाशन पहले किस नाम से हुआ था? (अतिरिक्त अभ्यास प्रश्न)",o:["विचार वीथी","रस मीमांसा","त्रिवेणी","विचार प्रवाह"],a:0,e:"यह संग्रह पहले 1930 ई. में 'विचार वीथी' नाम से छपा था और 1939 ई. में 'चिंतामणि' भाग-1 के रूप में प्रकाशित हुआ।"},
+      {q:"प्रसिद्ध आलोचना ग्रंथ 'कबीर' (1942) के लेखक कौन हैं? (अतिरिक्त अभ्यास प्रश्न)",o:["आचार्य रामचन्द्र शुक्ल","आचार्य हजारीप्रसाद द्विवेदी","डॉ. रामकुमार वर्मा","बाबू श्यामसुंदर दास"],a:1,e:"आचार्य हजारीप्रसाद द्विवेदी ने 'कबीर' (1942) ग्रंथ लिखा और कबीर को 'वाणी का डिक्टेटर' कहा।"},
+      {q:"'प्रेमचंद घर में' (1944) जीवनी की लेखिका कौन हैं? (अतिरिक्त अभ्यास प्रश्न)",o:["मन्नू भंडारी","शिवरानी देवी","महादेवी वर्मा","कृष्णा सोबती"],a:1,e:"'प्रेमचंद घर में' मुंशी प्रेमचंद की पत्नी शिवरानी देवी द्वारा रचित प्रसिद्ध जीवनी है।"},
+      {q:"'कानों में कंगना' कहानी संवत् 1970 में कौन-सी पत्रिका में प्रकाशित हुई?",o:["सरस्वती","कविवचन सुधा","इंदु","हिंदी प्रदीप"],a:2,e:"राधिका रमण प्रसाद सिंह की यह कहानी संवत् 1970 (1913 ई.) में 'इंदु' पत्रिका में प्रकाशित हुई थी।"},
+      {q:"पूर्वी हिन्दी का विकास किस अपभ्रंश से हुआ है?",o:["शौरसेनी अपभ्रंश","अर्ध मागधी अपभ्रंश","महाराष्ट्री अपभ्रंश","मागधी अपभ्रंश"],a:1,e:"पूर्वी हिन्दी (अवधी, बघेली, छत्तीसगढ़ी) का विकास अर्ध मागधी अपभ्रंश से हुआ है।"},
+      {q:"सूची-I (पत्रिका/पत्र) से सूची-II (संपादक) का मिलान कीजिए:\nA. हिंदी बंगवासी — 1. राजा राम मोहन राय\nB. उदंत मार्तंड — 2. योगेशचन्द्र वसु\nC. बंगदूत — 3. रामकृष्ण वर्मा\nD. भारत जीवन — 4. जुगुल किशोर",o:["A-2, B-1, C-4, D-3","A-2, B-4, C-1, D-3","A-4, B-2, C-1, D-3","A-3, B-1, C-4, D-2"],a:1,e:"हिंदी बंगवासी-योगेशचन्द्र वसु, उदंत मार्तंड-जुगुल किशोर, बंगदूत-राजा राममोहन राय, भारत जीवन-रामकृष्ण वर्मा।"},
+      {q:"निम्नलिखित में से कौन से युग्म सही हैं?\n(A) ह्रस्व स्वर - अ  (B) दीर्घ स्वर - इ\n(C) दीर्घ स्वर - आ  (D) प्लुत - ई\n(E) ह्रस्व स्वर - उ",o:["(A), (C), (B)","(B), (A), (D)","(A), (C), (E)","(C), (B), (D)"],a:2,e:"ह्रस्व स्वर (अ, इ, उ, ऋ) व दीर्घ स्वर (आ, ई, ऊ) के अनुसार (A), (C), (E) सही हैं।"},
+      {q:"निम्नलिखित में से कौन से युग्म सही हैं?\n(A) स्वामी गोकुलनाथ - चौरासी वैष्णवन की वार्ता\n(B) ओंकार शरद - राम मनोहर लोहिया\n(C) जगदीश चन्द्र माथुर - जिन्होंने जीना जाना\n(D) तेज बहादुर चौधरी - अग्निसेतु\n(E) भारतेन्दु - सुकवि संकीर्तन",o:["(B), (C) और (A)","(A), (E) और (D)","(B), (D) और (E)","(C), (D) और (A)"],a:0,e:"(A), (B), (C) सही हैं। 'अग्निसेतु' विष्णु चन्द्र शर्मा की और 'सुकवि संकीर्तन' महावीर प्रसाद द्विवेदी की रचना है।"},
+      {q:"भारतेन्दु कृत 'सती प्रताप' नाटक का नाट्यरूप कौन-सा है?",o:["प्रहसन","गीतिरूपक","ऑपेरा","लास्य रूपक"],a:1,e:"भारतेन्दु कृत 'सती प्रताप' (1885) का नाट्यरूप 'गीतिरूपक' है।"},
+      {q:"सूची-I (रचनाकार) से सूची-II (रचना) का मिलान कीजिए:\nA. नागार्जुन — 1. बुनी हुई रस्सी\nB. भवानीप्रसाद मिश्र — 2. पाषाणी\nC. अज्ञेय — 3. महाराणा का महत्व\nD. जयशंकर प्रसाद — 4. हरी घास पर क्षण भर",o:["A-1, B-2, C-3, D-4","A-1, B-4, C-3, D-2","A-2, B-1, C-4, D-3","A-2, B-3, C-4, D-1"],a:2,e:"नागार्जुन-पाषाणी (1947), भवानीप्रसाद मिश्र-बुनी हुई रस्सी (1971), अज्ञेय-हरी घास पर क्षण भर (1949), प्रसाद-महाराणा का महत्व (1914)।"},
+      {q:"पं. गोविन्दवल्लभ पंत विरचित नाटक 'वरमाला' किस पुराण की कथा पर आधारित है?",o:["विष्णु पुराण","स्कन्द पुराण","मार्कण्डेय पुराण","शिव पुराण"],a:2,e:"'वरमाला' भावनाटक मार्कण्डेय पुराण की कथा पर आधारित है।"},
+      {q:"'चंदन बाला रास' की रचना कब हुई है?",o:["1209 ई.","1200 ई.","1231 ई.","1213 ई."],a:1,e:"'चंदन बाला रास' 1200 ई. में जैन कवि आसगु द्वारा रचित 35 छंदों का खण्डकाव्य है।"},
+      {q:"'भारत वर्ष की उन्नति कैसे हो सकती है' निबन्ध को भारतेन्दु हरिश्चन्द्र ने पहले व्याख्यान के रूप में किस मेले में प्रस्तुत किया था?",o:["कुंभ मेले में","नौचंदी मेले में","सोनपुर मेले में","ददरी मेले में"],a:3,e:"1884 ई. में बलिया के ददरी मेले में आयोजित आर्य-देशोपकारिणी सभा में यह व्याख्यान प्रस्तुत हुआ।"},
+      {q:"मनोविश्लेषणवाद से संबंधित निम्न में से कौन-सी मान्यताएँ सही हैं?\n(A) फ्रायड के अनुसार कला और धर्म दोनों का उद्भव अवचेतन मानस की संचित प्रेरणाओं और इच्छाओं से होता है।\n(B) एडलर के मनोविज्ञान में आत्म स्थापन की प्रवृत्ति प्रमुख है।\n(C) कला और साहित्य पर फ्रायड के विचारों का सतही प्रभाव पड़ा।\n(D) मनोविश्लेषण केवल फ्रायड के सिद्धांतों तक सीमित है।\n(E) इडिपस कॉम्प्लेक्स का फ्रायड के सिद्धांत में महत्व नहीं है।",o:["केवल (C), (D)","केवल (A), (B)","केवल (D), (E)","केवल (C), (E)"],a:1,e:"मनोविश्लेषणवाद के संबंध में केवल (A) और (B) मान्यताएँ सही हैं।"},
+      {q:"निम्नलिखित काव्य रचनाओं का सही कालक्रम क्या है?\n(A) लहर  (B) कुकुरमुत्ता\n(C) कला और बूढ़ा चाँद  (D) निहार\n(E) सांध्यगीत",o:["(D), (B), (C), (A), (E)","(B), (A), (C), (D), (E)","(B), (D), (A), (E), (C)","(D), (A), (E), (B), (C)"],a:3,e:"नीहार (1930) → लहर (1933) → सांध्यगीत (1936) → कुकुरमुत्ता (1942) → कला और बूढ़ा चाँद (1959)।"},
+      {q:"नागार्जुन के उपन्यासों को कालक्रम के अनुसार व्यवस्थित करें:\n(A) बाबा बटेसरनाथ  (B) बलचनमा\n(C) नई पौध  (D) रतिनाथ की चाची\n(E) वरुण के बेटे",o:["(A), (B), (C), (D), (E)","(D), (B), (C), (A), (E)","(B), (C), (D), (A), (E)","(B), (E), (D), (C), (A)"],a:1,e:"रतिनाथ की चाची (1948) → बलचनमा (1952) → नई पौध (1953) → बाबा बटेसरनाथ (1954) → वरुण के बेटे (1957)।"},
+      {q:"निम्नलिखित में से कौन से युग्म सही हैं?\n(A) कहानी - कंकाल  (B) उपन्यास - तितली\n(C) नाटक - संग्राम  (D) उपन्यास - साहित्य का उद्देश्य\n(E) संस्मरण - गबन",o:["केवल (A), (D)","केवल (B), (C)","केवल (D), (E)","केवल (A), (E)"],a:1,e:"'तितली' (1934) प्रसाद का उपन्यास और 'संग्राम' (1922) प्रेमचंद का नाटक है।"},
+      {q:"सूची-I (रचनाकार) से सूची-II (रचना) का मिलान कीजिए:\nA. भारतेन्दु हरिश्चन्द्र — 1. जनमेजय का नागयज्ञ\nB. जयशंकर प्रसाद — 2. जय-पराजय\nC. उपेन्द्रनाथ अश्क — 3. कलंकी\nD. लक्ष्मीनारायण लाल — 4. मुद्राराक्षस",o:["A-4, B-1, C-2, D-3","A-1, B-2, C-3, D-4","A-4, B-3, C-2, D-1","A-3, B-2, C-4, D-1"],a:0,e:"भारतेन्दु-मुद्राराक्षस (1878), प्रसाद-जनमेजय का नागयज्ञ (1926), अश्क-जय-पराजय (1937), लाल-कलंकी (1969)।"},
+      {q:"निम्न में से कौन से कथन सत्य नहीं हैं?\n(A) दयानारायण निगम ने अध्यापक पूर्ण सिंह के 'शिवशम्भू के चिट्ठे' की आलोचना 'जमाना' में की - रामचन्द्र शुक्ल\n(B) बालमुकुन्द गुप्त ने बैसवाड़ी के मूल वासी 'सरस्वती' संपादक हजारी प्रसाद द्विवेदी पर कठोर व्यंग्य किया था - राम विलास शर्मा\n(C) अच्छी हिन्दी बस एक व्यक्ति लिखता था, और वो था 'बालमुकुन्द गुप्त' - आचार्य हजारी प्रसाद द्विवेदी\n(D) उस शेर को पढ़कर मैं रात भर बेकरार रहा, मजे ले लेकर बार-बार पढ़ता और झूमता था - पद्मसिंह शर्मा\n(E) भला इस संसार को बनाने का क्या काम था, व्यर्थ इतने उल्लू एक संग पिंजड़े में बन्द कर दिए - भारतेन्दु",o:["केवल (D), (E)","केवल (C), (D)","केवल (A), (B), (C)","केवल (B), (D), (E)"],a:2,e:"(A), (B), (C) असत्य हैं; 'शिवशम्भू के चिट्ठे' बालमुकुन्द गुप्त के हैं और (B)-(C) में महावीर प्रसाद द्विवेदी होने चाहिए थे।"},
+      {q:"सूची-I (उपभाषाएँ) से सूची-II (बोलियाँ) का मिलान कीजिए:\nA. पश्चिमी हिन्दी — 1. अवधी\nB. पूर्वी हिन्दी — 2. गढ़वाली\nC. बिहारी — 3. ब्रजभाषा\nD. पहाड़ी — 4. भोजपुरी",o:["A-2, B-4, C-1, D-3","A-3, B-1, C-4, D-2","A-3, B-4, C-1, D-2","A-4, B-3, C-1, D-2"],a:1,e:"पश्चिमी हिन्दी-ब्रजभाषा, पूर्वी हिन्दी-अवधी, बिहारी-भोजपुरी, पहाड़ी-गढ़वाली।"},
+      {q:"“भारत की यह विशेषता रही है कि वह अनेक जातियों को घोंटकर एक जाति बना देता है।” उपरोक्त पंक्तियों की रचना और रचनाकार हैं :",o:["हिंदी साहित्य की भूमिका - हजारीप्रसाद द्विवेदी","संस्कृति के चार अध्याय - रामधारी सिंह दिनकर","मेरी तिब्बत यात्रा - राहुल सांकृत्यायन","क्या भूलूँ क्या याद करूँ - हरिवंश राय बच्चन"],a:1,e:"ये पंक्तियाँ दिनकर की कृति 'संस्कृति के चार अध्याय' से उद्धृत हैं।"},
+      {q:"निम्न में से कौन से युग्म सही हैं?\n(A) फोर्टविलियम कॉलेज - 1800 ई.\n(B) हिन्दू कॉलेज - 1817 ई.\n(C) ब्रह्म समाज - 1824 ई.\n(D) आर्य समाज - 1870 ई.\n(E) प्रार्थना समाज - 1862 ई.",o:["केवल (A), (E)","केवल (A), (B)","केवल (B), (D)","केवल (C), (E)"],a:1,e:"(A) और (B) सही हैं। ब्रह्म समाज (1828), प्रार्थना समाज (1867) तथा आर्य समाज (1875) में स्थापित हुए।"},
+      {q:"सूची-I (रचना) से सूची-II (रचनाकार) का मिलान कीजिए:\nA. माटी की मूरतें — 1. रमणिका गुप्ता\nB. ठकुरी बाबा — 2. कृष्ण चंदर\nC. जामुन का पेड़ — 3. रामवृक्ष बेनीपुरी\nD. आपहुदरी — 4. महादेवी वर्मा",o:["A-2, B-4, C-1, D-3","A-3, B-4, C-2, D-1","A-3, B-4, C-1, D-2","A-2, B-1, C-4, D-3"],a:1,e:"माटी की मूरतें-बेनीपुरी, ठकुरी बाबा-महादेवी वर्मा, जामुन का पेड़-कृष्ण चंदर, आपहुदरी-रमणिका गुप्ता।"},
+      {q:"'राग दरबारी' में वर्णित शिवपालगंज में स्थित कॉलेज का क्या नाम था?",o:["गंगामल विद्यालय इंटर कॉलेज","छंगामल विद्यालय इंटर कॉलेज","वैद्यजी विद्यालय इंटर कॉलेज","रंगनाथ विद्यालय इंटर कॉलेज"],a:1,e:"श्रीलाल शुक्ल के उपन्यास 'राग दरबारी' (1968) में कॉलेज का नाम 'छंगामल विद्यालय इंटर कॉलेज' है।"},
+      {q:"“दीक्षित परसराम दादौ है विदित नाम\nजिन कीने यज्ञ जा की जग में बड़ाई है .......”\nइन पंक्तियों से निर्मित छंद में रीतिकाल के किस कवि ने अपना परिचय दिया है?",o:["रसनिधि","वृंद","सेनापति","हठी जी"],a:2,e:"इन पंक्तियों में रीतिकाल के ऋतु-वर्णन प्रसिद्ध कवि 'सेनापति' ने अपना परिचय दिया है।"},
+      {q:"'एक और द्रोणाचार्य' नाटक के अन्तर्गत कौन-सा पात्र लीला का समरूपी है?",o:["अरविंद","कृपी","अश्वत्थामा","अनुराधा"],a:1,e:"शंकर शेष के नाटक 'एक और द्रोणाचार्य' (1977) में लीला का समरूपी पात्र द्रोणाचार्य की पत्नी 'कृपी' है।"},
+      {q:"इन निबंधों में से कौन सा निबंध संकलन विद्यानिवास मिश्र जी का नहीं है?",o:["छितवन की छाँह","परंपरा बंधन नहीं","प्रिया नीलकंठी","अंगद की नियति"],a:2,e:"'प्रिया नीलकंठी' (1968) कुबेरनाथ राय का निबंध संकलन है, शेष विद्यानिवास मिश्र के हैं।"},
+      {q:"'अंधेरे में' कविता का 1964 में 'आशंका के द्वीप अंधेरे में' नाम से प्रकाशन किस पत्रिका में हुआ?",o:["माधुरी","कल्पना","चाँद","प्रभा"],a:1,e:"मुक्तिबोध की 'अंधेरे में' कविता का प्रकाशन 1964 में 'कल्पना' पत्रिका में हुआ था।"},
+      {q:"भीष्म साहनी की रचनाओं के आधार पर सूची-I (रचना) से सूची-II (रचना वर्ष) का मिलान कीजिए:\nA. पाली — 1. 1998\nB. डायन — 2. 1984\nC. भटकती राख — 3. 1981\nD. शोभायात्रा — 4. 1966",o:["A-1, B-4, C-3, D-2","A-2, B-1, C-4, D-3","A-1, B-4, C-2, D-3","A-2, B-4, C-1, D-3"],a:1,e:"UGC उत्तरमाला के अनुसार A-2, B-1, C-4, D-3 (नोट: 'पाली' का वास्तविक प्रकाशन वर्ष 1989 है)।"},
+      {q:"सही पंक्तियों को कहानी के साथ सुमेलित सही युग्म चुनिए:\n(A) उसे बार-बार यह लग रहा था कि उसकी देशभक्ति सच्ची देशभक्ति नहीं वरन् मजाक है। - राही\n(B) मैं रसाल की डाली थाम कर पास ही खड़ा था। - पिता\n(C) मैंने देखा, प्रकाश से धुंधले नीले आकाश के तट पर जो चमगादड़ नीरव उड़ान से चक्कर काट रहे हैं। - परिंदे\n(D) उसके अंदर प्रकाश है, बाहर आशा। विपत्ति अपना सारा दल-बल लेकर आए - ईदगाह\n(E) हाथ धोते समय वह हेमा की उन चूड़ियों से भरी कलाइयों को बेझिझक देखता रहा - राजा निरबंसिया",o:["केवल (C), (E)","केवल (A), (D)","केवल (A), (B)","केवल (B), (C)"],a:1,e:"(A) 'राही' (अनीता का कथन) और (D) 'ईदगाह' (अमीना का कथन) सही युग्म हैं।"},
+      {q:"'सुदामा चरित्र' के रचनाकार हैं :",o:["स्वामी हरिदास","रसखान","हितहरिवंश","नरोत्तमदास"],a:3,e:"'सुदामा चरित्र' सवैया छंद में रचित नरोत्तमदास का प्रसिद्ध खण्डकाव्य है।"},
+      {q:"'प्रतिभा' काव्य हेतु से संबंधित पंक्तियों के रचनाकारों के सही युग्म कौन से हैं?\n(A) तस्य च कारणं कविगता केवला प्रतिभा चा - वाग्भट्ट प्रथम\n(B) प्रज्ञा नवनवोन्मेषशालिनी प्रतिभा मता - भट्टतौत\n(C) कवित्वबीजं प्रतिभानम् - वामन\n(D) प्रतिभा कारणं तस्य व्युत्पत्तिस्तु विभूषणम् - भामह\n(E) काव्यं तु जायते जातु कस्यचित् प्रतिभावतः - आ. जगन्नाथ",o:["केवल (A), (B)","केवल (C), (E)","केवल (B), (C)","केवल (B), (D)"],a:2,e:"(B) भट्टतौत और (C) वामन की पंक्तियों के युग्म सही हैं।"},
+      {q:"“जले लिया भार अपने सिर पर मनु ने, यह अपना विषम आज, हँस पड़ी उषा प्राची नभ में, देख नर अपना राज-काज” पंक्तियाँ 'कामायनी' के किस सर्ग से ली गई हैं?",o:["इड़ा","चिंता","श्रद्धा","लज्जा"],a:0,e:"ये पंक्तियाँ प्रसाद के महाकाव्य 'कामायनी' के 'इड़ा' सर्ग से उद्धृत हैं।"},
+      {q:"“केवल अतीत ही वर्तमान के रूप को मर्यादित नहीं करता, वर्तमान भी अतीत को प्रभावित करता है।” यह कथन किस पाश्चात्य विचारक का है?",o:["फ्रायड","इलियट","बेनेडिटो क्रोंचे","जॉन क्रो रैन्सम"],a:1,e:"यह प्रसिद्ध कथन पाश्चात्य आलोचक टी. एस. इलियट का है।"},
+      {q:"“पुत्रवती युवती जग सोई।\nरामभक्त सुत जाकर होई।।”\nउपर्युक्त पंक्तियों में 'गुणीभूत व्यंग्य' का कौन-सा भेद पाया जाता है?",o:["अगूढ़ व्यंग्य","अपरांग व्यंग्य","संदिग्ध प्राधान्य व्यंग्य","तुल्य प्राधान्य व्यंग्य"],a:0,e:"जहाँ व्यंग्य वाच्यार्थ के समान स्पष्ट प्रतीत हो, वहाँ 'अगूढ़ व्यंग्य' होता है।"},
+      {q:"“प्रकृति क्रियाशील है, समय पुरुष और स्त्री की गेंद लेकर दोनों हाथ से खेलता है।” यह कथन स्कन्दगुप्त नाटक के किस पात्र द्वारा कहा गया है?",o:["धातुसेन","मातृगुप्त","कुमारदास","भटार्क"],a:[0,2],e:"यह कथन धातुसेन (कुमारदास) का है। आयोग ने विकल्प (A) और (C) दोनों को सही माना है।"},
+      {q:"रसनिष्पत्ति के व्याख्याकारों में से किसने 'अनुमान' को महत्व देकर 'चित्र तुरंग न्याय' की चर्चा की है?",o:["भट्ट लोल्लट","शंकुक","भट्ट नायक","अभिनवगुप्त"],a:1,e:"आचार्य शंकुक (अनुमितिवाद / न्याय दर्शन) ने अनुमान और 'चित्र तुरंग न्याय' की चर्चा की है।"},
+      {q:"“काव्यशोभाकरान् धर्मानलंकारान् प्रचक्षते” यह लक्षण अलंकार के संदर्भ में किस आचार्य द्वारा दिया गया है?",o:["दण्डी","वामन","मम्मट","कुन्तक"],a:0,e:"यह प्रसिद्ध अलंकार-लक्षण आचार्य दण्डी द्वारा दिया गया है।"},
+      {q:"'दिशा की खोज' उपशीर्षक किस रचना से संबंधित है?",o:["आवारा मसीहा","मुर्दहिया","एक कहानी यह भी","क्या भूलूँ क्या याद करूँ"],a:0,e:"'दिशा की खोज' विष्णु प्रभाकर कृत 'आवारा मसीहा' (1974) का द्वितीय पर्व है।"},
+      {q:"सूची-I (कविता) से सूची-II (कवि) का मिलान कीजिए:\nA. चेतनता एक विलसती आनंद अखण्ड घना था — 1. सूर्यकांत त्रिपाठी निराला\nB. शक्ति की करो मौलिक कल्पना, करो पूजन — 2. जयशंकर प्रसाद\nC. प्रिय आनन्द छंद तुम मेरे, आत्मा के स्वर — 3. मैथिली शरण गुप्त\nD. मैं अबला, बाला वियोगिनी, कुछ तो दया विचारो — 4. सुमित्रा नन्दन पंत",o:["A-1, B-3, C-4, D-2","A-2, B-1, C-4, D-3","A-2, B-4, C-1, D-3","A-1, B-4, C-2, D-3"],a:1,e:"A-प्रसाद (कामायनी), B-निराला (राम की शक्ति पूजा), C-पंत, D-मैथिलीशरण गुप्त।"},
+      {q:"“साहित्य की ताजगी और बेधकता जितनी शौकिया लेखक में होती है, उतनी पेशेवर में नहीं होती।” उपरोक्त कथन किस रचना की भूमिका से उद्धृत है?",o:["हिंदी साहित्य का इतिहास","आवारा मसीहा","एक कहानी यह भी","संस्कृति के चार अध्याय"],a:3,e:"यह कथन 'संस्कृति के चार अध्याय' की भूमिका (लेखक: जवाहरलाल नेहरू) से उद्धृत है।"},
+      {q:"भारतेन्दु हरिश्चन्द्र के नाटकों का सही कालक्रम क्या है?\n(A) भारत दुर्दशा  (B) सती प्रताप\n(C) सत्य हरिश्चन्द्र  (D) मुद्राराक्षस\n(E) विद्यासुन्दर",o:["(C), (D), (B), (A), (E)","(E), (B), (C), (D), (A)","(E), (C), (D), (A), (B)","(D), (B), (C), (E), (A)"],a:2,e:"विद्यासुन्दर (1868) → सत्य हरिश्चन्द्र (1875) → मुद्राराक्षस (1878) → भारत दुर्दशा (1880) → सती प्रताप (1885)।"},
+      {q:"कहानी और प्रकाशन वर्ष के आधार पर सही युग्म कौन से हैं?\n(A) सुखमय जीवन - 1911  (B) शरणार्थी - 1948\n(C) इंस्टालमेंट - 1972  (D) ठुमरी - 1960\n(E) रास्ता इधर से है - 1936",o:["केवल (D), (C), (B)","केवल (A), (B), (C)","केवल (C), (D), (E)","केवल (A), (B), (D)"],a:3,e:"UGC उत्तर कुंजी के अनुसार (A), (B), (D) सही माने गए (नोट: रेणु का 'ठुमरी' संग्रह वास्तव में 1959 का है)।"},
+      {q:"निम्नलिखित में से सही युग्म कौन से हैं?\n(A) कार्ल मार्क्स - द्वंद्वात्मक भौतिकवाद\n(B) सार्त्र - अस्तित्ववाद\n(C) देरिदा - सहजवाद\n(D) अरस्तू - विरेचन\n(E) इलियट - काव्यमूल्य",o:["केवल (C), (E)","केवल (A), (E)","केवल (A), (B), (D)","केवल (C), (D), (E)"],a:2,e:"मार्क्स-द्वंद्वात्मक भौतिकवाद, सार्त्र-अस्तित्ववाद और अरस्तू-विरेचन सही युग्म हैं।"},
+      {q:"पाश्चात्य विचारकों को कालक्रमानुसार लगाइए:\n(A) इलियट  (B) नीत्शे\n(C) क्रोंचे  (D) कीर्केगार्ड\n(E) ज्याँ पॉल सार्त्र",o:["(D), (B), (C), (E), (A)","(C), (B), (A), (D), (E)","(C), (D), (B), (E), (A)","(D), (B), (C), (A), (E)"],a:3,e:"कीर्केगार्ड (1813) → नीत्शे (1844) → क्रोंचे (1866) → इलियट (1888) → सार्त्र (1905)।"},
+      {q:"'क्या भूलूँ क्या याद करूँ' के अनुसार 'चम्मा' की मृत्यु के समय लेखक आयु की कौन-सी अवस्था में था?",o:["युवावस्था","प्रौढ़ावस्था","लड़कपन","वृद्धावस्था"],a:2,e:"'क्या भूलूँ क्या याद करूँ' के अनुसार चम्मा की मृत्यु के समय लेखक 'लड़कपन' की अवस्था में था।"},
+      {q:"निम्नलिखित में से कौन-से कथन सत्य हैं?\n(A) 'रेवंतगिरिरास' की रचना विजयसेन सूरि ने 1203 ई. में की।\n(B) 'नेमिनाथरास' की रचना सुमति गणि ने 1213 ई. में की थी।\n(C) 'स्थूलिभद्ररास' की रचना जिनधर्म सूरि ने 1209 ई. में की थी।\n(D) 'श्रावकाचार' की रचना देवसेन ने 913 ई. में की थी।\n(E) 'चंदनबालारास' की रचना आसगु ने 1204 ई. में की थी।",o:["केवल (A), (E)","केवल (B), (C)","केवल (A), (D)","केवल (D), (E)"],a:1,e:"(B) और (C) सत्य हैं। रेवंतगिरिरास-1231, श्रावकाचार-933 तथा चंदनबालारास-1200 ई. की रचनाएँ हैं।"},
+      {q:"भारतेन्दु युग के रचनाकारों को कालक्रमानुसार व्यवस्थित कीजिए:\n(A) भारतेन्दु हरिश्चन्द्र  (B) बालकृष्ण भट्ट\n(C) प्रताप नारायण मिश्र  (D) बदरी नारायण चौधरी 'प्रेमघन'\n(E) लाला श्रीनिवासदास",o:["(A), (C), (B), (D), (E)","(B), (A), (E), (D), (C)","(A), (B), (E), (D), (C)","(B), (C), (A), (E), (D)"],a:1,e:"बालकृष्ण भट्ट (1844) → भारतेन्दु (1850) → श्रीनिवासदास (1851) → प्रेमघन (1855) → प्रतापनारायण मिश्र (1856)।"},
+      {q:"सूची-I (पंक्तियाँ) से सूची-II (रचनाकार) का मिलान कीजिए:\nA. गुरुपदेशादध्येतुं शास्त्रं जडधियोऽप्यलम् — 1. दण्डी\nB. कवित्व बीजं प्रतिभानम् — 2. भामह\nC. न विद्यते यद्यपि पूर्ववासनागुणानुबन्धि प्रतिभानमद्भुतम् — 3. आनन्दवर्धन\nD. अव्युत्पत्तिकृतो दोषः शक्त्या संव्रियते कवेः — 4. वामन",o:["A-2, B-1, C-3, D-4","A-2, B-4, C-1, D-3","A-1, B-2, C-3, D-4","A-4, B-3, C-1, D-2"],a:1,e:"A-भामह (2), B-वामन (4), C-दण्डी (1), D-आनन्दवर्धन (3)।"},
+      {q:"रचनाकार और आत्मकथाओं के कौन से मेल सही हैं?\n(A) सम्पादक के पचीस वर्ष - देवीदत्त शुक्ल\n(B) साठ वर्ष एक रेखांकन - सुमित्रानंदन पंत\n(C) दस्तक जिंदगी की - शिवपूजन सहाय\n(D) मेरी अपनी कथा - पदुमलाल पुन्नालाल बख्शी\n(E) मेरा जीवन - प्रतिभा अग्रवाल",o:["(B), (C), (E)","(A), (B), (D)","(C), (D), (E)","(A), (B), (C)"],a:1,e:"(A), (B), (D) सही हैं। 'मेरा जीवन' शिवपूजन सहाय की और 'दस्तक जिंदगी की' प्रतिभा अग्रवाल की आत्मकथा है।"},
+      {q:"“पृथ्वी पर श्रीमती महारानी के अधिकार में जितने देश हैं जिन का विस्तार भूगोल के सातवें भाग से कम नहीं है और जिन में तीस करोड़ आदमी बसते हैं।” उपरोक्त कथन कौन से निबंध से है?",o:["दिल्ली दरबार दर्पण","नाखून क्यों बढ़ते हैं","शिवमूर्ति","मेरे राम का मुकुट भीग रहा है"],a:0,e:"यह कथन भारतेन्दु हरिश्चन्द्र के निबंध 'दिल्ली दरबार दर्पण' (1877) से है।"},
+      {q:"अर्ध संवृत स्वर निम्न में कौन-सा है?",o:["आ","ओ","ऊ","इ"],a:1,e:"'ओ' अर्ध संवृत स्वर है; 'इ, ऊ' संवृत तथा 'आ' विवृत स्वर हैं।"},
+      {q:"“जातियाँ इस देश में अनेक आई हैं। लड़ती झगड़ती भी रही हैं, फिर प्रेम पूर्वक बस भी गयी हैं। सभ्यता की नाना सीढ़ियों पर खड़ी और नाना ओर मुख कर के चलने वाली इन जातियों के लिए एक सामान्य धर्म खोज निकालना कोई सहज बात नहीं थी।” उपरोक्त पंक्तियाँ किस निबन्ध की हैं?",o:["कविता क्या है","मजदूरी और प्रेम","नाखून क्यों बढ़ते हैं","उठ जाग मुसाफिर"],a:2,e:"ये पंक्तियाँ हजारीप्रसाद द्विवेदी के निबन्ध 'नाखून क्यों बढ़ते हैं' से उद्धृत हैं।"},
+      {q:"दलित विमर्श से जुड़े कौन-से कथन असत्य हैं?\n(A) डॉ. अम्बेडकर ने दलितों के उत्थान को राष्ट्र का उत्थान माना।\n(B) दलित लेखक संघ के एक गुट ने 31 जुलाई, 2020 को 'कर्मभूमि' की प्रति जलाई।\n(C) दलित साहित्य में स्वानुभूतियों का विशाल भंडार है।\n(D) 'अछूत की शिकायत' 1925 में 'सरस्वती' पत्रिका में छपी।\n(E) जयप्रकाश कर्दम और ओमप्रकाश वाल्मीकि दलित साहित्य के महत्वपूर्ण लेखक हैं।",o:["केवल (A), (C)","केवल (B), (D)","केवल (C), (E)","केवल (E), (A)"],a:1,e:"(B) और (D) असत्य हैं। हीरा डोम की 'अछूत की शिकायत' 1914 में सरस्वती में छपी थी।"},
+      {q:"निम्न में से कौन से युग्म सही हैं?\n(A) रीति सुभाषा कवित्त की बरनत बुध अनुसार - चिंतामणि\n(B) सो विश्रब्ध नवौढ़ यों बरनत कवि रसरीति - भिखारीदास\n(C) सुकविन हूँ की कछु कृपा समुझि कविन को पथ - मतिराम\n(D) अपनी अपनी रीति के काव्य और कवि रीति - देव\n(E) काव्य की रीति सिख्यौ सुखबीन्ह सों - भूषण",o:["केवल (B), (E)","केवल (A), (C)","केवल (A), (D)","केवल (C), (D)"],a:2,e:"(A) चिंतामणि और (D) देव सही युग्म हैं। (B) मतिराम, (C) भूषण व (E) भिखारीदास की पंक्तियाँ हैं।"},
+      {q:"भीष्मसाहनी के कहानी संग्रहों के कौन-से युग्म सही हैं?\n(A) भाग्यरेखा - 1953  (B) भटकती राख - 1966\n(C) डायन - 1957  (D) पहला पाठ - 1984\n(E) पाली - 1998",o:["(A), (B)","(C), (D), (E)","(A), (E), (C)","(A), (D)"],a:0,e:"भाग्यरेखा (1953) और भटकती राख (1966) सही हैं। पहला पाठ-1957, पाली-1989, डायन-1998।"},
+      {q:"'एग्जिस्टेंशलिज्म ऐंड ह्यूमनिज्म' में किस वाद पर विचार किया गया है?",o:["मार्क्सवाद","अस्तित्ववाद","मनोविश्लेषणवाद","उत्तर संरचनावाद"],a:1,e:"ज्याँ पॉल सार्त्र की इस कृति में अस्तित्ववाद पर विचार किया गया है।"},
+      {p:1,q:"जनविज्ञान के संदर्भ में कौन-सा कथन असत्य है?",o:["जनविज्ञान रंग के आधार पर नस्लों का विभाजन करता है।","जनविज्ञान पहली नस्ल के लोगों को सर्वश्रेष्ठ घोषित करता है।","जनविज्ञान द्वारा दूसरी नस्ल के अंतर्गत पीले रंग की चर्चा की गई।","जनविज्ञान तीसरी नस्ल को इथोपिया से जोड़ता है।"],a:1,e:"अनुच्छेद में पहली नस्ल को सर्वश्रेष्ठ घोषित करने की बात नहीं कही गई है।"},
+      {p:1,q:"इनमें से कौन-सा कथन असत्य है?",o:["जनविज्ञान रंग के आधार पर नस्ल की पहचान करता है।","भारतीय समाज में आर्य एवं इथोपियन जाति का प्रभाव है।","द्रविड़ परिवार में तमिल व कन्नड़ भाषा को रखा गया है।","मंगोल जाति की भाषा तिब्बती चीनी वर्ग की है।"],a:1,e:"अनुच्छेद के अनुसार भारतीय समाज में आर्य, द्रविड़, आदिवासी और मंगोल जातियों का प्रभाव है।"},
+      {p:1,q:"अनुच्छेद के अनुसार द्रविड़ परिवार की भाषा नहीं है?",o:["तमिल","तेलुगु","चीनी","मलयालम"],a:2,e:"द्रविड़ परिवार में तमिल, मलयालम, कन्नड़ व तेलुगु शामिल हैं; 'चीनी' नहीं है।"},
+      {p:1,q:"भारतीय समाज में नस्लों की अलग-अलग पहचान करना मुश्किल क्यों है?",o:["एक जैसी जलवायु और भू-भाग में रहने के कारण","एक जैसी वेशभूषा के कारण","एक जैसी जीवन दृष्टि के कारण","एक जैसे आचार विचार को मानने के कारण"],a:0,e:"हजारों वर्षों से एक ही भू-भाग और एक जैसी जलवायु में रहने के कारण अलग-अलग पहचान मुश्किल है।"},
+      {p:1,q:"अनुच्छेद के आधार पर इनमें से कौन-सी बात भारत के संदर्भ में सही है?",o:["जनविज्ञान भारत के लोगों को तीसरी नस्ल से उत्पन्न मानता है।","भारतीय समाज में आर्य, द्रविड़ जातियों का प्रभाव दिखाई देता है।","भारत में केवल प्रथम नस्ल के निवासी पाए जाते हैं।","भारत देश में नस्लों की अलग-अलग पहचान करना आसान है।"],a:1,e:"अनुच्छेद के अनुसार भारतीय समाज में आर्य, द्रविड़ आदि जातियों का प्रभाव दिखाई देता है।"},
+      {p:2,q:"अनुच्छेद के अनुसार ऐसा क्यों कहा गया है कि खराब लोग या खराब किताबें मनुष्य का पतन करते हैं, उत्थान नहीं?",o:["क्योंकि वे हमें उत्थान की सही एवं निश्चित दिशा दिखाते हैं।","क्योंकि वे हमें उत्थान और पतन के बीच उलझाए नहीं रखते हैं।","क्योंकि उनसे नकारात्मक प्रवृत्ति प्राप्त और विकसित होती है।","क्योंकि वे मनुष्यता और पशुता में भेद बताते हैं।"],a:2,e:"खराब लोग या किताबें नकारात्मक प्रवृत्ति विकसित करती हैं, जिससे मनुष्य का पतन होता है।"},
+      {p:2,q:"अनुच्छेद के अनुसार सबसे अधिक बल किस चीज़ पर दिया गया है?",o:["मन, वचन, कर्म की शुद्धता न होने पर","संकुचित मनोवृत्ति की पहचान न करने पर","बुरे आचरण के विकास पर","मनुष्य, किताबों और संगीत के सही चयन पर"],a:3,e:"अनुच्छेद में मित्रों, किताबों, संगीत आदि के सही चयन पर सबसे अधिक बल दिया गया है।"},
+      {p:2,q:"उत्तम पुस्तकों में निवेश को स्वयं में निवेश क्यों माना गया है?",o:["उत्तम पुस्तकें विशेष रूप से निम्न व्यवहार पर चलने का रास्ता दिखाकर लोगों को दूर करती हैं।","उत्तम पुस्तकें मनुष्य को उत्थान की राह पर चलने के लिए प्रेरित करती हैं।","उत्तम पुस्तकें मनुष्य के विकास की प्राकृतिक यात्रा को दर्शाती हैं।","उत्तम पुस्तकें विजय के मार्ग से विचलित करती हैं।"],a:1,e:"उत्तम पुस्तकें मनुष्य को उत्थान की राह पर चलने के लिए प्रेरित करती हैं।"},
+      {p:2,q:"अनुच्छेद के अनुसार व्यायाम के बारे में कौन-सा कथन सही है?",o:["व्यायाम शारीरिक विकास में सहायक नहीं है।","व्यायाम हमें 50% जनता से बेहतर बनाता है।","व्यायाम मन को साधने में सहायक नहीं है।","व्यायाम मन और शरीर के नियंत्रण में सहायता करता है।"],a:3,e:"व्यायाम मानसिक व शारीरिक सेहत दोनों के विकास और मन पर नियंत्रण में सहायक होता है।"},
+      {p:2,q:"नौकायन से जुड़ी पत्रिका किसके लिए सहायक है?",o:["अच्छी और बुरी नाव में अन्तर समझने के लिए","नाव न चलाने की इच्छा रखने वाले की","सफल नाविक बनने के लिए","नाव पर यात्रा के नियम सीखने के लिए"],a:2,e:"अनुच्छेद के अनुसार नौकायन से जुड़ी पत्रिका सफल नाविक बनने के लिए प्रेरणा देती है।"}
+    ];
+
+    let studentName = "";
+    let studentRoll = "";
+    let currentIdx = 0;
+    let statuses = [];
+    let savedAnswers = [];
+    let tempChoice = null;
+    let remainingSec = totalExamSeconds;
+    let timerInterval = null;
+    let guideHidden = false;
+    let submittedFlag = false;
+
+    document.getElementById("instTotalQ").textContent = Q.length;
+    document.getElementById("instTotalM").textContent = Q.length + Q.length;
+
+    function loadLiveCountOnStart() {
+      const api = rankApiUrl.trim();
+      if (!api) { return; }
+      const sep = api.indexOf("?") === -1 ? "?" : "&";
+      fetch(api + sep + "mode=stats&t=" + Date.now(), { method: "GET", redirect: "follow" })
+        .then(function(r) { return r.json(); })
+        .then(function(d) {
+          if (d && d.ok && typeof d.total === "number" && d.total > 0) {
+            const b = document.getElementById("liveCountBadge");
+            b.textContent = "📊 अब तक " + d.total + " अभ्यर्थी यह मॉक टेस्ट दे चुके हैं!";
+            b.style.display = "block";
+          }
+        })
+        .catch(function() {});
+    }
+    loadLiveCountOnStart();
+
+    function isCorrect(u, a) {
+      if (Array.isArray(a)) { return a.indexOf(u) !== -1; }
+      return u === a;
+    }
+    function getCorrectText(qObj, optLetters) {
+      if (Array.isArray(qObj.a)) {
+        return qObj.a.map(function(x) { return optLetters[x] + " " + qObj.o[x]; }).join(" या ");
+      }
+      return optLetters[qObj.a] + " " + qObj.o[qObj.a];
+    }
+    function setGuide(htmlMsg) {
+      document.getElementById("guideText").innerHTML = "<strong>💡 CBT गाइड:</strong> " + htmlMsg;
+    }
+    function toggleGuide() {
+      guideHidden = !guideHidden;
+      document.getElementById("guideText").style.display = guideHidden ? "none" : "block";
+      document.getElementById("toggleGuideBtn").textContent = guideHidden ? "गाइड दिखाएँ" : "गाइड छिपाएँ";
+    }
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(function(s) { s.classList.remove("active"); });
+      document.getElementById(id).classList.add("active");
+      window.scrollTo(0, 0);
+    }
+    function doLogin() {
+      const nameVal = document.getElementById("inpName").value.trim();
+      const rollVal = document.getElementById("inpRoll").value.trim();
+      const errEl = document.getElementById("loginErr");
+      if (!nameVal || !rollVal) { errEl.style.display = "block"; return; }
+      errEl.style.display = "none";
+      studentName = nameVal;
+      studentRoll = rollVal;
+      document.getElementById("dispName").textContent = studentName;
+      document.getElementById("dispRoll").textContent = studentRoll;
+      document.getElementById("avatarInitial").textContent = studentName.charAt(0).toUpperCase();
+      document.getElementById("headerCandidate").style.display = "flex";
+      showScreen("screenInstructions");
+      setGuide("लॉगिन सफल! अब पाँचों रंगों का मतलब समझें, नीचे बॉक्स पर टिक (✓) करें और हरा बटन <b>परीक्षा शुरू करें</b> दबाएँ।");
+    }
+    function toggleStartBtn() {
+      document.getElementById("btnStartExam").disabled = !document.getElementById("chkDeclare").checked;
+    }
+    function initExamState() {
+      statuses = Q.map(function() { return 0; });
+      savedAnswers = Q.map(function() { return null; });
+      currentIdx = 0;
+      tempChoice = null;
+      remainingSec = totalExamSeconds;
+      submittedFlag = false;
+      document.getElementById("timerBox").classList.remove("danger");
+      document.getElementById("autoSubmitBanner").style.display = "none";
+    }
+    function startExam() {
+      initExamState();
+      showScreen("screenExam");
+      loadQuestion(0, true);
+      startTimer();
+      setGuide("परीक्षा शुरू हो गई है (100 प्रश्न | 2 घंटे)! विकल्प चुनकर उत्तर पक्का करने के लिए <b>Save &amp; Next</b> ज़रूर दबाएँ।");
+    }
+    function startTimer() {
+      clearInterval(timerInterval);
+      updateTimerDisplay();
+      timerInterval = setInterval(function() {
+        remainingSec--;
+        updateTimerDisplay();
+        if (remainingSec <= 0) {
+          clearInterval(timerInterval);
+          finishExam(true);
+        }
+      }, 1000);
+    }
+    function updateTimerDisplay() {
+      const h = Math.floor(remainingSec / 3600);
+      const m = Math.floor((remainingSec % 3600) / 60);
+      const s = remainingSec % 60;
+      document.getElementById("timerVal").textContent =
+        String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      if (remainingSec <= 600) { document.getElementById("timerBox").classList.add("danger"); }
+    }
+    function loadQuestion(idx, skipUnsavedCheck) {
+      if (!skipUnsavedCheck && tempChoice !== null && savedAnswers[currentIdx] !== tempChoice) {
+        setGuide("ध्यान दें! आपने पिछले प्रश्न में विकल्प चुना था, लेकिन <b>Save &amp; Next</b> नहीं दबाया—इसलिए वह उत्तर सेव नहीं हुआ।");
+      }
+      currentIdx = idx;
+      if (statuses[idx] === 0) { statuses[idx] = 1; }
+      tempChoice = savedAnswers[idx];
+      const qObj = Q[idx];
+      document.getElementById("qHeading").textContent = "प्रश्न संख्या " + (idx + 1) + " / " + Q.length;
+      const pBox = document.getElementById("passageBox");
+      if (qObj.p && PASSAGES[qObj.p]) {
+        pBox.textContent = PASSAGES[qObj.p];
+        pBox.style.display = "block";
+      } else {
+        pBox.style.display = "none";
+      }
+      document.getElementById("qText").textContent = (idx + 1) + ". " + qObj.q;
+      const optLabels = ["(A)", "(B)", "(C)", "(D)"];
+      const container = document.getElementById("optionsContainer");
+      container.innerHTML = "";
+      qObj.o.forEach(function(optText, i) {
+        const lbl = document.createElement("label");
+        lbl.className = "opt-label" + (tempChoice === i ? " selected" : "");
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "qOption";
+        radio.value = i;
+        radio.checked = (tempChoice === i);
+        radio.onchange = function() { selectOption(i); };
+        lbl.appendChild(radio);
+        const span = document.createElement("span");
+        span.textContent = optLabels[i] + " " + optText;
+        lbl.appendChild(span);
+        container.appendChild(lbl);
+      });
+      renderPalette();
+    }
+    function selectOption(optIdx) {
+      tempChoice = optIdx;
+      document.querySelectorAll("#optionsContainer .opt-label").forEach(function(el, i) {
+        el.classList.toggle("selected", i === optIdx);
+      });
+      const letters = ["(A)", "(B)", "(C)", "(D)"];
+      setGuide("आपने विकल्प <b>" + letters[optIdx] + "</b> चुना है। उत्तर पक्का करने के लिए हरा बटन <b>Save &amp; Next</b> दबाएँ।");
+    }
+    function actionSaveNext() {
+      const nextIdx = (currentIdx + 1) % Q.length;
+      if (tempChoice !== null) {
+        savedAnswers[currentIdx] = tempChoice;
+        statuses[currentIdx] = 2;
+        setGuide("शाबाश! प्रश्न " + (currentIdx + 1) + " का उत्तर सेव हो गया है और दाईं तरफ इसका नंबर <b>हरा</b> हो गया है।");
+      } else {
+        savedAnswers[currentIdx] = null;
+        statuses[currentIdx] = 1;
+        setGuide("आपने प्रश्न " + (currentIdx + 1) + " में कोई विकल्प नहीं चुना, इसलिए वह <b>लाल</b> हो गया है।");
+      }
+      loadQuestion(nextIdx, true);
+    }
+    function actionClear() {
+      tempChoice = null;
+      savedAnswers[currentIdx] = null;
+      statuses[currentIdx] = 1;
+      document.querySelectorAll('input[name="qOption"]').forEach(function(r) { r.checked = false; });
+      document.querySelectorAll("#optionsContainer .opt-label").forEach(function(el) { el.classList.remove("selected"); });
+      renderPalette();
+      setGuide("प्रश्न " + (currentIdx + 1) + " का चुना हुआ विकल्प हटा (Clear) दिया गया है।");
+    }
+    function actionSaveMarkReview() {
+      if (tempChoice === null) {
+        setGuide("<b>Save &amp; Mark for Review</b> के लिए पहले कोई एक विकल्प चुनें।");
+        return;
+      }
+      savedAnswers[currentIdx] = tempChoice;
+      statuses[currentIdx] = 4;
+      const nextIdx = (currentIdx + 1) % Q.length;
+      setGuide("प्रश्न " + (currentIdx + 1) + " सेव होकर <b>बैंगनी + हरे डॉट</b> से चिह्नित हो गया है। NTA में इसके अंक जुड़ेंगे।");
+      loadQuestion(nextIdx, true);
+    }
+    function actionMarkReviewNext() {
+      savedAnswers[currentIdx] = null;
+      tempChoice = null;
+      statuses[currentIdx] = 3;
+      const nextIdx = (currentIdx + 1) % Q.length;
+      setGuide("प्रश्न " + (currentIdx + 1) + " बाद में देखने के लिए <b>बैंगनी</b> हो गया है। इसमें कोई उत्तर सेव नहीं है।");
+      loadQuestion(nextIdx, true);
+    }
+    function goPrev() {
+      if (currentIdx > 0) { loadQuestion(currentIdx - 1, false); }
+      else { setGuide("आप पहले प्रश्न (प्रश्न 1) पर ही हैं।"); }
+    }
+    function goNextOnly() {
+      if (currentIdx < Q.length - 1) { loadQuestion(currentIdx + 1, false); }
+      else { setGuide("आप अंतिम प्रश्न (100) पर हैं। जाँच करके <b>Submit Test</b> दबाएँ।"); }
+    }
+    function renderPalette() {
+      const counts = [0, 0, 0, 0, 0];
+      const grid = document.getElementById("paletteGrid");
+      grid.innerHTML = "";
+      statuses.forEach(function(st, i) {
+        counts[st]++;
+        const btn = document.createElement("button");
+        btn.className = "q-badge p-btn st-" + st + (i === currentIdx ? " current-q" : "");
+        btn.textContent = i + 1;
+        btn.onclick = function() {
+          setGuide("आप सीधे <b>प्रश्न संख्या " + (i + 1) + "</b> पर आ गए हैं।");
+          loadQuestion(i, false);
+        };
+        grid.appendChild(btn);
+      });
+      for (let k = 0; k < 5; k++) { document.getElementById("cnt" + k).textContent = counts[k]; }
+    }
+    function openSubmitModal() {
+      const counts = [0, 0, 0, 0, 0];
+      statuses.forEach(function(st) { counts[st]++; });
+      document.getElementById("mTotal").textContent = Q.length;
+      document.getElementById("mNotVis").textContent = counts[0];
+      document.getElementById("mNotAns").textContent = counts[1];
+      document.getElementById("mAns").textContent = counts[2];
+      document.getElementById("mMark").textContent = counts[3];
+      document.getElementById("mAnsMark").textContent = counts[4];
+      document.getElementById("submitModal").classList.add("show");
+    }
+    function closeSubmitModal() {
+      document.getElementById("submitModal").classList.remove("show");
+    }
+    function filterReview(type, btnEl) {
+      document.querySelectorAll(".filter-btn").forEach(function(b) { b.classList.remove("active-filter"); });
+      if (btnEl) { btnEl.classList.add("active-filter"); }
+      document.querySelectorAll("#reviewList .review-card").forEach(function(card) {
+        card.style.display = (type === "all" || card.getAttribute("data-status") === type) ? "block" : "none";
+      });
+    }
+    function renderLeaderboard(topList, currentScore, currentName) {
+      const lbWrap = document.getElementById("lbWrap");
+      const lbBody = document.getElementById("lbBody");
+      lbBody.innerHTML = "";
+      if (!Array.isArray(topList) || topList.length === 0) {
+        lbWrap.style.display = "none";
+        return;
+      }
+      topList.forEach(function(row) {
+        const tr = document.createElement("tr");
+        if (row.name === currentName && Number(row.score) === currentScore) {
+          tr.className = "me-row";
+        }
+        const tdRank = document.createElement("td");
+        tdRank.textContent = "#" + row.rank;
+        const tdName = document.createElement("td");
+        tdName.textContent = row.name;
+        const tdCorr = document.createElement("td");
+        tdCorr.textContent = row.correct + " / " + Q.length;
+        const tdScore = document.createElement("td");
+        tdScore.textContent = row.score + " / " + (Q.length + Q.length);
+        tr.appendChild(tdRank);
+        tr.appendChild(tdName);
+        tr.appendChild(tdCorr);
+        tr.appendChild(tdScore);
+        lbBody.appendChild(tr);
+      });
+      lbWrap.style.display = "block";
+    }
+    function showLocalFallbackRank(score, correct, reasonMsg) {
+      document.getElementById("lbWrap").style.display = "none";
+      const totalMarks = Q.length + Q.length;
+      try {
+        const key = "hesNetDec2024Attempts";
+        const raw = localStorage.getItem(key);
+        const arr = raw ? JSON.parse(raw) : [];
+        arr.push({ name: studentName, score: score, correct: correct });
+        localStorage.setItem(key, JSON.stringify(arr));
+        let higher = 0;
+        arr.forEach(function(item) { if (item.score > score) { higher++; } });
+        const localRank = higher + 1;
+        arr.sort(function(a, b) { return b.score - a.score; });
+        document.getElementById("valRank").textContent = localRank + " / " + arr.length;
+        document.getElementById("valTotal").textContent = arr.length + " प्रयास";
+        document.getElementById("valTop").textContent = arr[0].score + " / " + totalMarks;
+        document.getElementById("rankStatusText").textContent = reasonMsg + " (अभी केवल इस फ़ोन/ब्राउज़र के प्रयास दिख रहे हैं)";
+      } catch (err) {
+        document.getElementById("valRank").textContent = "--";
+        document.getElementById("valTotal").textContent = "--";
+        document.getElementById("valTop").textContent = "--";
+        document.getElementById("rankStatusText").textContent = reasonMsg;
+      }
+    }
+    function submitRankToServer(score, correct, wrong, skipped) {
+      const api = rankApiUrl.trim();
+      const statusEl = document.getElementById("rankStatusText");
+      document.getElementById("valRank").textContent = "...";
+      document.getElementById("valTotal").textContent = "...";
+      document.getElementById("valTop").textContent = "...";
+      document.getElementById("lbWrap").style.display = "none";
+
+      if (!api) {
+        showLocalFallbackRank(score, correct, "सभी छात्रों की लाइव रैंक के लिए Google Sheet लिंक अभी जोड़ा जाना बाकी है।");
+        return;
+      }
+
+      statusEl.textContent = "आपका स्कोर सेव करके सभी छात्रों में रैंक निकाली जा रही है...";
+      const sep = api.indexOf("?") === -1 ? "?" : "&";
+      const url = api + sep
+        + "mode=submit"
+        + "&name=" + encodeURIComponent(studentName)
+        + "&roll=" + encodeURIComponent(studentRoll)
+        + "&score=" + score
+        + "&correct=" + correct
+        + "&wrong=" + wrong
+        + "&skipped=" + skipped
+        + "&t=" + Date.now();
+
+      fetch(url, { method: "GET", redirect: "follow" })
+        .then(function(r) { return r.json(); })
+        .then(function(d) {
+          if (d && d.ok) {
+            const totalMarks = Q.length + Q.length;
+            document.getElementById("valRank").textContent = d.rank + " / " + d.total;
+            document.getElementById("valTotal").textContent = d.total + " छात्र";
+            document.getElementById("valTop").textContent = d.topScore + " / " + totalMarks;
+            statusEl.textContent = "✅ अब तक कुल " + d.total + " अभ्यर्थियों ने यह टेस्ट दिया है — जिनमें आपकी रैंक #" + d.rank + " है।";
+            renderLeaderboard(d.topList, score, studentName);
+          } else {
+            showLocalFallbackRank(score, correct, "लाइव रैंक सर्वर से जवाब नहीं मिला।");
+          }
+        })
+        .catch(function() {
+          showLocalFallbackRank(score, correct, "इंटरनेट या सर्वर कनेक्शन के कारण लाइव रैंक लोड नहीं हो सकी।");
+        });
+    }
+    function finishExam(isAuto) {
+      if (submittedFlag) { return; }
+      submittedFlag = true;
+      clearInterval(timerInterval);
+      closeSubmitModal();
+      if (isAuto) { document.getElementById("autoSubmitBanner").style.display = "block"; }
+      let correct = 0, wrong = 0, skipped = 0;
+      const optLetters = ["(A)", "(B)", "(C)", "(D)"];
+      const reviewContainer = document.getElementById("reviewList");
+      reviewContainer.innerHTML = "";
+      Q.forEach(function(qObj, i) {
+        const userAns = savedAnswers[i];
+        let cardClass = "";
+        let dataStatus = "skip";
+        let userText = "उत्तर नहीं दिया गया";
+        if (userAns === null) {
+          skipped++;
+        } else if (isCorrect(userAns, qObj.a)) {
+          correct++;
+          cardClass = "correct";
+          dataStatus = "correct";
+          userText = optLetters[userAns] + " " + qObj.o[userAns] + " ✅";
+        } else {
+          wrong++;
+          cardClass = "wrong";
+          dataStatus = "wrong";
+          userText = optLetters[userAns] + " " + qObj.o[userAns] + " ❌";
+        }
+        const card = document.createElement("div");
+        card.className = "review-card " + cardClass;
+        card.setAttribute("data-status", dataStatus);
+        card.innerHTML =
+          "<div class='review-q'><strong>प्रश्न " + (i + 1) + ":</strong> " + qObj.q + "</div>" +
+          "<div class='review-meta'><strong>आपका उत्तर:</strong> " + userText +
+          " &nbsp;|&nbsp; <strong>सही उत्तर:</strong> " + getCorrectText(qObj, optLetters) + "</div>" +
+          "<div class='review-exp'><strong>व्याख्या:</strong> " + qObj.e + "</div>";
+        reviewContainer.appendChild(card);
+      });
+      const score = correct + correct;
+      const totalMarks = Q.length + Q.length;
+      document.getElementById("resCandidateInfo").textContent = "अभ्यर्थी: " + studentName + " | रोल नंबर: " + studentRoll;
+      document.getElementById("resScore").textContent = score + " / " + totalMarks;
+      document.getElementById("resCorrect").textContent = correct;
+      document.getElementById("resWrong").textContent = wrong;
+      document.getElementById("resSkip").textContent = skipped;
+      filterReview("all", document.querySelector("#filterBar .filter-btn"));
+      showScreen("screenResult");
+      setGuide("बधाई हो! आपका रिज़ल्ट, कुल प्रतिभागी, रैंक और टॉप 10 लीडरबोर्ड नीचे दिखाई दे रहे हैं।");
+      submitRankToServer(score, correct, wrong, skipped);
+    }
+    function retakeTest() {
+      document.getElementById("chkDeclare").checked = false;
+      document.getElementById("btnStartExam").disabled = true;
+      showScreen("screenInstructions");
+      setGuide("दोबारा अभ्यास के लिए निर्देश बॉक्स पर टिक (✓) करके परीक्षा शुरू करें।");
+    }
+  </script>
+</body>
+</html>
