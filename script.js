@@ -29,6 +29,8 @@ const EXAM_TAGS = {
   ma_hindi: "परास्नातक",
   tgt_pgt: "शिक्षक भर्ती",
   uptet: "शिक्षक भर्ती",
+  supertet: "शिक्षक भर्ती",
+  lekhpal: "UPSSSC",
   daily_practice: "प्रतिदिन",
   up_homeguard: "पुलिस भर्ती",
   up_police: "पुलिस भर्ती",
@@ -138,7 +140,7 @@ const I18N = {
     openBtn: "अभ्यास खोलें →",
     openLoginBtn: "लॉगिन करके खोलें →",
     tabUnitSuffix: "अभ्यास",
-    tabPyqLabel: "पुराने प्रश्नपत्र — PYQ",
+    tabPyqLabel: "PYQ",
     tabSylLabel: "सिलेबस",
     guidePrefix: "💡 CBT गाइड:",
     guideHide: "गाइड छिपाएँ",
@@ -176,7 +178,7 @@ const I18N = {
     thMark: "रिव्यू",
     thAnsMark: "उत्तर+रिव्यू",
     thNotVis: "नहीं देखे",
-    subConfirmQ: "क्या आप वाकई परीक्षा समाप्त करके अपनी रैंक और रिज़ल्ट देखना चाहते हैं?",
+    subConfirmQ: "क्या आप वाकई परीक्षा समाप्त करके अपनी रैंक और रिज़ल्ट देखना चाहते हैं? (ध्यान दें: केवल 'सेव व आगे बढ़ें' दबाए गए उत्तर ही गिने जाते हैं।)",
     pdfTitle: "PDF Hub — अध्ययन सामग्री एवं नोट्स",
     pdfSub: "बिना Telegram पर गए सीधे अपनी कक्षा या परीक्षा की PDF देखें और डाउनलोड करें",
     pdfSoonTitle: "इस श्रेणी की PDF शीघ्र उपलब्ध होगी",
@@ -296,7 +298,7 @@ const I18N = {
     openBtn: "Open Practice →",
     openLoginBtn: "Login to Open →",
     tabUnitSuffix: "Practice",
-    tabPyqLabel: "Previous Papers — PYQ",
+    tabPyqLabel: "PYQ",
     tabSylLabel: "Syllabus",
     guidePrefix: "💡 CBT Guide:",
     guideHide: "Hide Guide",
@@ -1354,7 +1356,7 @@ function buildSyllabusHtmlForExam(ex){
   if(custom && custom.length){
     return `<div class="syl-list">` + custom.map((it, i) => `
       <div class="syl-item ${i === 0 ? 'open' : ''}">
-        <button type="button" class="syl-head" onclick="this.parentElement.classList.toggle('open')">
+        <button type="button" class="syl-head" onclick="var o=this.parentElement.classList.toggle('open');this.querySelector('.syl-toggle').textContent=o?'−':'+';">
           <span>${esc(it.title || it.unit || ("Unit " + (i + 1)))}</span>
           <span class="syl-toggle">${i === 0 ? "−" : "+"}</span>
         </button>
@@ -1369,7 +1371,7 @@ function buildSyllabusHtmlForExam(ex){
     <div class="syl-list">` + units.map((g, i) => {
       const subNames = (g.subs || []).map(s => `• ${esc(s.subName)} (${esc(s.count)} प्रश्न)`).join("<br>");
       return `<div class="syl-item ${i === 0 ? 'open' : ''}">
-        <button type="button" class="syl-head" onclick="this.parentElement.classList.toggle('open')">
+        <button type="button" class="syl-head" onclick="var o=this.parentElement.classList.toggle('open');this.querySelector('.syl-toggle').textContent=o?'−':'+';">
           <span>${esc(g.groupName)} <small style="color:var(--muted);font-weight:600">(${esc(g.totalQ)} प्रश्न)</small></span>
           <span class="syl-toggle">${i === 0 ? "−" : "+"}</span>
         </button>
