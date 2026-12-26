@@ -11,7 +11,7 @@ const GUEST_FREE_TESTS = 2;               // 2 = कोई भी 2 पूरे
 const REQUIRE_LOGIN_FOR_FREE = true;      // बाकी सभी फ़्री टेस्ट व वीडियो/PDF के लिए लॉगिन अनिवार्य
 
 const LS_KEY = "HES_PORTAL_STATE_V2";
-const MENU_CACHE_KEY = "HES_MENU_CACHE_V3";
+const MENU_CACHE_KEY = "HES_MENU_CACHE_V4";
 const PDF_CACHE_KEY = "HES_PDF_CACHE_V1";
 const DRAFT_PREFIX = "HES_DRAFT_V1_";
 const LAST_ACTIVE_META_KEY = "HES_LAST_ACTIVE_META_V1";
@@ -1240,17 +1240,57 @@ async function initMenu(force){
   }
 }
 
+function getExamCardPriceBadgeHtml(ex){
+  if(!menuData || !menuData.packages) return "";
+  const pkgIds = [];
+  ["UNIT", "PYQ"].forEach(md => {
+    (ex.modes && ex.modes[md] ? ex.modes[md] : []).forEach(g => {
+      (g.subs || []).forEach(s => {
+        if(s.packageId && !pkgIds.includes(s.packageId)) pkgIds.push(s.packageId);
+      });
+    });
+  });
+  if(ex.examId === "uptet" && menuData.packages["UPTET_P1_PAID"] && !pkgIds.includes("UPTET_P1_PAID")){
+    pkgIds.push("UPTET_P1_PAID");
+  }
+
+  const paidPkgs = pkgIds
+    .map(id => ({ id, pkg: menuData.packages[id] }))
+    .filter(x => x.pkg && x.pkg.isLocked && Number(x.pkg.price) > 0);
+
+  if(!paidPkgs.length){
+    return `<span class="badge b-ok">${curLang === "en" ? "Free" : "निःशुल्क"}</span>`;
+  }
+
+  const lockedPaid = paidPkgs.filter(x => !isPkgUnlockedLocally(x.id));
+  if(!lockedPaid.length){
+    return `<span class="badge b-ok">${curLang === "en" ? "Unlocked ✓" : "अनलॉक ✓"}</span>`;
+  }
+
+  const pick = lockedPaid.find(x => x.id === "UPTET_P1_PAID") || lockedPaid[0];
+  const price = Number(pick.pkg.price);
+  const mrp = Number(pick.pkg.mrp || pick.pkg.oldPrice || (pick.id === "UPTET_P1_PAID" && price === 49 ? 199 : 0));
+
+  if(mrp > price){
+    return `<span class="badge b-gold">${curLang === "en" ? "Offer" : "ऑफ़र"}: ₹${esc(price)} <s style="opacity:.75;font-weight:500">₹${esc(mrp)}</s></span>`;
+  }
+  return `<span class="badge b-gold">${curLang === "en" ? "Fee" : "शुल्क"}: ₹${esc(price)}</span>`;
+}
+
 function buildExamCardsHtml(exams){
   return exams.map(ex => {
     const allUnits = ex.modes.UNIT || [];
+    const fullMockGroups = allUnits.filter(g => isFullMockGroup(g));
     const regularUnits = allUnits.filter(g => !isFullMockGroup(g));
-    const uCnt = regularUnits.reduce((a, g) => a + g.totalQ, 0);
-    const pCnt = (ex.modes.PYQ || []).reduce((a, g) => a + g.totalQ, 0);
+    const fSubs = fullMockGroups.reduce((a, g) => a + (g.subs ? g.subs.length : 0), 0);
+    const fCnt = fullMockGroups.reduce((a, g) => a + (g.totalQ || 0), 0);
+    const uCnt = regularUnits.reduce((a, g) => a + (g.totalQ || 0), 0);
+    const pCnt = (ex.modes.PYQ || []).reduce((a, g) => a + (g.totalQ || 0), 0);
     const uG = regularUnits.length, pG = (ex.modes.PYQ || []).length;
-    const fullMockOnly = uG === 0 && allUnits.length > 0;
     const neg = ex.negativeMark > 0 ? `-${ex.negativeMark} नकारात्मक अंकन` : (curLang === "en" ? "No Negative Marking" : "नकारात्मक अंकन नहीं");
     const uLabel = getUnitLabel(ex);
     const tagTxt = EXAM_TAGS[ex.examId] || (curLang === "en" ? "Exam" : "परीक्षा");
+    const priceBadge = getExamCardPriceBadgeHtml(ex);
     return `
       <div class="exam-card" data-exam="${esc(ex.examId)}">
         <div>
@@ -1259,9 +1299,11 @@ function buildExamCardsHtml(exams){
           <div class="meta">
             <span class="badge b-blue">+${esc(ex.marksPerQ)} ${curLang === "en" ? "marks / Q" : "अंक / प्रश्न"}</span>
             <span class="badge ${ex.negativeMark > 0 ? 'b-gold' : 'b-ok'}">${esc(neg)}</span>
+            ${priceBadge}
           </div>
           <div class="meta">
-            ${uG ? `<span class="badge b-ok">${uG} ${esc(uLabel)} • ${uCnt} ${curLang === "en" ? "Qs" : "प्रश्न"}</span>` : (fullMockOnly ? `<span class="badge b-ok">${curLang === "en" ? "Full Syllabus Mock" : "संपूर्ण पाठ्यक्रम मॉक टेस्ट"}</span>` : "")}
+            ${fSubs ? `<span class="badge b-blue">${fSubs} ${curLang === "en" ? "Full Mock" : "फुल मॉक"} • ${fCnt} ${curLang === "en" ? "Qs" : "प्रश्न"}</span>` : ""}
+            ${uG ? `<span class="badge b-ok">${uG} ${esc(uLabel)} • ${uCnt} ${curLang === "en" ? "Qs" : "प्रश्न"}</span>` : ""}
             ${pG ? `<span class="badge b-gold">${pG} PYQ • ${pCnt} ${curLang === "en" ? "Qs" : "प्रश्न"}</span>` : ""}
           </div>
         </div>
@@ -1296,7 +1338,6 @@ function wireRecoveryBanner(lastMeta){
   }
   if(disBtn && lastMeta){ disBtn.onclick = () => { clearDraft(lastMeta); clearLastActiveMeta(); curView === "home" ? renderHome("keep") : renderExamsPage("keep"); }; }
 }
-
 
 /* 1. HOME VIEW */
 function renderHome(scrollMode){
@@ -1491,7 +1532,7 @@ function renderExam(examId, scrollMode){
       </div>
       ${demoBannerHtml}
       <div class="tabs">
-        <button class="tab ${curMode === 'UNIT' ? 'active' : ''}" type="button" id="tabUnit">${esc(uLabel)} ${esc(tr("tabUnitSuffix"))} (${regularUnitCount})</button>
+        <button class="tab ${curMode === 'UNIT' ? 'active' : ''}" type="button" id="tabUnit">${regularUnitCount > 0 ? `${esc(uLabel)} ${esc(tr("tabUnitSuffix"))} (${regularUnitCount})` : `${curLang === "en" ? "Full Mock Tests" : "फुल मॉक टेस्ट"} (${fullMockGroups.reduce((a, g) => a + (g.subs ? g.subs.length : 0), 0)})`}</button>
         <button class="tab ${curMode === 'PYQ' ? 'active' : ''}" type="button" id="tabPyq">${esc(tr("tabPyqLabel"))} (${ex.modes.PYQ.length})</button>
         <button class="tab ${curMode === 'SYLLABUS' ? 'active' : ''}" type="button" id="tabSyl">${esc(tr("tabSylLabel"))}</button>
       </div>
