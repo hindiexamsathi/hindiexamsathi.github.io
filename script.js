@@ -1272,7 +1272,7 @@ function getExamCardPriceBadgeHtml(ex){
   const mrp = Number(pick.pkg.mrp || pick.pkg.oldPrice || (pick.id === "UPTET_P1_PAID" && price === 49 ? 199 : 0));
 
   if(mrp > price){
-    return `<span class="badge b-gold">${curLang === "en" ? "Offer" : "ऑफ़र"}: ₹${esc(price)} <s style="opacity:.75;font-weight:500">₹${esc(mrp)}</s></span>`;
+    return `<span class="badge b-gold">${curLang === "en" ? "Offer" : "ऑफ़र"}: ₹${esc(price)} <s style="opacity:.75;font-weight:500">₹${esc(mrp)}</s>${Math.round(((mrp - price) / mrp) * 100) >= 10 ? " • " + Math.round(((mrp - price) / mrp) * 100) + "% OFF" : ""}</span>`;
   }
   return `<span class="badge b-gold">${curLang === "en" ? "Fee" : "शुल्क"}: ₹${esc(price)}</span>`;
 }
@@ -1871,7 +1871,7 @@ function openCodeModal(reqPkgIds){
   box.innerHTML = (reqPkgIds && reqPkgIds.length && menuData && menuData.packages) ? reqPkgIds.map(pid => {
     const p = menuData.packages[pid]; if(!p) return "";
     const buy = safeHref(p.buyUrl);
-    return `<div class="pkg-row"><div><strong style="font-size:13px">${esc(p.title)}</strong><div style="font-size:11.5px;color:#475569">निर्धारित शुल्क: ₹${esc(p.price || 0)}</div></div>${buy ? `<a class="btn btn-ok btn-sm" href="${esc(buy)}" target="_blank" rel="noopener noreferrer">प्राप्त करें →</a>` : `<span class="badge b-gold">₹${esc(p.price || 0)}</span>`}</div>`;
+    return `<div class="pkg-row"><div><strong style="font-size:13px">${esc(p.title)}</strong><div style="font-size:11.5px;color:#475569">निर्धारित शुल्क: ${(() => { const pr = Number(p.price || 0), mr = Number(p.mrp || p.oldPrice || (pid === "UPTET_P1_PAID" && pr === 49 ? 199 : 0)), off = (mr > pr && pr > 0) ? Math.round(((mr - pr) / mr) * 100) : 0; return (mr > pr ? '<s style="opacity:.7;margin-right:4px">₹' + esc(mr) + '</s><strong style="color:#065f46">₹' + esc(pr) + '</strong>' + (off >= 10 ? ' <span class="badge b-gold" style="font-size:10px;padding:1px 5px">' + off + '% OFF</span>' : '') : '<strong>₹' + esc(pr) + '</strong>'); })()}</div>${String(p.note || p.Note || "").trim() ? '<div style="font-size:11px;color:#059669;font-weight:600;margin-top:2px">' + esc(String(p.note || p.Note || "").trim()) + '</div>' : ''}</div>${buy ? `<a class="btn btn-ok btn-sm" href="${esc(buy)}" target="_blank" rel="noopener noreferrer">प्राप्त करें →</a>` : `<span class="badge b-gold">₹${esc(p.price || 0)}</span>`}</div>`;
   }).join("") : "";
   authTip.innerHTML = !state.user
     ? `<button class="btn btn-pri btn-sm" style="width:100%" id="cmLoginBtn" type="button">पहले मुफ़्त लॉगिन / नया खाता बनाएँ</button>`
