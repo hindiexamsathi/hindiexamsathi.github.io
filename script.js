@@ -1518,7 +1518,7 @@ function renderExam(examId, scrollMode){
           <div class="group-body">${megaHtml}<div class="sub-grid">${subsHtml}</div></div>
         </div>`;
     }).join("") : `<div class="center-box"><strong>इस खंड में वर्तमान में कोई प्रश्नपत्र उपलब्ध नहीं है।</strong></div>`;
-    bodyHtml = pyqHintHtml + groupsHtml;
+    bodyHtml = pyqHintHtml + `<div style="background-color:#fff8e1;border-left:4px solid #f59e0b;padding:12px 14px;border-radius:8px;margin:12px 0 18px 0;font-size:14px;color:#1f2937;line-height:1.5;"><strong style="color:#b45309;">📌 विशेष नोट:</strong> मात्र <strong>₹49 (एक बार)</strong> के शुल्क में इस परीक्षा की <strong>सभी यूनिट्स, सभी प्रैक्टिस सेट और संयुक्त परीक्षण</strong> एक साथ अनलॉक हो जाते हैं। हर टेस्ट के लिए अलग से शुल्क नहीं देना है।</div>` + groupsHtml;
   }
 
   setViewHtml(`
