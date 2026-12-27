@@ -996,7 +996,7 @@ function isPkgUnlockedLocally(pkgId){
 function pkgBadgeHtml(pkgId){
   const pkg = (menuData && menuData.packages) ? menuData.packages[pkgId] : null;
   if(!pkg || !pkg.isLocked) return `<span class="badge b-ok">${curLang === "en" ? "Free" : "निःशुल्क"}</span>`;
-  return isPkgUnlockedLocally(pkgId) ? `<span class="badge b-ok">${curLang === "en" ? "Unlocked" : "अनलॉक"}</span>` : `<span class="badge b-gold">${curLang === "en" ? "Fee" : "शुल्क"}: ₹${esc(pkg.price || 0)}</span>`;
+  return isPkgUnlockedLocally(pkgId) ? `<span class="badge b-ok">${curLang === "en" ? "Unlocked" : "अनलॉक"}</span>` : `<span class="badge b-gold">${curLang === "en" ? "Access Required" : "एक्सेस आवश्यक"}</span>`;
 }
 
 function setViewHtml(html, animate = true){
